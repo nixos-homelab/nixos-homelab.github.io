@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3503,6 +3587,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3867,8 +3979,8 @@
 <h3 id="arguments">Arguments</h3>
 <p><code>namespace</code> (<code>String</code>): The namespace's name</p>
 <h3 id="example">Example</h3>
-<div class="highlight"><pre><span></span><code>createNamespace <span class="p">{</span> <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">&quot;media&quot;</span><span class="p">;</span> <span class="p">}</span>
-<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">apiVersion</span> <span class="o">=</span> <span class="s2">&quot;v1&quot;</span><span class="p">;</span> <span class="ss">kind</span> <span class="o">=</span> <span class="s2">&quot;Namespace&quot;</span><span class="p">;</span> metadata<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">&quot;media&quot;</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code>createNamespace <span class="p">{</span> <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">"media"</span><span class="p">;</span> <span class="p">}</span>
+<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">apiVersion</span> <span class="o">=</span> <span class="s2">"v1"</span><span class="p">;</span> <span class="ss">kind</span> <span class="o">=</span> <span class="s2">"Namespace"</span><span class="p">;</span> metadata<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"media"</span><span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
 <h2 id="libk8sreplaceinvalidcharacters"><code>lib.k8s.replaceInvalidCharacters</code></h2>
 <p>Replace every character in <code>string</code> that doesn't match <code>validCharsRE</code>
@@ -3880,8 +3992,8 @@ character individually</p>
 match</p>
 <p><code>string</code> (<code>String</code>): The string to sanitize</p>
 <h3 id="example_1">Example</h3>
-<div class="highlight"><pre><span></span><code>replaceInvalidCharacters <span class="s2">&quot;[a-z0-9-]&quot;</span> <span class="s2">&quot;-&quot;</span> <span class="s2">&quot;My_Path/To.File&quot;</span>
-<span class="o">=&gt;</span> <span class="s2">&quot;-y--ath--o--ile&quot;</span>
+<div class="highlight"><pre><span></span><code>replaceInvalidCharacters <span class="s2">"[a-z0-9-]"</span> <span class="s2">"-"</span> <span class="s2">"My_Path/To.File"</span>
+<span class="o">=&gt;</span> <span class="s2">"-y--ath--o--ile"</span>
 </code></pre></div>
 <h2 id="libk8spathtomountname"><code>lib.k8s.pathToMountName</code></h2>
 <p>Turn a filesystem path into a name safe for use as a Kubernetes
@@ -3894,8 +4006,8 @@ uniqueness.</p>
 <h3 id="arguments_2">Arguments</h3>
 <p><code>path</code> (<code>String</code>): The path to convert</p>
 <h3 id="example_2">Example</h3>
-<div class="highlight"><pre><span></span><code>pathToMountName <span class="s2">&quot;/data/media/downloads&quot;</span>
-<span class="o">=&gt;</span> <span class="s2">&quot;data-media-downloads&quot;</span>
+<div class="highlight"><pre><span></span><code>pathToMountName <span class="s2">"/data/media/downloads"</span>
+<span class="o">=&gt;</span> <span class="s2">"data-media-downloads"</span>
 </code></pre></div>
 <h2 id="libk8sbuildkustomization"><code>lib.k8s.buildKustomization</code></h2>
 <p>Build a derivation that renders the kustomization at <code>path</code> inside
@@ -3919,7 +4031,7 @@ any relative bases it references</p>
 before building (<em>optional</em>)</p>
 <h3 id="example_3">Example</h3>
 <div class="highlight"><pre><span></span><code>k8s<span class="o">.</span>buildKustomization <span class="p">{</span> <span class="k">inherit</span> pkgs<span class="p">;</span> <span class="p">}</span> <span class="p">{</span>
-  <span class="ss">name</span> <span class="o">=</span> <span class="s2">&quot;media&quot;</span><span class="p">;</span>
+  <span class="ss">name</span> <span class="o">=</span> <span class="s2">"media"</span><span class="p">;</span>
   <span class="ss">src</span> <span class="o">=</span> <span class="l">./kustomize/media</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>

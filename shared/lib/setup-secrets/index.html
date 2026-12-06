@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3492,6 +3576,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3857,8 +3969,8 @@ after k3s, see the k3s module) and retry while the cluster comes up.</p>
 defined</p>
 <h3 id="example">Example</h3>
 <div class="highlight"><pre><span></span><code>setup-secrets<span class="o">.</span>sources<span class="o">.</span><span class="ss">UNIFI_PASSWORD</span> <span class="o">=</span> <span class="p">{</span>
-  <span class="ss">description</span> <span class="o">=</span> <span class="s2">&quot;Unifi password&quot;</span><span class="p">;</span>
-  <span class="ss">cmd</span> <span class="o">=</span> setup-secrets<span class="o">.</span>mkScript pkgs <span class="s2">&quot;getKubeSecret unifi unifi-credentials password&quot;</span><span class="p">;</span>
+  <span class="ss">description</span> <span class="o">=</span> <span class="s2">"Unifi password"</span><span class="p">;</span>
+  <span class="ss">cmd</span> <span class="o">=</span> setup-secrets<span class="o">.</span>mkScript pkgs <span class="s2">"getKubeSecret unifi unifi-credentials password"</span><span class="p">;</span>
 <span class="p">};</span>
 </code></pre></div>
 <h2 id="libsetup-secretskubesecretsource"><code>lib.setup-secrets.kubeSecretSource</code></h2>
@@ -3873,14 +3985,17 @@ the Secret as its <code>storedIn</code>, so the setup-secrets TUI lets you edit 
 <p>An attribute set:
 - <code>description</code> (<code>String</code>): shown in the form
 - <code>namespace</code>, <code>name</code>, <code>field</code> (<code>String</code>): the Secret and its field
-- <code>generate</code> (<code>String</code>, optional): shell command that prints a new value</p>
+- <code>generate</code> (<code>String</code>, optional): shell command that prints a new value
+- <code>test</code> (<code>String</code>, optional): shell command that prints a stand-in for
+  tests, the source's <code>test</code> (setup-secrets' <code>testing</code>), for a value
+  someone types in on a real machine</p>
 <h3 id="example_1">Example</h3>
 <div class="highlight"><pre><span></span><code>setup-secrets<span class="o">.</span>sources<span class="o">.</span><span class="ss">APP_PASSWORD</span> <span class="o">=</span> setup-secrets<span class="o">.</span>kubeSecretSource pkgs <span class="p">{</span>
-  <span class="ss">description</span> <span class="o">=</span> <span class="s2">&quot;App password&quot;</span><span class="p">;</span>
-  <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">&quot;app&quot;</span><span class="p">;</span>
-  <span class="ss">name</span> <span class="o">=</span> <span class="s2">&quot;app-secrets&quot;</span><span class="p">;</span>
-  <span class="ss">field</span> <span class="o">=</span> <span class="s2">&quot;password&quot;</span><span class="p">;</span>
-  <span class="ss">generate</span> <span class="o">=</span> <span class="s2">&quot;head -c 1024 /dev/urandom | tr -dc A-Za-z0-9 | head -c 32&quot;</span><span class="p">;</span>
+  <span class="ss">description</span> <span class="o">=</span> <span class="s2">"App password"</span><span class="p">;</span>
+  <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">"app"</span><span class="p">;</span>
+  <span class="ss">name</span> <span class="o">=</span> <span class="s2">"app-secrets"</span><span class="p">;</span>
+  <span class="ss">field</span> <span class="o">=</span> <span class="s2">"password"</span><span class="p">;</span>
+  <span class="ss">generate</span> <span class="o">=</span> <span class="s2">"head -c 1024 /dev/urandom | tr -dc A-Za-z0-9 | head -c 32"</span><span class="p">;</span>
 <span class="p">};</span>
 </code></pre></div>
 <h2 id="libsetup-secretskubeexecsource"><code>lib.setup-secrets.kubeExecSource</code></h2>
@@ -3897,15 +4012,17 @@ in the workload.</p>
 - <code>container</code> (<code>String</code>)
 - <code>command</code> (<code>String</code>): shell words passed to <code>kubectl exec</code>, quoted as needed
 - <code>same</code> (<code>String</code>, optional): shell words passed to <code>kubectl exec</code> that print a cheap token that changes with
-  the value, the mtime of the file it is read from (<code>stat -c %Y /data/config.xml</code>). Without it the source always
-  counts as changed, so the destinations that need it always run</p>
+  the value, the mtime of the file it is read from (<code>stat -c %Y /data/config.xml</code>). While the workload hasn't
+  rolled out it isn't run, and setup-secrets hears that it can't tell yet (exit 75), so the source counts as
+  changed and <code>cmd</code> waits for the rollout. Without it the source always counts as changed, so the destinations
+  that need it always run</p>
 <h3 id="example_2">Example</h3>
 <div class="highlight"><pre><span></span><code>setup-secrets<span class="o">.</span>sources<span class="o">.</span><span class="ss">SONARR_API_KEY</span> <span class="o">=</span> setup-secrets<span class="o">.</span>kubeExecSource pkgs <span class="p">{</span>
-  <span class="ss">description</span> <span class="o">=</span> <span class="s2">&quot;Sonarr API Key&quot;</span><span class="p">;</span>
-  <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">&quot;sonarr&quot;</span><span class="p">;</span>
-  <span class="ss">workload</span> <span class="o">=</span> <span class="s2">&quot;deploy/sonarr&quot;</span><span class="p">;</span>
-  <span class="ss">container</span> <span class="o">=</span> <span class="s2">&quot;sonarr&quot;</span><span class="p">;</span>
-  <span class="ss">command</span> <span class="o">=</span> <span class="s2">&quot;xq -q &#39;Config&gt;ApiKey&#39; /data/config.xml&quot;</span><span class="p">;</span>
+  <span class="ss">description</span> <span class="o">=</span> <span class="s2">"Sonarr API Key"</span><span class="p">;</span>
+  <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">"sonarr"</span><span class="p">;</span>
+  <span class="ss">workload</span> <span class="o">=</span> <span class="s2">"deploy/sonarr"</span><span class="p">;</span>
+  <span class="ss">container</span> <span class="o">=</span> <span class="s2">"sonarr"</span><span class="p">;</span>
+  <span class="ss">command</span> <span class="o">=</span> <span class="s2">"xq -q 'Config&gt;ApiKey' /data/config.xml"</span><span class="p">;</span>
 <span class="p">};</span>
 </code></pre></div>
 <h2 id="libsetup-secretskubesecretdestination"><code>lib.setup-secrets.kubeSecretDestination</code></h2>
@@ -3924,10 +4041,10 @@ in the workload.</p>
 <h3 id="example_3">Example</h3>
 <div class="highlight"><pre><span></span><code>setup-secrets<span class="o">.</span><span class="ss">destinations</span> <span class="o">=</span> <span class="p">[</span>
   <span class="p">(</span>setup-secrets<span class="o">.</span>kubeSecretDestination pkgs <span class="p">{</span>
-    <span class="ss">logPrefix</span> <span class="o">=</span> <span class="s2">&quot;Unifi credentials&quot;</span><span class="p">;</span>
-    <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">&quot;unifi&quot;</span><span class="p">;</span>
-    <span class="ss">name</span> <span class="o">=</span> <span class="s2">&quot;unifi-credentials&quot;</span><span class="p">;</span>
-    data<span class="o">.</span><span class="ss">password</span> <span class="o">=</span> <span class="s2">&quot;UNIFI_PASSWORD&quot;</span><span class="p">;</span>
+    <span class="ss">logPrefix</span> <span class="o">=</span> <span class="s2">"Unifi credentials"</span><span class="p">;</span>
+    <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">"unifi"</span><span class="p">;</span>
+    <span class="ss">name</span> <span class="o">=</span> <span class="s2">"unifi-credentials"</span><span class="p">;</span>
+    data<span class="o">.</span><span class="ss">password</span> <span class="o">=</span> <span class="s2">"UNIFI_PASSWORD"</span><span class="p">;</span>
   <span class="p">})</span>
 <span class="p">];</span>
 </code></pre></div>

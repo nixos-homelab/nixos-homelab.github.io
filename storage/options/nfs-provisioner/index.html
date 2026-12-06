@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://nixos-homelab.github.io/storage/options/nfs-provisioner/">
       
       
-        <link rel="prev" href="../../">
+        <link rel="prev" href="../local-path/">
       
       
         <link rel="next" href="../postgresql/">
@@ -623,6 +623,90 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
   
 
     
@@ -3255,6 +3339,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -3515,7 +3627,24 @@
 The paths are constructed using <code>cfg.path</code> and <code>cfg.pathPattern</code>.
 Only <code>.PVC.namespace</code> and <code>.PVC.name</code> placeholders are replaced in the pattern.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">""</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/nfs-provisioner/default.nix"><code>nix/modules/nfs-provisioner/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.nfs-provisioner.defaultClass" tabindex="0">
+<td><a class="nd-name" href="#homelab.nfs-provisioner.defaultClass"><code>defaultClass</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether <code>nfs-client</code> is the default StorageClass, which the workloads' …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.nfs-provisioner.defaultClass</code></p>
+<p>Whether <code>nfs-client</code> is the default StorageClass, which the workloads' volume claims get, as they name none.
+Only one provisioner can be the default.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/nfs-provisioner/default.nix"><code>nix/modules/nfs-provisioner/default.nix</code></a></p>
 </td>
@@ -3566,7 +3695,7 @@ Only <code>.PVC.namespace</code> and <code>.PVC.name</code> placeholders are rep
 <p><code>homelab.nfs-provisioner.mountpointOwnership.mode</code></p>
 <p>Filesystem mode to create the mountpoint with</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;750&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"750"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/nfs-provisioner/default.nix"><code>nix/modules/nfs-provisioner/default.nix</code></a></p>
 </td>
@@ -3611,7 +3740,7 @@ Only <code>.PVC.namespace</code> and <code>.PVC.name</code> placeholders are rep
 <p><code>homelab.nfs-provisioner.pathPattern</code></p>
 <p>Naming scheme for volumes on the NFS server</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;</span><span class="se">\$</span><span class="s2">{.PVC.namespace}-</span><span class="se">\$</span><span class="s2">{.PVC.name}&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"</span><span class="se">\$</span><span class="s2">{.PVC.namespace}-</span><span class="se">\$</span><span class="s2">{.PVC.name}"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/nfs-provisioner/default.nix"><code>nix/modules/nfs-provisioner/default.nix</code></a></p>
 </td>
@@ -3627,7 +3756,7 @@ Only <code>.PVC.namespace</code> and <code>.PVC.name</code> placeholders are rep
 <p><code>homelab.nfs-provisioner.server</code></p>
 <p>NFS server to use as persistent data store</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;</span><span class="se">\$</span><span class="s2">{config.networking.hostName}.</span><span class="se">\$</span><span class="s2">{config.homelab.workloads.domain}&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"</span><span class="se">\$</span><span class="s2">{config.networking.hostName}.</span><span class="se">\$</span><span class="s2">{config.homelab.workloads.domain}"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/nfs-provisioner/default.nix"><code>nix/modules/nfs-provisioner/default.nix</code></a></p>
 </td>

@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3330,6 +3414,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3538,10 +3650,10 @@
 <p><code>homelab.plex.allowIngress</code></p>
 <p>Which services and groups should be allowed to access Plex</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;The </span><span class="se">\&quot;</span><span class="s2">local-lan</span><span class="se">\&quot;</span><span class="s2"> group&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"The </span><span class="se">\"</span><span class="s2">local-lan</span><span class="se">\"</span><span class="s2"> group"</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="s2">&quot;local-lan&quot;</span> <span class="s2">&quot;internet&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="s2">"local-lan"</span> <span class="s2">"internet"</span><span class="p">]</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/default.nix"><code>nix/modules/plex/default.nix</code></a></p>
 </td>
@@ -3646,7 +3758,7 @@ removed.</p>
 <p><code>homelab.plex.integrations.radarr.library.language</code></p>
 <p>Language of the library section, as a code like <code>en-US</code>.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;en-US&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"en-US"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
 </td>
@@ -3662,7 +3774,7 @@ removed.</p>
 <p><code>homelab.plex.integrations.radarr.library.name</code></p>
 <p>Name of the library section.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;Movies&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"Movies"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
 </td>
@@ -3728,7 +3840,7 @@ removed.</p>
 <p><code>homelab.plex.integrations.sonarr.library.language</code></p>
 <p>Language of the library section, as a code like <code>en-US</code>.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;en-US&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"en-US"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
 </td>
@@ -3744,7 +3856,7 @@ removed.</p>
 <p><code>homelab.plex.integrations.sonarr.library.name</code></p>
 <p>Name of the library section.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;TV Shows&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"TV Shows"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
 </td>
@@ -3808,10 +3920,10 @@ removed.</p>
 <p><code>homelab.plex.tlsDomains</code></p>
 <p>List of domains the plex serving certificate should contain</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="s2">&quot;plex.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="s2">"plex.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">"</span><span class="p">]</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="s2">&quot;plex.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">&quot;</span> <span class="s2">&quot;plex.external.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">&quot;</span><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="s2">"plex.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">"</span> <span class="s2">"plex.external.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">"</span><span class="p">]</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/default.nix"><code>nix/modules/plex/default.nix</code></a></p>
 </td>

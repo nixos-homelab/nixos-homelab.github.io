@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3327,6 +3411,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3544,8 +3656,8 @@ to a contact point left without integrations with it.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
   <span class="ss">phone</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span>
-      <span class="ss">type</span> <span class="o">=</span> <span class="s2">&quot;webhook&quot;</span><span class="p">;</span>
-      settings<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;$NOTIFY_URL&quot;</span><span class="p">;</span>
+      <span class="ss">type</span> <span class="o">=</span> <span class="s2">"webhook"</span><span class="p">;</span>
+      settings<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"$NOTIFY_URL"</span><span class="p">;</span>
     <span class="p">}</span>
   <span class="p">];</span>
 <span class="p">}</span>
@@ -3646,7 +3758,7 @@ when it starts: restart it when one is written (<code>restart</code> of homelab-
 <p><code>homelab.grafana.alerting.folder</code></p>
 <p>The Grafana folder the rules are in.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;Homelab&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"Homelab"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
 </td>
@@ -3663,8 +3775,8 @@ when it starts: restart it when one is written (<code>restart</code> of homelab-
 <p>The labels alerts are grouped into one notification by.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span>
-  <span class="s2">&quot;grafana_folder&quot;</span>
-  <span class="s2">&quot;alertname&quot;</span>
+  <span class="s2">"grafana_folder"</span>
+  <span class="s2">"alertname"</span>
 <span class="p">]</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
@@ -3681,7 +3793,7 @@ when it starts: restart it when one is written (<code>restart</code> of homelab-
 <p><code>homelab.grafana.alerting.groupInterval</code></p>
 <p>How long a group waits before notifying of alerts added to it.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;5m&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"5m"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
 </td>
@@ -3697,7 +3809,7 @@ when it starts: restart it when one is written (<code>restart</code> of homelab-
 <p><code>homelab.grafana.alerting.groupWait</code></p>
 <p>How long a new group waits for more alerts before its first notification.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;1m&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"1m"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
 </td>
@@ -3732,7 +3844,7 @@ start; rules made in Grafana's UI stay.</p>
 <p><code>homelab.grafana.alerting.groups.&lt;name&gt;.interval</code></p>
 <p>How often the group's rules are evaluated.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;1m&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"1m"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
 </td>
@@ -3767,8 +3879,8 @@ short title, and <code>message</code>, the summaries of the alerts in HTML. Pass
 settings (<code>title</code> and <code>message</code> for pushover, webhook and others).</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-  <span class="ss">message</span> <span class="o">=</span> <span class="s2">&quot;{{ template </span><span class="se">\&quot;</span><span class="s2">hl.message</span><span class="se">\&quot;</span><span class="s2"> . }}&quot;</span><span class="p">;</span>
-  <span class="ss">title</span> <span class="o">=</span> <span class="s2">&quot;{{ template </span><span class="se">\&quot;</span><span class="s2">hl.title</span><span class="se">\&quot;</span><span class="s2"> . }}&quot;</span><span class="p">;</span>
+  <span class="ss">message</span> <span class="o">=</span> <span class="s2">"{{ template </span><span class="se">\"</span><span class="s2">hl.message</span><span class="se">\"</span><span class="s2"> . }}"</span><span class="p">;</span>
+  <span class="ss">title</span> <span class="o">=</span> <span class="s2">"{{ template </span><span class="se">\"</span><span class="s2">hl.title</span><span class="se">\"</span><span class="s2"> . }}"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
@@ -3817,7 +3929,7 @@ settings (<code>title</code> and <code>message</code> for pushover, webhook and 
 <p><code>homelab.grafana.alerting.repeatInterval.critical</code></p>
 <p>How often a firing critical alert is notified again.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;4h&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"4h"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
 </td>
@@ -3833,7 +3945,7 @@ settings (<code>title</code> and <code>message</code> for pushover, webhook and 
 <p><code>homelab.grafana.alerting.repeatInterval.warning</code></p>
 <p>How often a firing warning is notified again.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;12h&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"12h"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
 </td>
@@ -3879,12 +3991,12 @@ ConfigMap of its own, mounted without <code>subPath</code>, so a change reaches 
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
   disks<span class="o">.</span><span class="ss">dashboard</span> <span class="o">=</span> <span class="l">./disks.json</span><span class="p">;</span>
   nas<span class="o">.</span><span class="ss">dashboard</span> <span class="o">=</span> <span class="k">with</span> inputs<span class="o">.</span>homelab-monitoring<span class="o">.</span>lib<span class="o">.</span>grafana<span class="p">;</span> dashboard <span class="p">{</span>
-    <span class="ss">name</span> <span class="o">=</span> <span class="s2">&quot;nas&quot;</span><span class="p">;</span>
-    <span class="ss">title</span> <span class="o">=</span> <span class="s2">&quot;NAS&quot;</span><span class="p">;</span>
+    <span class="ss">name</span> <span class="o">=</span> <span class="s2">"nas"</span><span class="p">;</span>
+    <span class="ss">title</span> <span class="o">=</span> <span class="s2">"NAS"</span><span class="p">;</span>
     <span class="ss">layout</span> <span class="o">=</span> autoGrid <span class="p">{</span> <span class="p">}</span> <span class="p">[</span>
       <span class="p">(</span>stat <span class="p">{</span>
-        <span class="ss">title</span> <span class="o">=</span> <span class="s2">&quot;Up&quot;</span><span class="p">;</span>
-        <span class="ss">queries</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span>prom <span class="s2">&quot;up{job=</span><span class="se">\&quot;</span><span class="s2">node-exporter</span><span class="se">\&quot;</span><span class="s2">}&quot;</span> <span class="p">{</span> <span class="ss">instant</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span> <span class="p">})</span> <span class="p">];</span>
+        <span class="ss">title</span> <span class="o">=</span> <span class="s2">"Up"</span><span class="p">;</span>
+        <span class="ss">queries</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span>prom <span class="s2">"up{job=</span><span class="se">\"</span><span class="s2">node-exporter</span><span class="se">\"</span><span class="s2">}"</span> <span class="p">{</span> <span class="ss">instant</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span> <span class="p">})</span> <span class="p">];</span>
       <span class="p">})</span>
     <span class="p">];</span>
   <span class="p">};</span>
@@ -3918,7 +4030,7 @@ v1 or the Kubernetes resource format), or a path to a JSON file.</p>
 <p><code>homelab.grafana.dashboards.&lt;name&gt;.folder</code></p>
 <p>The Grafana folder the dashboard is in.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;Homelab&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"Homelab"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/default.nix"><code>nix/modules/grafana/default.nix</code></a></p>
 </td>
@@ -4450,7 +4562,7 @@ unless its query says otherwise.</p>
 <p><code>homelab.grafana.home.graphs.&lt;name&gt;.type</code></p>
 <p>The panel plugin: timeseries, bargauge, piechart, ...</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;timeseries&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"timeseries"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
 </td>
@@ -4587,7 +4699,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <p><code>homelab.grafana.home.health.&lt;name&gt;.title</code></p>
 <p>The row's name.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;‹name›&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"‹name›"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
 </td>

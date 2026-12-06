@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3375,6 +3459,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3620,8 +3732,8 @@ feed it, for both cluster and host-level monitoring.</p>
   <span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
     <span class="o">...</span>
     <span class="ss">homelab-monitoring</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:nixos-homelab/monitoring&quot;</span><span class="p">;</span>
-      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">&quot;nixpkgs&quot;</span><span class="p">;</span>
+      <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/monitoring"</span><span class="p">;</span>
+      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
     <span class="p">};</span>
     <span class="o">...</span>
   <span class="p">};</span>
@@ -3690,15 +3802,15 @@ the layout; <code>dashboard</code> numbers them.</p>
   homelab<span class="o">.</span>grafana<span class="o">.</span>dashboards<span class="o">.</span>nas<span class="o">.</span><span class="ss">dashboard</span> <span class="o">=</span>
     <span class="k">with</span> inputs<span class="o">.</span>homelab-monitoring<span class="o">.</span>lib<span class="o">.</span>grafana<span class="p">;</span>
     dashboard <span class="p">{</span>
-      <span class="ss">name</span> <span class="o">=</span> <span class="s2">&quot;nas&quot;</span><span class="p">;</span>
-      <span class="ss">title</span> <span class="o">=</span> <span class="s2">&quot;NAS&quot;</span><span class="p">;</span>
+      <span class="ss">name</span> <span class="o">=</span> <span class="s2">"nas"</span><span class="p">;</span>
+      <span class="ss">title</span> <span class="o">=</span> <span class="s2">"NAS"</span><span class="p">;</span>
       <span class="ss">layout</span> <span class="o">=</span> rows <span class="p">[</span>
-        <span class="p">(</span>row <span class="p">{</span> <span class="ss">title</span> <span class="o">=</span> <span class="s2">&quot;CPU&quot;</span><span class="p">;</span> <span class="p">}</span> <span class="p">(</span>autoGrid <span class="p">{</span> <span class="p">}</span> <span class="p">[</span>
+        <span class="p">(</span>row <span class="p">{</span> <span class="ss">title</span> <span class="o">=</span> <span class="s2">"CPU"</span><span class="p">;</span> <span class="p">}</span> <span class="p">(</span>autoGrid <span class="p">{</span> <span class="p">}</span> <span class="p">[</span>
           <span class="p">(</span>timeseries <span class="p">{</span>
-            <span class="ss">title</span> <span class="o">=</span> <span class="s2">&quot;Busy&quot;</span><span class="p">;</span>
-            <span class="ss">unit</span> <span class="o">=</span> <span class="s2">&quot;percentunit&quot;</span><span class="p">;</span>
+            <span class="ss">title</span> <span class="o">=</span> <span class="s2">"Busy"</span><span class="p">;</span>
+            <span class="ss">unit</span> <span class="o">=</span> <span class="s2">"percentunit"</span><span class="p">;</span>
             <span class="ss">queries</span> <span class="o">=</span> <span class="p">[</span>
-              <span class="p">(</span>prom <span class="s s-Multiline">&#39;&#39;1 - avg(rate(node_cpu_seconds_total{mode=&quot;idle&quot;}[$__rate_interval]))&#39;&#39;</span> <span class="p">{</span> <span class="p">})</span>
+              <span class="p">(</span>prom <span class="s s-Multiline">''1 - avg(rate(node_cpu_seconds_total{mode="idle"}[$__rate_interval]))''</span> <span class="p">{</span> <span class="p">})</span>
             <span class="p">];</span>
           <span class="p">})</span>
         <span class="p">]))</span>
@@ -3734,10 +3846,10 @@ own dashboards:</p>
 <div class="highlight"><pre><span></span><code>legacyPackages<span class="o">.</span><span class="ss">screenshots</span> <span class="o">=</span> inputs<span class="o">.</span>homelab-monitoring<span class="o">.</span>lib<span class="o">.</span>screenshots<span class="o">.</span>forDashboards <span class="p">{</span>
   <span class="k">inherit</span> pkgs<span class="p">;</span>
   <span class="k">inherit</span> <span class="p">(</span>self<span class="o">.</span>nixosConfigurations<span class="o">.</span>nas<span class="o">.</span>config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="p">)</span> dashboards<span class="p">;</span>
-  <span class="c1"># A render with the dashboard&#39;s variables set</span>
+  <span class="c1"># A render with the dashboard's variables set</span>
   variants<span class="o">.</span><span class="ss">workload-sonarr</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="ss">dashboard</span> <span class="o">=</span> <span class="s2">&quot;workload&quot;</span><span class="p">;</span>
-    variables<span class="o">.</span><span class="ss">workload</span> <span class="o">=</span> <span class="s2">&quot;sonarr&quot;</span><span class="p">;</span>
+    <span class="ss">dashboard</span> <span class="o">=</span> <span class="s2">"workload"</span><span class="p">;</span>
+    variables<span class="o">.</span><span class="ss">workload</span> <span class="o">=</span> <span class="s2">"sonarr"</span><span class="p">;</span>
   <span class="p">};</span>
 <span class="p">};</span>
 </code></pre></div>
@@ -3749,12 +3861,12 @@ not on panels.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>groups<span class="o">.</span>zfs<span class="o">.</span>rules<span class="o">.</span><span class="ss">pool-degraded</span> <span class="o">=</span> inputs<span class="o">.</span>homelab-monitoring<span class="o">.</span>lib<span class="o">.</span>grafana<span class="o">.</span>alert <span class="p">{</span>
-    <span class="ss">title</span> <span class="o">=</span> <span class="s2">&quot;Pool not online&quot;</span><span class="p">;</span>
-    <span class="ss">query</span> <span class="o">=</span> <span class="s s-Multiline">&#39;&#39;max by (zpool) (node_zfs_zpool_state{state!=&quot;online&quot;})&#39;&#39;</span><span class="p">;</span>
+    <span class="ss">title</span> <span class="o">=</span> <span class="s2">"Pool not online"</span><span class="p">;</span>
+    <span class="ss">query</span> <span class="o">=</span> <span class="s s-Multiline">''max by (zpool) (node_zfs_zpool_state{state!="online"})''</span><span class="p">;</span>
     <span class="ss">above</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
-    <span class="ss">for</span> <span class="o">=</span> <span class="s2">&quot;1m&quot;</span><span class="p">;</span>
-    <span class="ss">severity</span> <span class="o">=</span> <span class="s2">&quot;critical&quot;</span><span class="p">;</span>
-    <span class="ss">summary</span> <span class="o">=</span> <span class="s2">&quot;Pool {{ $labels.zpool }} is not online&quot;</span><span class="p">;</span>
+    <span class="ss">for</span> <span class="o">=</span> <span class="s2">"1m"</span><span class="p">;</span>
+    <span class="ss">severity</span> <span class="o">=</span> <span class="s2">"critical"</span><span class="p">;</span>
+    <span class="ss">summary</span> <span class="o">=</span> <span class="s2">"Pool {{ $labels.zpool }} is not online"</span><span class="p">;</span>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
@@ -3804,13 +3916,13 @@ their secrets come from Secrets in Grafana's namespace (<code>environmentSecrets
 <div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>grafana<span class="o">.</span><span class="ss">alerting</span> <span class="o">=</span> <span class="p">{</span>
   contactPoints<span class="o">.</span><span class="ss">phone</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span>
-      <span class="ss">type</span> <span class="o">=</span> <span class="s2">&quot;webhook&quot;</span><span class="p">;</span>
-      settings<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;$NOTIFY_URL&quot;</span><span class="p">;</span>
+      <span class="ss">type</span> <span class="o">=</span> <span class="s2">"webhook"</span><span class="p">;</span>
+      settings<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"$NOTIFY_URL"</span><span class="p">;</span>
     <span class="p">}</span>
   <span class="p">];</span>
-  <span class="ss">environmentSecrets</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&quot;notify&quot;</span> <span class="p">];</span>
-  notify<span class="o">.</span><span class="ss">critical</span> <span class="o">=</span> <span class="s2">&quot;phone&quot;</span><span class="p">;</span>
-  notify<span class="o">.</span><span class="ss">warning</span> <span class="o">=</span> <span class="s2">&quot;phone&quot;</span><span class="p">;</span>
+  <span class="ss">environmentSecrets</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"notify"</span> <span class="p">];</span>
+  notify<span class="o">.</span><span class="ss">critical</span> <span class="o">=</span> <span class="s2">"phone"</span><span class="p">;</span>
+  notify<span class="o">.</span><span class="ss">warning</span> <span class="o">=</span> <span class="s2">"phone"</span><span class="p">;</span>
 <span class="p">};</span>
 </code></pre></div>
 <p>Grafana starts without those Secrets. Until a variable is set, the init container leaves out the integrations that
@@ -3822,10 +3934,10 @@ variables only when it starts: the setup-secrets destination writing a Secret re
 (each alert's summary and description, in HTML), for the settings of an integration that takes them:</p>
 <div class="highlight"><pre><span></span><code>contactPoints<span class="o">.</span><span class="ss">phone</span> <span class="o">=</span> <span class="p">[</span>
   <span class="p">{</span>
-    <span class="ss">type</span> <span class="o">=</span> <span class="s2">&quot;pushover&quot;</span><span class="p">;</span>
+    <span class="ss">type</span> <span class="o">=</span> <span class="s2">"pushover"</span><span class="p">;</span>
     <span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="ss">userKey</span> <span class="o">=</span> <span class="s2">&quot;$PUSHOVER_USER_KEY&quot;</span><span class="p">;</span>
-      <span class="ss">apiToken</span> <span class="o">=</span> <span class="s2">&quot;$PUSHOVER_TOKEN&quot;</span><span class="p">;</span>
+      <span class="ss">userKey</span> <span class="o">=</span> <span class="s2">"$PUSHOVER_USER_KEY"</span><span class="p">;</span>
+      <span class="ss">apiToken</span> <span class="o">=</span> <span class="s2">"$PUSHOVER_TOKEN"</span><span class="p">;</span>
     <span class="p">}</span> <span class="o">//</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>messages<span class="p">;</span>
   <span class="p">}</span>
 <span class="p">];</span>

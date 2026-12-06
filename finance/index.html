@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://nixos-homelab.github.io/finance/">
       
       
-        <link rel="prev" href="../development/options/homepage/">
+        <link rel="prev" href="../development/options/paseo/">
       
       
         <link rel="next" href="options/actualbudget/">
@@ -623,6 +623,90 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
   
 
     
@@ -3325,6 +3409,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3520,8 +3632,8 @@ in sync with each other and with external data sources.</p>
   <span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
     <span class="o">...</span>
     <span class="ss">homelab-finance</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:nixos-homelab/finance&quot;</span><span class="p">;</span>
-      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">&quot;nixpkgs&quot;</span><span class="p">;</span>
+      <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/finance"</span><span class="p">;</span>
+      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
     <span class="p">};</span>
     <span class="o">...</span>
   <span class="p">};</span>
@@ -3539,8 +3651,6 @@ in sync with each other and with external data sources.</p>
   budgeting. With <code>metrics.enable</code> (off by default, for privacy) and
   <code>exporter.budgets</code> set, account and category balances go to Alloy through
   <a href="https://github.com/sakowicz/actual-budget-prometheus-exporter">actual-budget-prometheus-exporter</a>.</li>
-<li><strong>actual-flow</strong>: syncs transactions from <a href="https://www.lunchflow.app">Lunchflow</a>
-  into Actual Budget accounts on a schedule.</li>
 <li><strong>ghostfolio</strong>: <a href="https://ghostfol.io">Ghostfolio</a>, portfolio and net
   worth tracking.</li>
 <li><strong>ghostbudget</strong>: syncs Actual Budget account balances into Ghostfolio

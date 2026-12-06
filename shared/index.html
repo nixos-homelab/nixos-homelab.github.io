@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2589,6 +2673,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#checks-and-the-dev-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks and the dev cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3328,6 +3423,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3486,6 +3609,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#checks-and-the-dev-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checks and the dev cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3528,8 +3662,8 @@ for the typed resources and submodules of <code>homelab.kubernetes</code>, and
   <span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
     <span class="o">...</span>
     <span class="ss">homelab-shared</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:nixos-homelab/shared&quot;</span><span class="p">;</span>
-      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">&quot;nixpkgs&quot;</span><span class="p">;</span>
+      <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/shared"</span><span class="p">;</span>
+      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
     <span class="p">};</span>
     <span class="o">...</span>
   <span class="p">};</span>
@@ -3541,6 +3675,23 @@ for the typed resources and submodules of <code>homelab.kubernetes</code>, and
   config<span class="o">.</span>homelab<span class="o">.</span>k3s<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
+<h2 id="checks-and-the-dev-cluster">Checks and the dev cluster</h2>
+<p><code>nix flake check</code> in a homelab repo runs the fast checks: the manifests
+against their schemas, the log parsers, the queries. The NixOS VM tests
+are in <code>nixosTests</code> (<code>nix build .#nixosTests.&lt;name&gt;</code>) and run in CI.</p>
+<p>To work on a module with real pods, <code>dev-cluster</code> runs k3s unprivileged,
+in nested namespaces, with a test's payload loaded the way its node gets
+it:</p>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>start
+<span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>load<span class="w"> </span>.#nixosTests.grafana
+<span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-A
+<span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>stop
+</code></pre></div>
+<p><code>load</code> puts the test node's manifests and image archives where k3s picks
+them up, and runs its setup-secrets for the cluster group. It needs a
+writable cgroup2 with the cpuset controller and subordinate ids; the
+cluster reaches no registry, so every image comes from Nix. It is not a
+gate: the VM tests are.</p>
 <h2 id="modules">Modules</h2>
 <ul>
 <li><strong>cluster</strong>: the shared <code>homelab.cluster.*</code> options every other module

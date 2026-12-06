@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3327,6 +3411,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3524,6 +3636,43 @@
 </tr>
 </thead>
 <tbody>
+<tr aria-expanded="false" class="nd-option" id="homelab.actualbudget.bankSync.budgetSyncId" tabindex="0">
+<td><a class="nd-name" href="#homelab.actualbudget.bankSync.budgetSyncId"><code>bankSync.<wbr>budgetSyncId</code></a></td>
+<td>string</td>
+<td>—</td>
+<td>Sync ID of the budget whose accounts the bank sync runs for, under …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.actualbudget.bankSync.budgetSyncId</code></p>
+<p>Sync ID of the budget whose accounts the bank sync runs for, under Settings → Advanced in Actual</p>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"bba4b622-c8d1-4bdb-84d0-a8ecfb240ca8"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/finance/blob/main/nix/modules/actualbudget/bank-sync/default.nix"><code>nix/modules/actualbudget/bank-sync/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.actualbudget.bankSync.schedule" tabindex="0">
+<td><a class="nd-name" href="#homelab.actualbudget.bankSync.schedule"><code>bankSync.<wbr>schedule</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>Cronjob notation of when the bank sync of Actual Budget runs for every …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.actualbudget.bankSync.schedule</code></p>
+<p>Cronjob notation of when the bank sync of Actual Budget runs for every linked account (SimpleFIN, GoCardless,
+...). Providers limit how often you may sync (SimpleFIN allows 24 requests a day, and a run makes one for all
+its accounts), so keep it to a few runs a day.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"15 6,12,18 * * *"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/finance/blob/main/nix/modules/actualbudget/bank-sync/default.nix"><code>nix/modules/actualbudget/bank-sync/default.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.actualbudget.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.actualbudget.enable"><code>enable</code></a></td>
 <td>boolean</td>
@@ -3560,7 +3709,7 @@ Without any, with <code>metrics.enable</code> off or while Alloy is off, no expo
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-  <span class="ss">main</span> <span class="o">=</span> <span class="s2">&quot;bba4b622-c8d1-4bdb-84d0-a8ecfb240ca8&quot;</span><span class="p">;</span>
+  <span class="ss">main</span> <span class="o">=</span> <span class="s2">"bba4b622-c8d1-4bdb-84d0-a8ecfb240ca8"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/finance/blob/main/nix/modules/actualbudget/metrics.nix"><code>nix/modules/actualbudget/metrics.nix</code></a></p>

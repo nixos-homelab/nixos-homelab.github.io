@@ -593,6 +593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -700,6 +711,90 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
   
 
     
@@ -3325,6 +3420,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3493,6 +3616,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3520,8 +3654,8 @@ keeping the dependencies of its repositories up to date.</p>
   <span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
     <span class="o">...</span>
     <span class="ss">homelab-development</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="ss">url</span> <span class="o">=</span> <span class="s2">&quot;github:nixos-homelab/development&quot;</span><span class="p">;</span>
-      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">&quot;nixpkgs&quot;</span><span class="p">;</span>
+      <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/development"</span><span class="p">;</span>
+      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
     <span class="p">};</span>
     <span class="o">...</span>
   <span class="p">};</span>
@@ -3535,7 +3669,89 @@ keeping the dependencies of its repositories up to date.</p>
   port 22 to Forgejo's built-in SSH server. An admin user is created at
   start, with a password <code>setup-secrets</code> generates into the Secret
   <code>forgejo-secrets</code> (<code>ADMIN_PASSWORD</code>).</li>
+<li><strong>paseo-relay</strong>: the <a href="https://github.com/getpaseo/paseo-relay">Paseo relay</a>,
+  built from a pinned commit, as one node, behind the Service <code>paseo-relay</code>
+  on port 4000, plain WebSocket: Paseo encrypts end to end. In the cluster,
+  pods labeled <code>cluster.local/paseo-relay-egress: allow</code> reach it. From
+  outside, clients reach it through the Gateway of <code>paseo-web</code> when that
+  module is enabled too.</li>
+<li><strong>paseo</strong>: a headless <a href="https://paseo.sh">Paseo</a> daemon for scheduled
+  Claude Code agents, with the <code>claude</code> CLI in its image and its home
+  directory (<code>~/.paseo</code>, <code>~/.claude</code>) on a volume. It has no ingress:
+  clients reach it only through a Paseo relay, by default the Service
+  <code>paseo-relay</code> in the namespace <code>paseo-relay</code>. The pairing links carry
+  <code>homelab.paseo.relay.publicEndpoint</code>, the address clients reach the
+  relay at: the <code>hostname</code> of <code>paseo-web</code> on port 443, over TLS, when
+  <code>paseo-relay</code> and <code>paseo-web</code> are enabled, to set otherwise. They open
+  the web app of <code>paseo-web</code> when that module is enabled (<code>appBaseUrl</code>),
+  else <code>https://app.paseo.sh</code>. Its pods may reach the relay and the
+  internet, for the Anthropic API. Clients show the daemon under the
+  hostname of its pod, <code>homelab.paseo.hostname</code> (<code>paseo</code> by default),
+  which stays the same across rollouts.</li>
 </ul>
+<p><code>settings</code> goes into <code>~/.paseo/config.json</code> at each start, merged over
+  what is there, with the keys of
+  <a href="https://paseo.sh/docs/configuration">the Paseo configuration</a>. Dictation,
+  for example, is on by default and downloads a local speech-to-text model
+  (461 MB in 0.19.2) at the first start; to turn it off:</p>
+<div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>paseo<span class="o">.</span>settings<span class="o">.</span>features<span class="o">.</span>dictation<span class="o">.</span><span class="ss">enabled</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+</code></pre></div>
+<p><code>setup-secrets</code> generates the daemon password into the Secret
+  <code>paseo-secrets</code> (<code>PASSWORD</code>). The Claude token is typed in: create one
+  with <code>claude setup-token</code>, then edit <code>PASEO_CLAUDE_CODE_OAUTH_TOKEN</code> in
+  <code>sudo setup-secrets</code> (it writes the Secret <code>paseo-claude</code> and restarts
+  the daemon), or create the Secret yourself:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s1">'Token: '</span><span class="w"> </span>token
+<span class="nb">printf</span><span class="w"> </span>%s<span class="w"> </span><span class="s2">"</span><span class="nv">$token</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>paseo-claude<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-file<span class="o">=</span><span class="nv">CLAUDE_CODE_OAUTH_TOKEN</span><span class="o">=</span>/dev/stdin
+kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment/paseo
+</code></pre></div>
+<p><code>environmentSecrets</code> hands other secrets of <code>setup-secrets</code> to the
+  daemon and its agents as environment variables, by variable name and
+  source. They go into the Secret <code>paseo-env</code>, and a change restarts the
+  daemon. The Ghostfolio token of the <code>ghostfolio</code> module of
+  homelab-finance, for example:</p>
+<div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>paseo<span class="o">.</span>environmentSecrets<span class="o">.</span><span class="ss">GHOSTFOLIO_TOKEN</span> <span class="o">=</span> <span class="s2">"GHOSTFOLIO_TOKEN"</span><span class="p">;</span>
+</code></pre></div>
+<p>Pair a client with the link <code>kubectl -n paseo exec deploy/paseo --
+  paseo daemon pair</code> prints. <code>claude-code</code> is unfree: allow it in
+  <code>nixpkgs.config.allowUnfreePredicate</code>.
+- <strong>paseo-web</strong>: the Paseo web app, for browsers, at <code>paseo.&lt;domain&gt;</code>
+  (<code>hostname</code>) behind a Gateway with a cert-manager certificate. It is the
+  browser build of the same Paseo as the <code>paseo</code> module, served by
+  static-web-server, and has no daemon of its own: it pairs with daemons
+  through their pairing links (<code>https://paseo.&lt;domain&gt;/#offer=...</code>) and
+  reaches them through the relay the link names, as the phone app does.
+  With <code>paseo-relay</code> enabled too, the Gateway sends the WebSocket path of
+  the relay (<code>/ws</code>) to it, so clients reach the web app and the relay at
+  the same hostname; the other paths of the relay (<code>/health</code>, <code>/ready</code>,
+  <code>/metrics</code>) stay inside the cluster. On start the app also tries a
+  daemon at <code>localhost:6767</code>, which turns it away unless its
+  <code>daemon.cors.allowedOrigins</code> lists the origin of the app.</p>
+<h2 id="monitoring">Monitoring</h2>
+<p>With the Alloy, Loki and Grafana modules of <code>homelab-monitoring</code> enabled:</p>
+<ul>
+<li><strong>paseo-relay</strong>: Alloy scrapes the metrics the relay serves at <code>/metrics</code>
+  on the relay port (<code>metrics.enable</code>), and the Workload dashboard gets a
+  row with them: whether it admits new connections, open WebSockets and
+  sessions, traffic, connections turned away or dropped, and delivery wait.
+  Grafana alerts when the relay refuses or closes connections at the
+  connection limit or under memory pressure (<code>alerts.enable</code>). Its logs (the
+  Elixir Logger, with the crash reports of a failed boot) are parsed into
+  level and message.</li>
+<li><strong>paseo</strong>: the daemon serves no metrics. Its logs (pino JSON from the
+  worker, plain lines from the supervisor) are parsed into level, message,
+  module and error, and Grafana alerts on them (<code>alerts.enable</code>): the daemon
+  off the relay without getting back on, a crash of the worker (the
+  supervisor restarts it inside the container, out of sight of the restart
+  alerts of <code>homelab-monitoring</code>), and schedules failing to run.</li>
+<li><strong>paseo-web</strong>: the logs of static-web-server are parsed into level,
+  message and component. Requests, and the 404s behind every path the app
+  routes itself, are demoted to debug.</li>
+</ul>
+<p>Both count toward the <code>development</code> area of the Home dashboard. Pod
+restarts, unready pods and failed scrapes have the generic alerts of
+<code>homelab-monitoring</code>.</p>
 
 
 

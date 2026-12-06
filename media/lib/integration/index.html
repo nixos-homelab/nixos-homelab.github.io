@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3386,6 +3470,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3634,8 +3746,8 @@ empty string is returned as-is.</p>
 <h3 id="arguments">Arguments</h3>
 <p><code>s</code> (<code>String</code>): The string to capitalize</p>
 <h3 id="example">Example</h3>
-<div class="highlight"><pre><span></span><code>capitalize <span class="s2">&quot;sonarr&quot;</span>
-<span class="o">=&gt;</span> <span class="s2">&quot;Sonarr&quot;</span>
+<div class="highlight"><pre><span></span><code>capitalize <span class="s2">"sonarr"</span>
+<span class="o">=&gt;</span> <span class="s2">"Sonarr"</span>
 </code></pre></div>
 <h2 id="libintegrationmkarrstackintegrationscript"><code>lib.integration.mkArrStackIntegrationScript</code></h2>
 <p>Build a shell script that idempotently registers an integration with
@@ -3658,14 +3770,14 @@ under in <code>settings.fields</code> (<em>optional</em>, required if <code>apiK
 <code>settings.fields</code> (<em>optional</em>)</p>
 <h3 id="example_1">Example</h3>
 <div class="highlight"><pre><span></span><code>integration<span class="o">.</span>mkArrStackIntegrationScript <span class="p">{</span>
-  <span class="ss">name</span> <span class="o">=</span> <span class="s2">&quot;Sonarr&quot;</span><span class="p">;</span>
-  <span class="ss">apiEndpoint</span> <span class="o">=</span> <span class="s2">&quot;http://prowlarr.prowlarr:9696/api/v1/applications&quot;</span><span class="p">;</span>
-  <span class="ss">authApiKeyVar</span> <span class="o">=</span> <span class="s2">&quot;PROWLARR_API_KEY&quot;</span><span class="p">;</span>
-  <span class="ss">apiKeyFieldName</span> <span class="o">=</span> <span class="s2">&quot;apiKey&quot;</span><span class="p">;</span>
-  <span class="ss">apiKeyVar</span> <span class="o">=</span> <span class="s2">&quot;SONARR_API_KEY&quot;</span><span class="p">;</span>
+  <span class="ss">name</span> <span class="o">=</span> <span class="s2">"Sonarr"</span><span class="p">;</span>
+  <span class="ss">apiEndpoint</span> <span class="o">=</span> <span class="s2">"http://prowlarr.prowlarr:9696/api/v1/applications"</span><span class="p">;</span>
+  <span class="ss">authApiKeyVar</span> <span class="o">=</span> <span class="s2">"PROWLARR_API_KEY"</span><span class="p">;</span>
+  <span class="ss">apiKeyFieldName</span> <span class="o">=</span> <span class="s2">"apiKey"</span><span class="p">;</span>
+  <span class="ss">apiKeyVar</span> <span class="o">=</span> <span class="s2">"SONARR_API_KEY"</span><span class="p">;</span>
   <span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="ss">implementation</span> <span class="o">=</span> <span class="s2">&quot;Sonarr&quot;</span><span class="p">;</span>
-    fields<span class="o">.</span><span class="ss">baseUrl</span> <span class="o">=</span> <span class="s2">&quot;http://sonarr.sonarr:8989&quot;</span><span class="p">;</span>
+    <span class="ss">implementation</span> <span class="o">=</span> <span class="s2">"Sonarr"</span><span class="p">;</span>
+    fields<span class="o">.</span><span class="ss">baseUrl</span> <span class="o">=</span> <span class="s2">"http://sonarr.sonarr:8989"</span><span class="p">;</span>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>

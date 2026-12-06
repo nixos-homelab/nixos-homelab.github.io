@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3336,6 +3420,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -3565,9 +3677,9 @@ them, for policies written by hand: port numbers, or <code>{ port; protocol; }</
 null, which leaves the field out.</p>
 <div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>kubernetes<span class="o">.</span>kubernetes<span class="o">.</span>resources<span class="o">.</span>ciliumNetworkPolicies<span class="o">.</span>dns<span class="o">.</span>spec<span class="o">.</span><span class="ss">egress</span> <span class="o">=</span> <span class="p">[</span>
   <span class="p">{</span>
-    <span class="ss">toEntities</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&quot;world&quot;</span> <span class="p">];</span>
+    <span class="ss">toEntities</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"world"</span> <span class="p">];</span>
     <span class="ss">toPorts</span> <span class="o">=</span> inputs<span class="o">.</span>homelab-networking<span class="o">.</span>lib<span class="o">.</span>toPorts <span class="p">[</span>
-      <span class="p">{</span> <span class="ss">port</span> <span class="o">=</span> <span class="mi">53</span><span class="p">;</span> <span class="ss">protocol</span> <span class="o">=</span> <span class="s2">&quot;UDP&quot;</span><span class="p">;</span> <span class="p">}</span>
+      <span class="p">{</span> <span class="ss">port</span> <span class="o">=</span> <span class="mi">53</span><span class="p">;</span> <span class="ss">protocol</span> <span class="o">=</span> <span class="s2">"UDP"</span><span class="p">;</span> <span class="p">}</span>
       <span class="mi">443</span>
     <span class="p">];</span>
   <span class="p">}</span>

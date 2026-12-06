@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3659,6 +3743,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../storage/options/local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../storage/options/nfs-provisioner/" class="md-nav__link">
         
   
@@ -4183,7 +4295,7 @@ four octets and a CIDR prefix length.</p>
 <p><code>prefixLength</code> (<code>Int</code>): The CIDR prefix length</p>
 <h3 id="example">Example</h3>
 <div class="highlight"><pre><span></span><code>ip <span class="mi">10</span> <span class="mi">42</span> <span class="mi">0</span> <span class="mi">5</span> <span class="mi">16</span>
-<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">&quot;10.42.0.5&quot;</span><span class="p">;</span> <span class="p">}</span>
+<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">"10.42.0.5"</span><span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
 <h2 id="libipv4cidrindex"><code>lib.ipv4.cidrIndex</code></h2>
 <p>Offset an ip record by <code>idx</code> addresses, keeping the same <code>prefixLength</code>.</p>
@@ -4191,8 +4303,8 @@ four octets and a CIDR prefix length.</p>
 <p><code>ip</code>: The ip record to offset</p>
 <p><code>idx</code> (<code>Int</code>): How many addresses to add (or, if negative, subtract)</p>
 <h3 id="example_1">Example</h3>
-<div class="highlight"><pre><span></span><code>toCIDR <span class="p">(</span>cidrIndex <span class="p">(</span>fromString <span class="s2">&quot;10.42.0.0/24&quot;</span><span class="p">)</span> <span class="mi">5</span><span class="p">)</span>
-<span class="o">=&gt;</span> <span class="s2">&quot;10.42.0.5/24&quot;</span>
+<div class="highlight"><pre><span></span><code>toCIDR <span class="p">(</span>cidrIndex <span class="p">(</span>fromString <span class="s2">"10.42.0.0/24"</span><span class="p">)</span> <span class="mi">5</span><span class="p">)</span>
+<span class="o">=&gt;</span> <span class="s2">"10.42.0.5/24"</span>
 </code></pre></div>
 <h2 id="libipv4tocidr"><code>lib.ipv4.toCIDR</code></h2>
 <p>Render an ip record as a CIDR string.</p>
@@ -4200,7 +4312,7 @@ four octets and a CIDR prefix length.</p>
 <p><code>addr</code>: The ip record to render</p>
 <h3 id="example_2">Example</h3>
 <div class="highlight"><pre><span></span><code>toCIDR <span class="p">(</span>ip <span class="mi">10</span> <span class="mi">42</span> <span class="mi">0</span> <span class="mi">5</span> <span class="mi">16</span><span class="p">)</span>
-<span class="o">=&gt;</span> <span class="s2">&quot;10.42.0.5/16&quot;</span>
+<span class="o">=&gt;</span> <span class="s2">"10.42.0.5/16"</span>
 </code></pre></div>
 <h2 id="libipv4tonetworkaddress"><code>lib.ipv4.toNetworkAddress</code></h2>
 <p>Drop the individual octets from an ip record, keeping just <code>address</code>
@@ -4209,7 +4321,7 @@ and <code>prefixLength</code>.</p>
 <p><code>addr</code>: The ip record to trim</p>
 <h3 id="example_3">Example</h3>
 <div class="highlight"><pre><span></span><code>toNetworkAddress <span class="p">(</span>ip <span class="mi">10</span> <span class="mi">42</span> <span class="mi">0</span> <span class="mi">5</span> <span class="mi">16</span><span class="p">)</span>
-<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">&quot;10.42.0.5&quot;</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="p">}</span>
+<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">"10.42.0.5"</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
 <h2 id="libipv4tonumber"><code>lib.ipv4.toNumber</code></h2>
 <p>Convert an ip record to its 32-bit integer representation.</p>
@@ -4227,15 +4339,15 @@ length. The inverse of <code>toNumber</code>.</p>
 <p><code>prefixLength</code> (<code>Int</code>): The CIDR prefix length</p>
 <h3 id="example_5">Example</h3>
 <div class="highlight"><pre><span></span><code>fromNumber <span class="mi">170524677</span> <span class="mi">16</span>
-<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">&quot;10.42.0.5&quot;</span><span class="p">;</span> <span class="p">}</span>
+<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">"10.42.0.5"</span><span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
 <h2 id="libipv4fromstring"><code>lib.ipv4.fromString</code></h2>
 <p>Parse a CIDR string into an ip record.</p>
 <h3 id="arguments_6">Arguments</h3>
 <p><code>str</code> (<code>String</code>): A string in <code>"a.b.c.d/prefixLength"</code> form</p>
 <h3 id="example_6">Example</h3>
-<div class="highlight"><pre><span></span><code>fromString <span class="s2">&quot;10.42.0.5/16&quot;</span>
-<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">&quot;10.42.0.5&quot;</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code>fromString <span class="s2">"10.42.0.5/16"</span>
+<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">"10.42.0.5"</span><span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
 <h2 id="libipv4fromipstring"><code>lib.ipv4.fromIPString</code></h2>
 <p>Parse a bare dotted-decimal string plus a separate prefix length into
@@ -4244,8 +4356,8 @@ an ip record.</p>
 <p><code>str</code> (<code>String</code>): A string in <code>"a.b.c.d"</code> form, with no prefix length</p>
 <p><code>prefixLength</code> (<code>Int</code>): The CIDR prefix length</p>
 <h3 id="example_7">Example</h3>
-<div class="highlight"><pre><span></span><code>fromIPString <span class="s2">&quot;10.42.0.5&quot;</span> <span class="mi">16</span>
-<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">&quot;10.42.0.5&quot;</span><span class="p">;</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code>fromIPString <span class="s2">"10.42.0.5"</span> <span class="mi">16</span>
+<span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">a</span> <span class="o">=</span> <span class="mi">10</span><span class="p">;</span> <span class="ss">b</span> <span class="o">=</span> <span class="mi">42</span><span class="p">;</span> <span class="ss">c</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="ss">d</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="ss">prefixLength</span> <span class="o">=</span> <span class="mi">16</span><span class="p">;</span> <span class="ss">address</span> <span class="o">=</span> <span class="s2">"10.42.0.5"</span><span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
 <h2 id="libipv4network"><code>lib.ipv4.network</code></h2>
 <p>Zero out the host bits of an ip record, returning the base address of
@@ -4253,8 +4365,8 @@ its subnet.</p>
 <h3 id="arguments_8">Arguments</h3>
 <p><code>addr</code>: The ip record to normalize</p>
 <h3 id="example_8">Example</h3>
-<div class="highlight"><pre><span></span><code>toCIDR <span class="p">(</span>network <span class="p">(</span>fromString <span class="s2">&quot;10.42.3.7/24&quot;</span><span class="p">))</span>
-<span class="o">=&gt;</span> <span class="s2">&quot;10.42.3.0/24&quot;</span>
+<div class="highlight"><pre><span></span><code>toCIDR <span class="p">(</span>network <span class="p">(</span>fromString <span class="s2">"10.42.3.7/24"</span><span class="p">))</span>
+<span class="o">=&gt;</span> <span class="s2">"10.42.3.0/24"</span>
 </code></pre></div>
 
 

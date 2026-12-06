@@ -636,6 +636,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-relay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-relay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo-web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo-web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../development/options/paseo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    paseo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3258,6 +3342,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../local-path/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    local-path
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../nfs-provisioner/" class="md-nav__link">
         
   
@@ -3514,7 +3626,7 @@
 <p>Whether Grafana alerts on PostgreSQL being down and on its backups.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable<span class="p">,</span> where homelab-monitoring&#39;s Grafana module is imported
+<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable<span class="p">,</span> where homelab-monitoring's Grafana module is imported
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/alerts.nix"><code>nix/modules/postgresql/alerts.nix</code></a></p>
 </td>
@@ -3562,10 +3674,10 @@
 <p><code>homelab.postgresql.databases.&lt;name&gt;.backup.schedule</code></p>
 <p>Cronjob notation of when the database should be dumped</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;10 3 * * *&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"10 3 * * *"</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;10 3 * * *&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"10 3 * * *"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
 </td>
@@ -3581,7 +3693,7 @@
 <p><code>homelab.postgresql.databases.&lt;name&gt;.dbName</code></p>
 <p>Name of the database</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;`&lt;serviceName&gt;`&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"`&lt;serviceName&gt;`"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
 </td>
@@ -3597,7 +3709,7 @@
 <p><code>homelab.postgresql.databases.&lt;name&gt;.namespace</code></p>
 <p>Namespace of the consumer, which gets the password of <code>username</code> as the Secret <code>postgresql-password</code>. Databases in one namespace share their username</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;`&lt;serviceName&gt;`&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"`&lt;serviceName&gt;`"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
 </td>
@@ -3629,7 +3741,7 @@
 <p><code>homelab.postgresql.databases.&lt;name&gt;.username</code></p>
 <p>Database username</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;`&lt;dbName&gt;`&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"`&lt;dbName&gt;`"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
 </td>
@@ -3699,7 +3811,7 @@
 <p><code>homelab.postgresql.extraSettings</code></p>
 <p>Additional postgresql.conf settings</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">""</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
 </td>
@@ -3716,7 +3828,7 @@
 <p>Whether the Workload dashboard has PostgreSQL's rows.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable<span class="p">,</span> where homelab-monitoring&#39;s Grafana module is imported
+<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable<span class="p">,</span> where homelab-monitoring's Grafana module is imported
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/grafana.nix"><code>nix/modules/postgresql/grafana.nix</code></a></p>
 </td>
@@ -3732,7 +3844,7 @@
 <p><code>homelab.postgresql.image.entrypoint</code></p>
 <p>The docker-entrypoint to install</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">&quot;The entrypoint from the official image&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="s2">"The entrypoint from the official image"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
 </td>
