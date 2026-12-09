@@ -3757,7 +3757,10 @@ feed it, for both cluster and host-level monitoring.</p>
   <code>homelab.grafana.dashboards.&lt;name&gt;</code> provisions a dashboard (read-only in
   the UI), and <code>homelab.grafana.homeDashboard</code> makes one Grafana's home. The modules' tiles
   (<code>homelab.grafana.home.tiles</code>) make a Home dashboard, which is the home by default.
-  <code>homelab.grafana.alerting</code> provisions alert rules and where they notify (see Alerting below).</li>
+  <code>homelab.grafana.alerting</code> provisions alert rules and where they notify (see Alerting below).
+  The agents of the configuration get <a href="https://github.com/grafana/mcp-grafana">mcp-grafana</a> as the MCP server
+  <code>grafana</code> (<code>homelab.mcp.servers</code> of <code>homelab-development</code>), with the read tools only, signed in as a Viewer
+  through the login headers Grafana trusts.</li>
 <li><strong>mimir</strong>: long-term Prometheus-compatible metrics storage.</li>
 <li><strong>loki</strong>: log storage, one binary on its volume, with <code>homelab.loki.retention</code> (30 days by default). On, it has
   Alloy ship the logs (see Logs below).</li>

@@ -3631,6 +3631,28 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/alerts.nix"><code>nix/modules/paseo/alerts.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.allowEgress" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.allowEgress"><code>allowEgress</code></a></td>
+<td>list of string</td>
+<td><code>[ ]</code></td>
+<td>Apps the pods of the daemon may reach besides the relay and the …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.allowEgress</code></p>
+<p>Apps the pods of the daemon may reach besides the relay and the internet, by the names of their egress
+policies: services in the cluster its agents use, such as <code>ghostfolio</code>.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+  <span class="s2">"ghostfolio"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.appBaseUrl" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.appBaseUrl"><code>appBaseUrl</code></a></td>
 <td>null or string</td>
@@ -3651,6 +3673,61 @@ Paseo: <code>app.baseUrl</code> of <code>~/.paseo/config.json</code>, else <code
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.beads.package" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.beads.package"><code>beads.<wbr>package</code></a></td>
+<td>null or package</td>
+<td><code>null</code></td>
+<td>br (<a href="https://github.com/Dicklesworthstone/beads_rust">beads_rust</a>), …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.beads.package</code></p>
+<p>br (<a href="https://github.com/Dicklesworthstone/beads_rust">beads_rust</a>), built with the MCP server: on the PATH, and
+<code>br serve</code> as the MCP server <code>beads</code> on the graph of <code>repository</code>, which <code>br</code> works on from any directory.
+Unfree: allow it with <code>nixpkgs.config.allowUnfreePredicate</code>.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/beads.nix"><code>nix/modules/paseo/beads.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.beads.repository" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.beads.repository"><code>beads.<wbr>repository</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>The checkout with the beads graph (<code>.beads/</code>), relative to …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.beads.repository</code></p>
+<p>The checkout with the beads graph (<code>.beads/</code>), relative to <code>~/Workspace</code>: one of <code>repositories</code>.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"agent/beads"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/beads.nix"><code>nix/modules/paseo/beads.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.beads.syncPackage" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.beads.syncPackage"><code>beads.<wbr>syncPackage</code></a></td>
+<td>null or package</td>
+<td><code>null</code></td>
+<td>What commits and pushes the graph of <code>repository</code>, run by a container …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.beads.syncPackage</code></p>
+<p>What commits and pushes the graph of <code>repository</code>, run by a container beside the daemon with the checkout as
+the only argument, each time <code>.beads/issues.jsonl</code> or a file in <code>.beads/graph</code> changes, and every 5 minutes.
+Null runs none.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/beads.nix"><code>nix/modules/paseo/beads.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.claudePackage" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.claudePackage"><code>claudePackage</code></a></td>
 <td>package</td>
@@ -3663,6 +3740,29 @@ Paseo: <code>app.baseUrl</code> of <code>~/.paseo/config.json</code>, else <code
 <p>The claude-code package to use. The <code>claude</code> CLI the daemon launches Claude agents with. Unfree: allow it with <code>nixpkgs.config.allowUnfreePredicate</code>.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>claude-code
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.claudeSettings" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.claudeSettings"><code>claudeSettings</code></a></td>
+<td>JSON value</td>
+<td><code>{ }<wbr></code></td>
+<td>Managed settings of Claude Code in the pod, …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.claudeSettings</code></p>
+<p>Managed settings of Claude Code in the pod, <code>/etc/claude-code/managed-settings.json</code> in the image: hooks,
+permissions and the like for every agent, which Claude Code ranks above the settings of the user and of
+projects. The keys are those of <a href="https://code.claude.com/docs/en/settings">the settings of Claude Code</a>.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  permissions<span class="o">.</span><span class="ss">allow</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"Bash(git status)"</span> <span class="p">];</span>
+<span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>
@@ -3728,6 +3828,185 @@ setup-secrets writes them into the Secret <code>paseo-env</code> and restarts th
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.extraPackages" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.extraPackages"><code>extraPackages</code></a></td>
+<td>list of package</td>
+<td><code>[ ]</code></td>
+<td>More packages on the PATH of the daemon and its agents: tools the agents …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.extraPackages</code></p>
+<p>More packages on the PATH of the daemon and its agents: tools the agents of schedules call. The image has
+Paseo, Claude Code and the usual command line tools already: bash, coreutils, findutils, diffutils, grep, sed,
+awk, tar, gzip, xz, zstd, unzip, less, file, which, procps, util-linux, patch, ripgrep, fd, tree, curl, jq,
+git, gh and inotify-tools.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> pkgs<span class="o">.</span>python3 <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.git.credentialHelper" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.git.credentialHelper"><code>git.<wbr>credentialHelper</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>The git credential helper for <code>https://github.com</code>, a command git runs …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.git.credentialHelper</code></p>
+<p>The git credential helper for <code>https://github.com</code>, a command git runs with <code>get</code>, <code>store</code> or <code>erase</code>, and
+with the path of the repository (<code>useHttpPath</code>). It picks a token from <code>tokenDirectory</code>, for instance the
+read-write one where it can push, else the read-only one. The containers that clone and push use it too.
+Null leaves git without credentials.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"</span><span class="si">${</span>agent-tools<span class="si">}</span><span class="s2">/bin/git-credential-agent"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.git.defaultOwner" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.git.defaultOwner"><code>git.<wbr>defaultOwner</code></a></td>
+<td>null or string</td>
+<td><code>the first owner in…</code></td>
+<td>The owner in <code>tokens</code> whose token Nix uses for repositories on GitHub of …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.git.defaultOwner</code></p>
+<p>The owner in <code>tokens</code> whose token Nix uses for repositories on GitHub of owners without one: the read-only
+one, else the read-write one. Anonymous requests to GitHub have a low rate limit.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>the first owner <span class="k">in</span> <span class="err">`</span>tokens<span class="err">`</span><span class="p">,</span> by name
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.git.gh" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.git.gh"><code>git.<wbr>gh</code></a></td>
+<td>package</td>
+<td><code>pkgs.<wbr>gh</code></td>
+<td><code>gh</code> in the image, for instance a wrapper that sets <code>GH_TOKEN</code> from …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.git.gh</code></p>
+<p><code>gh</code> in the image, for instance a wrapper that sets <code>GH_TOKEN</code> from <code>tokenDirectory</code> for the repository it works on.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>gh
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.git.tokenDirectory" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.git.tokenDirectory"><code>git.<wbr>tokenDirectory</code></a></td>
+<td>string (read-<wbr>only)</td>
+<td><code>&quot;/<wbr>run/<wbr>secrets/<wbr>github&quot;</code></td>
+<td>Where the pod has the tokens: <code>ro/&lt;owner&gt;</code> and <code>rw/&lt;owner&gt;</code>, a file …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.git.tokenDirectory</code></p>
+<p>Where the pod has the tokens: <code>ro/&lt;owner&gt;</code> and <code>rw/&lt;owner&gt;</code>, a file each, owner in lower case.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"/run/secrets/github"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.git.tokens" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.git.tokens"><code>git.<wbr>tokens</code></a></td>
+<td>attribute set of non-<wbr>…</td>
+<td><code>{ }<wbr></code></td>
+<td>Fine-grained GitHub tokens of the daemon per GitHub user or …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.git.tokens</code></p>
+<p>Fine-grained GitHub tokens of the daemon per GitHub user or organization: a read-only one (<code>ro</code>), a
+read-write one (<code>rw</code>) or both. Each is the <code>setup-secrets</code> source <code>PASEO_GITHUB_TOKEN_&lt;OWNER&gt;_&lt;RO|RW&gt;</code> (upper
+case, <code>-</code> as <code>_</code>), typed in, and goes into the Secret <code>paseo-github</code>, mounted at
+<code>&lt;tokenDirectory&gt;/&lt;ro|rw&gt;/&lt;owner&gt;</code> (owner in lower case) for <code>credentialHelper</code> and <code>gh</code> to pick from. With
+<code>nix.enable</code>, Nix fetches <code>github:</code> inputs with the read-only token of the owner of the repository, else the
+read-write one, and with that of <code>defaultOwner</code> for every other repository on GitHub. Nix fetches <code>git+https:</code>
+and <code>git+ssh:</code> inputs on GitHub with git, over HTTPS with <code>credentialHelper</code>.</p>
+<p><strong>Type</strong> <code>attribute set of non-empty (list of (one of &quot;ro&quot;, &quot;rw&quot;))</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">nixos-homelab</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"ro"</span>
+    <span class="s2">"rw"</span>
+  <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.git.user.email" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.git.user.email"><code>git.<wbr>user.<wbr>email</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td><code>user.email</code> of git in the pod.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.git.user.email</code></p>
+<p><code>user.email</code> of git in the pod.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.git.user.name" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.git.user.name"><code>git.<wbr>user.<wbr>name</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td><code>user.name</code> of git in the pod, the author of the commits of the agents.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.git.user.name</code></p>
+<p><code>user.name</code> of git in the pod, the author of the commits of the agents.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.homeFiles" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.homeFiles"><code>homeFiles</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>Files linked into the home directory at each start, by path relative to …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.homeFiles</code></p>
+<p>Files linked into the home directory at each start, by path relative to it: configuration of the tools of the
+agents, such as <code>.claude/CLAUDE.md</code> for Claude Code. The link replaces a file at that path.</p>
+<p><strong>Type</strong> <code>attribute set of absolute path</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="s2">".claude/CLAUDE.md"</span> <span class="o">=</span> pkgs<span class="o">.</span>writeText <span class="s2">"CLAUDE.md"</span> <span class="s2">"Commit with git in ~/Workspace."</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.hostname" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.hostname"><code>hostname</code></a></td>
 <td>string</td>
@@ -3746,6 +4025,183 @@ when a rollout replaces the pod, whose name would otherwise be the hostname.</p>
 <div class="highlight"><pre><span></span><code><span class="s2">"nas"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.kubernetes.clusterRoles" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.kubernetes.clusterRoles"><code>kubernetes.<wbr>clusterRoles</code></a></td>
+<td>list of string</td>
+<td><code>[ ]</code></td>
+<td>ClusterRoles bound to the ServiceAccount <code>paseo</code> of the pod, for kubectl …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.kubernetes.clusterRoles</code></p>
+<p>ClusterRoles bound to the ServiceAccount <code>paseo</code> of the pod, for kubectl in the pod, which signs in with the
+token of that account. Empty: no ServiceAccount and no kubectl.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+  <span class="s2">"view"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/kubernetes.nix"><code>nix/modules/paseo/kubernetes.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.mcpServers" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.mcpServers"><code>mcpServers</code></a></td>
+<td>attribute set of (JSON…</td>
+<td><code>{ }<wbr></code></td>
+<td>MCP servers of Claude Code in the pod, by name, in the form of …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.mcpServers</code></p>
+<p>MCP servers of Claude Code in the pod, by name, in the form of <code>mcpServers</code> in <code>~/.claude.json</code>: they go there
+at each start, replacing servers of the same name, so the servers added with <code>claude mcp add</code> stay. Paseo
+adds its own tools to each agent itself.</p>
+<p><strong>Type</strong> <code>attribute set of (JSON value)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  nixos<span class="o">.</span><span class="ss">command</span> <span class="o">=</span> lib<span class="o">.</span>getExe pkgs<span class="o">.</span>mcp-nixos<span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.nix.enable"><code>nix.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to enable Nix for the agents, with a separate store on a volume …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.nix.enable</code></p>
+<p>Whether to enable Nix for the agents, with a separate store on a volume of <code>storage</code> mounted at <code>/nix</code>, single-user and without
+the build sandbox. Before the daemon starts, the store paths of the image are copied into it, so the daemon runs
+from there
+.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/nix.nix"><code>nix/modules/paseo/nix.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.gc.interval" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.nix.gc.interval"><code>nix.<wbr>gc.<wbr>interval</code></a></td>
+<td>positive integer,…</td>
+<td><code>7 * 24 * 60 * 60</code></td>
+<td>Seconds between two garbage collections of the store, by a container …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.nix.gc.interval</code></p>
+<p>Seconds between two garbage collections of the store, by a container beside the daemon. What the image
+holds, the profiles and the GC roots of the agents (<code>result</code> links, say) stay, as do the store paths their
+processes use.</p>
+<p><strong>Type</strong> <code>positive integer, meaning &gt;0</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="mi">7</span> <span class="o">*</span> <span class="mi">24</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/nix.nix"><code>nix/modules/paseo/nix.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.gc.options" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.nix.gc.options"><code>nix.<wbr>gc.<wbr>options</code></a></td>
+<td>list of string</td>
+<td><code>[ ]</code></td>
+<td>Arguments of <code>nix-collect-garbage</code>.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.nix.gc.options</code></p>
+<p>Arguments of <code>nix-collect-garbage</code>.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+  <span class="s2">"--delete-older-than"</span>
+  <span class="s2">"30d"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/nix.nix"><code>nix/modules/paseo/nix.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.package" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.nix.package"><code>nix.<wbr>package</code></a></td>
+<td>package</td>
+<td><code>pkgs.<wbr>nix</code></td>
+<td>The nix package to use.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.nix.package</code></p>
+<p>The nix package to use.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>nix
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/nix.nix"><code>nix/modules/paseo/nix.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.storage" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.nix.storage"><code>nix.<wbr>storage</code></a></td>
+<td>string</td>
+<td><code>&quot;100Gi&quot;</code></td>
+<td>Size of the volume with the Nix store.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.nix.storage</code></p>
+<p>Size of the volume with the Nix store.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"100Gi"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/nix.nix"><code>nix/modules/paseo/nix.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.substituters" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.nix.substituters"><code>nix.<wbr>substituters</code></a></td>
+<td>list of string</td>
+<td><code>[ &quot;https:/<wbr>/<wbr>cache.<wbr>nixos.<wbr>…</code></td>
+<td>Binary caches Nix substitutes from.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.nix.substituters</code></p>
+<p>Binary caches Nix substitutes from.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+  <span class="s2">"https://cache.nixos.org"</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/nix.nix"><code>nix/modules/paseo/nix.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.trustedPublicKeys" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.nix.trustedPublicKeys"><code>nix.<wbr>trustedPublicKeys</code></a></td>
+<td>list of string</td>
+<td><code>[ &quot;cache.<wbr>nixos.<wbr>org-<wbr>…</code></td>
+<td>Keys of the binary caches.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.nix.trustedPublicKeys</code></p>
+<p>Keys of the binary caches.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+  <span class="s2">"cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/nix.nix"><code>nix/modules/paseo/nix.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.package" tabindex="0">
@@ -3832,6 +4288,66 @@ when a rollout replaces the pod, whose name would otherwise be the hostname.</p>
 <div class="highlight"><pre><span></span><code><span class="no">false</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.repositories" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.repositories"><code>repositories</code></a></td>
+<td>list of (submodule)</td>
+<td><code>[ ]</code></td>
+<td>GitHub repositories checked out in <code>~/Workspace</code> of the daemon.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.repositories</code></p>
+<p>GitHub repositories checked out in <code>~/Workspace</code> of the daemon. Before the daemon starts, a container clones
+those that are missing over HTTPS, with <code>git.credentialHelper</code>, and fetches the others. It never
+checks out, resets or merges: the working trees stay as the agents left them.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+  <span class="p">{</span>
+    <span class="ss">path</span> <span class="o">=</span> <span class="s2">"homelab/development"</span><span class="p">;</span>
+    <span class="ss">repo</span> <span class="o">=</span> <span class="s2">"nixos-homelab/development"</span><span class="p">;</span>
+  <span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.repositories.*.path" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.repositories.*.path"><code>repositories.<wbr>*.<wbr>path</code></a></td>
+<td>string matching the…</td>
+<td>—</td>
+<td>Where it is checked out, relative to <code>~/Workspace</code>.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.repositories.*.path</code></p>
+<p>Where it is checked out, relative to <code>~/Workspace</code>.</p>
+<p><strong>Type</strong> <code>string matching the pattern [^/].*</code></p>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"homelab/development"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.repositories.*.repo" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.repositories.*.repo"><code>repositories.<wbr>*.<wbr>repo</code></a></td>
+<td>string matching the…</td>
+<td>—</td>
+<td>The repository, <code>owner/name</code>.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.repositories.*.repo</code></p>
+<p>The repository, <code>owner/name</code>.</p>
+<p><strong>Type</strong> <code>string matching the pattern [A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+</code></p>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"nixos-homelab/development"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/git.nix"><code>nix/modules/paseo/git.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.settings" tabindex="0">

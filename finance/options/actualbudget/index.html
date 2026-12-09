@@ -3732,6 +3732,23 @@ Without any, with <code>metrics.enable</code> off or while Alloy is off, no expo
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/finance/blob/main/nix/modules/actualbudget/grafana.nix"><code>nix/modules/actualbudget/grafana.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.actualbudget.mcp.budgetSyncId" tabindex="0">
+<td><a class="nd-name" href="#homelab.actualbudget.mcp.budgetSyncId"><code>mcp.<wbr>budgetSyncId</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>Sync ID of the budget the MCP server reads (Settings, Advanced, Sync …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.actualbudget.mcp.budgetSyncId</code></p>
+<p>Sync ID of the budget the MCP server reads (Settings, Advanced, Sync ID). Null leaves it to actual-mcp, which
+takes the first budget the server lists.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/finance/blob/main/nix/modules/actualbudget/mcp.nix"><code>nix/modules/actualbudget/mcp.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.actualbudget.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.actualbudget.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>

@@ -3669,6 +3669,16 @@ keeping the dependencies of its repositories up to date.</p>
   port 22 to Forgejo's built-in SSH server. An admin user is created at
   start, with a password <code>setup-secrets</code> generates into the Secret
   <code>forgejo-secrets</code> (<code>ADMIN_PASSWORD</code>).</li>
+<li><strong>mcp</strong>: <code>homelab.mcp.servers</code>, the MCP servers of the workloads. Each
+  workload module declares its own, whether the workload runs in the
+  configuration or not, and each agent host runs those of the workloads
+  it reaches: the <code>paseo</code> module here, an agent sandbox elsewhere. A
+  server is a stdio package that reaches its workload at
+  <code>HOMELAB_MCP_URL</code>, signs in as <code>HOMELAB_MCP_USER</code> where the workload
+  trusts a user name, and reads its <code>secrets</code> from environment variables
+  of those names. Each host has credentials of its own. <code>running</code> says
+  whether the workload runs in the configuration, <code>service</code> is where it
+  answers and <code>egress</code> the policy that lets a pod reach it.</li>
 <li><strong>paseo-relay</strong>: the <a href="https://github.com/getpaseo/paseo-relay">Paseo relay</a>,
   built from a pinned commit, as one node, behind the Service <code>paseo-relay</code>
   on port 4000, plain WebSocket: Paseo encrypts end to end. In the cluster,
@@ -3713,6 +3723,74 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   homelab-finance, for example:</p>
 <div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>paseo<span class="o">.</span>environmentSecrets<span class="o">.</span><span class="ss">GHOSTFOLIO_TOKEN</span> <span class="o">=</span> <span class="s2">"GHOSTFOLIO_TOKEN"</span><span class="p">;</span>
 </code></pre></div>
+<p><code>allowEgress</code> lets the daemon and its agents reach apps in the cluster
+  besides the relay, by the names of their egress policies, such as
+  <code>[ "ghostfolio" ]</code> for the Ghostfolio API at
+  <code>http://ghostfolio.ghostfolio:3333</code>. The image has Paseo, Claude Code
+  and the usual command line tools (bash, coreutils, findutils, grep, sed,
+  awk, curl, jq, ripgrep, git, gh and more, listed at <code>extraPackages</code>);
+  <code>extraPackages</code> adds tools the agents call, such as <code>[ pkgs.python3 ]</code>.
+  <code>mcpServers</code> goes into <code>mcpServers</code> of <code>~/.claude.json</code> at each start,
+  replacing servers of the same name, and <code>homeFiles</code> links files into
+  the home directory, such as <code>.claude/CLAUDE.md</code>.</p>
+<p><code>repositories</code> are GitHub repositories the agents work in, checked out
+  under <code>~/Workspace</code> on the volume. Before the daemon starts, a container
+  clones the missing ones and fetches the others, without touching a
+  working tree: no checkout, reset or merge. <code>git.tokens</code> gives the pod
+  a read-only token, a read-write one or both per GitHub user or
+  organization. Each token is typed in, as
+  <code>PASEO_GITHUB_TOKEN_&lt;OWNER&gt;_&lt;RO|RW&gt;</code> in <code>sudo setup-secrets</code> (upper
+  case, <code>-</code> as <code>_</code>), and lands in the Secret <code>paseo-github</code>, which the pod
+  mounts as <code>ro/&lt;owner&gt;</code> and <code>rw/&lt;owner&gt;</code> under <code>git.tokenDirectory</code>, so a
+  new token needs no restart. <code>git.credentialHelper</code> is the git credential
+  helper that picks from them, and <code>git.gh</code> the <code>gh</code> of the image, such
+  as a wrapper that sets <code>GH_TOKEN</code> the same way. Nix fetches with the
+  read-only token of each owner, else the read-write one. <code>git.user</code> is
+  the identity of the commits.</p>
+<div class="highlight"><pre><span></span><code>homelab<span class="o">.</span><span class="ss">paseo</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="ss">repositories</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="ss">repo</span> <span class="o">=</span> <span class="s2">"nixos-homelab/development"</span><span class="p">;</span>
+      <span class="ss">path</span> <span class="o">=</span> <span class="s2">"homelab/development"</span><span class="p">;</span>
+    <span class="p">}</span>
+  <span class="p">];</span>
+  git<span class="o">.</span>tokens<span class="o">.</span><span class="ss">nixos-homelab</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"ro"</span> <span class="s2">"rw"</span> <span class="p">];</span>
+  git<span class="o">.</span><span class="ss">credentialHelper</span> <span class="o">=</span> <span class="s2">"/path/to/git-credential-helper"</span><span class="p">;</span>
+  git<span class="o">.</span><span class="ss">user</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">name</span> <span class="o">=</span> <span class="s2">"Paseo"</span><span class="p">;</span>
+    <span class="ss">email</span> <span class="o">=</span> <span class="s2">"paseo@example.org"</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>nix.enable</code> puts Nix in the pod with a separate store, on a volume of
+  <code>nix.storage</code> (100Gi by default) mounted at <code>/nix</code>, substituting from
+  cache.nixos.org. The image runs from the <code>/nix/store</code> inside it, which the
+  volume hides, so before the daemon starts a container copies the store
+  paths of the image that the volume lacks into it and registers them,
+  with a GC root. Nix then works as a single user on a writable <code>/nix</code>,
+  and what it builds runs like anything else; builds go without the
+  sandbox, which needs user namespaces the pod doesn't get. A container
+  beside the daemon collects garbage once a week (<code>nix.gc.interval</code>),
+  keeping the image, profiles and the GC roots of the agents; the pod
+  shares one process namespace, so store paths that running processes use
+  stay too.</p>
+<p>The agents get the MCP servers in <code>homelab.mcp.servers</code> (see <strong>mcp</strong>) of
+  the workloads that run in the configuration, signed in as <code>paseo</code>
+  where the workload trusts a user name, and the pod may reach those
+  workloads. Each credential of a server is typed in as <code>PASEO_&lt;NAME&gt;</code> in
+  <code>sudo setup-secrets</code> and reaches the server as the environment
+  variable <code>&lt;NAME&gt;</code>.</p>
+<p><code>kubernetes.clusterRoles</code> binds these ClusterRoles to the ServiceAccount
+  <code>paseo</code>, whose token the pod mounts, puts kubectl in the image and lets
+  the pod reach the API server. kubectl signs in with the token, as no
+  kubeconfig is there.</p>
+<p><code>beads.package</code> is br
+  (<a href="https://github.com/Dicklesworthstone/beads_rust">beads_rust</a>), for the
+  graph in the checkout <code>beads.repository</code>: on the <code>PATH</code>, working on that
+  graph from any directory, and as the MCP server <code>beads</code>.
+  <code>beads.syncPackage</code> commits and pushes the graph: a container runs it
+  with the checkout as argument whenever <code>.beads/issues.jsonl</code> or a file
+  in <code>.beads/graph</code> changes, and every 5 minutes.</p>
 <p>Pair a client with the link <code>kubectl -n paseo exec deploy/paseo --
   paseo daemon pair</code> prints. <code>claude-code</code> is unfree: allow it in
   <code>nixpkgs.config.allowUnfreePredicate</code>.
