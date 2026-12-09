@@ -3720,7 +3720,7 @@ demotion's <code>enable</code>. Off, every message keeps the level it came with.
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.fields" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.fields"><code>logs.<wbr>fields</code></a></td>
-<td>attribute set of list of string</td>
+<td>attribute set of list…</td>
 <td><code>{ caller = [ &quot;caller&quot;…</code></td>
 <td>The canonical field names and the raw names formats find them under.</td>
 </tr>
@@ -3730,6 +3730,7 @@ demotion's <code>enable</code>. Off, every message keeps the level it came with.
 <p>The canonical field names and the raw names formats find them under. These, and only these, become structured
 metadata (Alloy seeds an entry's labels into the extracted map, so no catch-all can tell fields from labels);
 <code>keepRaw</code> keeps the rest.</p>
+<p><strong>Type</strong> <code>attribute set of list of string</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
   <span class="ss">caller</span> <span class="o">=</span> <span class="p">[</span>
@@ -3812,7 +3813,7 @@ metadata (Alloy seeds an entry's labels into the extracted map, so no catch-all 
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.formats"><code>logs.<wbr>formats</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>Parsers by name.</td>
 </tr>
@@ -3821,6 +3822,7 @@ metadata (Alloy seeds an entry's labels into the extracted map, so no catch-all 
 <p><code>homelab.alloy.logs.formats</code></p>
 <p>Parsers by name. This module has the generic ones (logfmt, json, klog, go, golog, plain); a module adds the
 dialects of its apps next to them.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -3908,7 +3910,7 @@ before them (a stack trace, a pretty-printed object), up to 500 lines. Null for 
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.levels" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.formats.&lt;name&gt;.levels"><code>logs.<wbr>formats.<wbr>&lt;name&gt;.<wbr>levels</code></a></td>
-<td>attribute set of list of string</td>
+<td>attribute set of list…</td>
 <td><code>{ }<wbr></code></td>
 <td>Raw levels of this format and the canonical level each means, over …</td>
 </tr>
@@ -3917,6 +3919,7 @@ before them (a stack trace, a pretty-printed object), up to 500 lines. Null for 
 <p><code>homelab.alloy.logs.formats.&lt;name&gt;.levels</code></p>
 <p>Raw levels of this format and the canonical level each means, over <code>homelab.alloy.logs.levels</code>, compared
 lowercased.</p>
+<p><strong>Type</strong> <code>attribute set of list of string</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -3935,7 +3938,7 @@ lowercased.</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.stages" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.formats.&lt;name&gt;.stages"><code>logs.<wbr>formats.<wbr>&lt;name&gt;.<wbr>stages</code></a></td>
-<td>strings concatenated with &quot;\n&quot;</td>
+<td>strings concatenated…</td>
 <td>—</td>
 <td><code>loki.process</code> stages that parse a record.</td>
 </tr>
@@ -3947,12 +3950,13 @@ stays whole), <code>level</code> with the raw level, and other fields either und
 (<code>homelab.alloy.logs.fields</code>) or under <code>f.&lt;raw name&gt;</code>. A <code>program</code> sets the label of that name, for
 containers that run several programs. Match the message with <code>(?s)</code> so it keeps the lines of a multiline
 record.</p>
+<p><strong>Type</strong> <code>strings concatenated with &quot;\n&quot;</code></p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.journal"><code>logs.<wbr>journal</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>Programs in the journal (<code>SYSLOG_IDENTIFIER</code>, else the command) and the …</td>
 </tr>
@@ -3961,6 +3965,7 @@ record.</p>
 <p><code>homelab.alloy.logs.journal</code></p>
 <p>Programs in the journal (<code>SYSLOG_IDENTIFIER</code>, else the command) and the format of their messages. The others
 get a generic format by the look of each message, and the level of their priority.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -3969,7 +3974,7 @@ get a generic format by the look of each message, and the level of their priorit
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.demote" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.journal.&lt;name&gt;.demote"><code>logs.<wbr>journal.<wbr>&lt;name&gt;.<wbr>demote</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>Messages of this source that say nothing worth their level, by name: a …</td>
 </tr>
@@ -3979,6 +3984,7 @@ get a generic format by the look of each message, and the level of their priorit
 <p>Messages of this source that say nothing worth their level, by name: a health check, a heartbeat, a line whose
 content is all in fields. They get <code>level</code> in place of the one they came with, while <code>enable</code>, which follows
 <code>homelab.alloy.logs.demoteNoise</code>, is on.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -4070,7 +4076,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.examples.*.expect" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.journal.&lt;name&gt;.examples.*.expect"><code>logs.<wbr>journal.<wbr>&lt;name&gt;.<wbr>examples.<wbr>*.<wbr>expect</code></a></td>
-<td>list of attribute set of anything</td>
+<td>list of attribute set…</td>
 <td><code>[ ]</code></td>
 <td>The records Loki must hold afterwards, in order: <code>message</code>, <code>level</code>, and …</td>
 </tr>
@@ -4079,6 +4085,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><code>homelab.alloy.logs.journal.&lt;name&gt;.examples.*.expect</code></p>
 <p>The records Loki must hold afterwards, in order: <code>message</code>, <code>level</code>, and optionally <code>program</code>,
 <code>service_name</code> and <code>fields</code> (structured metadata that must be present with these values).</p>
+<p><strong>Type</strong> <code>list of attribute set of anything</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
@@ -4197,7 +4204,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.levels" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.levels"><code>logs.<wbr>levels</code></a></td>
-<td>attribute set of list of string</td>
+<td>attribute set of list…</td>
 <td><code>{ debug = [ &quot;dbg&quot;…</code></td>
 <td>The canonical levels and the raw levels each stands for, compared …</td>
 </tr>
@@ -4207,6 +4214,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p>The canonical levels and the raw levels each stands for, compared lowercased. A record's level is one of these
 names, <code>defaultLevel</code> for a record without a level, or <code>unknown</code> for a raw level the table lacks; a format adds
 raw levels of its own in its <code>levels</code>.</p>
+<p><strong>Type</strong> <code>attribute set of list of string</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
   <span class="ss">debug</span> <span class="o">=</span> <span class="p">[</span>
@@ -4257,7 +4265,7 @@ raw levels of its own in its <code>levels</code>.</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pipeline" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.pipeline"><code>logs.<wbr>pipeline</code></a></td>
-<td>strings concatenated with &quot;\n&quot; (read-only)</td>
+<td>strings concatenated…</td>
 <td>—</td>
 <td>The generated <code>loki.process</code> components, read-only: what …</td>
 </tr>
@@ -4265,12 +4273,13 @@ raw levels of its own in its <code>levels</code>.</p>
 <td colspan="4">
 <p><code>homelab.alloy.logs.pipeline</code></p>
 <p>The generated <code>loki.process</code> components, read-only: what <code>lib.logs.check</code> runs.</p>
+<p><strong>Type</strong> <code>strings concatenated with &quot;\n&quot; (read-only)</code></p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.pods"><code>logs.<wbr>pods</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>Containers and the format of their lines, set by the module that runs …</td>
 </tr>
@@ -4279,6 +4288,7 @@ raw levels of its own in its <code>levels</code>.</p>
 <p><code>homelab.alloy.logs.pods</code></p>
 <p>Containers and the format of their lines, set by the module that runs them. A container no entry names gets a
 generic format by the look of each line, and no multiline records.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -4319,7 +4329,7 @@ generic format by the look of each line, and no multiline records.</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.demote" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.pods.&lt;name&gt;.demote"><code>logs.<wbr>pods.<wbr>&lt;name&gt;.<wbr>demote</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>Messages of this source that say nothing worth their level, by name: a …</td>
 </tr>
@@ -4329,6 +4339,7 @@ generic format by the look of each line, and no multiline records.</p>
 <p>Messages of this source that say nothing worth their level, by name: a health check, a heartbeat, a line whose
 content is all in fields. They get <code>level</code> in place of the one they came with, while <code>enable</code>, which follows
 <code>homelab.alloy.logs.demoteNoise</code>, is on.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -4420,7 +4431,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.examples.*.expect" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.pods.&lt;name&gt;.examples.*.expect"><code>logs.<wbr>pods.<wbr>&lt;name&gt;.<wbr>examples.<wbr>*.<wbr>expect</code></a></td>
-<td>list of attribute set of anything</td>
+<td>list of attribute set…</td>
 <td><code>[ ]</code></td>
 <td>The records Loki must hold afterwards, in order: <code>message</code>, <code>level</code>, and …</td>
 </tr>
@@ -4429,6 +4440,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><code>homelab.alloy.logs.pods.&lt;name&gt;.examples.*.expect</code></p>
 <p>The records Loki must hold afterwards, in order: <code>message</code>, <code>level</code>, and optionally <code>program</code>,
 <code>service_name</code> and <code>fields</code> (structured metadata that must be present with these values).</p>
+<p><strong>Type</strong> <code>list of attribute set of anything</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
@@ -4586,7 +4598,7 @@ headers.</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.sources" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.logs.sources"><code>logs.<wbr>sources</code></a></td>
-<td>strings concatenated with &quot;\n&quot; (read-only)</td>
+<td>strings concatenated…</td>
 <td>—</td>
 <td>The generated source components, read-only.</td>
 </tr>
@@ -4594,6 +4606,7 @@ headers.</p>
 <td colspan="4">
 <p><code>homelab.alloy.logs.sources</code></p>
 <p>The generated source components, read-only.</p>
+<p><strong>Type</strong> <code>strings concatenated with &quot;\n&quot; (read-only)</code></p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
 </td>
 </tr>
@@ -4631,7 +4644,7 @@ headers.</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.monitors"><code>monitors</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>What Alloy scrapes, a ServiceMonitor each.</td>
 </tr>
@@ -4642,6 +4655,7 @@ headers.</p>
 gets scraped exactly when Alloy is on: no flag per monitor. Every target gets a <code>node</code> label, the node of the
 pod behind it; the rest are the operator's (<code>namespace</code>, <code>service</code>, <code>pod</code>, <code>container</code>, <code>endpoint</code>, <code>job</code>,
 <code>instance</code>), and a target's own labels of those names are kept as <code>exported_&lt;name&gt;</code>.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -4749,7 +4763,7 @@ its own, <code>&lt;name&gt;-metrics-policy</code>, for targets without an instan
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.podPort" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.monitors.&lt;name&gt;.podPort"><code>monitors.<wbr>&lt;name&gt;.<wbr>podPort</code></a></td>
-<td>null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)</td>
+<td>null or 16 bit unsigned…</td>
 <td><code>null</code></td>
 <td>The metrics port of the pods behind the Service, as the container has …</td>
 </tr>
@@ -4760,6 +4774,7 @@ its own, <code>&lt;name&gt;-metrics-policy</code>, for targets without an instan
 of its own, <code>&lt;name&gt;-metrics</code>, that lets Alloy reach the pods on this port alone, and <code>egress</code> defaults to
 it: Alloy reaches no other port of the workload. Null for targets whose policies are made elsewhere (host
 network, a static policy).</p>
+<p><strong>Type</strong> <code>null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
@@ -4816,7 +4831,7 @@ network, a static policy).</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.nodeTargets" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.nodeTargets"><code>nodeTargets</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>Exporters running on the hosts themselves (NixOS services, not pods), …</td>
 </tr>
@@ -4827,6 +4842,7 @@ network, a static policy).</p>
 node's address and this port, with <code>job</code> the name and <code>instance</code> and <code>node</code> the node's name. Alloy carries the
 target's egress label, <code>cluster.local/&lt;name&gt;-egress: allow</code>, which the CNI module turns into egress to the
 hosts on that port. Like the monitors, scraped exactly while Alloy is on.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -4835,7 +4851,7 @@ hosts on that port. Like the monitors, scraped exactly while Alloy is on.</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.nodeTargets.&lt;name&gt;.port" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.nodeTargets.&lt;name&gt;.port"><code>nodeTargets.<wbr>&lt;name&gt;.<wbr>port</code></a></td>
-<td>16 bit unsigned integer; between 0 and 65535 (both inclusive)</td>
+<td>16 bit unsigned…</td>
 <td>—</td>
 <td>The port the exporter listens on, on every node.</td>
 </tr>
@@ -4843,6 +4859,7 @@ hosts on that port. Like the monitors, scraped exactly while Alloy is on.</p>
 <td colspan="4">
 <p><code>homelab.alloy.nodeTargets.&lt;name&gt;.port</code></p>
 <p>The port the exporter listens on, on every node.</p>
+<p><strong>Type</strong> <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
 </td>
 </tr>

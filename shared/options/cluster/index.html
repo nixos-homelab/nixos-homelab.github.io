@@ -3635,7 +3635,7 @@
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cluster.backup.volumes" tabindex="0">
 <td><a class="nd-name" href="#homelab.cluster.backup.volumes"><code>backup.<wbr>volumes</code></a></td>
-<td>attribute set of attribute set of list of string</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>A map of namespace -&gt; PV claim name -&gt; paths that <em>should</em> be backed up, …</td>
 </tr>
@@ -3643,6 +3643,7 @@
 <td colspan="4">
 <p><code>homelab.cluster.backup.volumes</code></p>
 <p>A map of namespace -&gt; PV claim name -&gt; paths that <em>should</em> be backed up, this option does not configure a backup, it is only meant for aggregation</p>
+<p><strong>Type</strong> <code>attribute set of attribute set of list of string</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -3702,7 +3703,7 @@
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cluster.imageLocks" tabindex="0">
 <td><a class="nd-name" href="#homelab.cluster.imageLocks"><code>imageLocks</code></a></td>
-<td>attribute set of list of string</td>
+<td>attribute set of list…</td>
 <td><code>{ }<wbr></code></td>
 <td>The image refs each lock file of <code>lib.images.locked</code> and …</td>
 </tr>
@@ -3710,6 +3711,7 @@
 <td colspan="4">
 <p><code>homelab.cluster.imageLocks</code></p>
 <p>The image refs each lock file of <code>lib.images.locked</code> and <code>lib.images.chart</code> pins, by its path, for <code>lock-images</code> to re-lock them when what names them changes</p>
+<p><strong>Type</strong> <code>attribute set of list of string</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -3760,7 +3762,7 @@
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cluster.manifests" tabindex="0">
 <td><a class="nd-name" href="#homelab.cluster.manifests"><code>manifests</code></a></td>
-<td>attribute set of (submodule)</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>Manifests for the runner to apply, by name.</td>
 </tr>
@@ -3768,6 +3770,7 @@
 <td colspan="4">
 <p><code>homelab.cluster.manifests</code></p>
 <p>Manifests for the runner to apply, by name. The runner deletes what a manifest stops holding, so an object stays in the manifest it was in.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -3776,7 +3779,7 @@
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cluster.manifests.&lt;name&gt;.content" tabindex="0">
 <td><a class="nd-name" href="#homelab.cluster.manifests.&lt;name&gt;.content"><code>manifests.<wbr>&lt;name&gt;.<wbr>content</code></a></td>
-<td>null or (attribute set) or list of (attribute set)</td>
+<td>null or (attribute set)…</td>
 <td><code>null</code></td>
 <td>Objects of the manifest: one, or a list of them</td>
 </tr>
@@ -3784,6 +3787,7 @@
 <td colspan="4">
 <p><code>homelab.cluster.manifests.&lt;name&gt;.content</code></p>
 <p>Objects of the manifest: one, or a list of them</p>
+<p><strong>Type</strong> <code>null or (attribute set) or list of (attribute set)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
@@ -3863,7 +3867,7 @@
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cluster.providedComponents" tabindex="0">
 <td><a class="nd-name" href="#homelab.cluster.providedComponents"><code>providedComponents</code></a></td>
-<td>list of (one of &quot;ingress&quot;, &quot;load-balancer&quot;, &quot;metrics-server&quot;)</td>
+<td>list of (one of…</td>
 <td><code>[ ]</code></td>
 <td>Cluster components a module deploys itself, so the runner leaves out the …</td>
 </tr>
@@ -3871,6 +3875,7 @@
 <td colspan="4">
 <p><code>homelab.cluster.providedComponents</code></p>
 <p>Cluster components a module deploys itself, so the runner leaves out the one it may bundle</p>
+<p><strong>Type</strong> <code>list of (one of &quot;ingress&quot;, &quot;load-balancer&quot;, &quot;metrics-server&quot;)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
@@ -3895,7 +3900,7 @@
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cluster.sourceLocks" tabindex="0">
 <td><a class="nd-name" href="#homelab.cluster.sourceLocks"><code>sourceLocks</code></a></td>
-<td>attribute set of attribute set of package</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
 <td>The fetches each lock file of <code>lib.pins.locked</code> pins, by its path and …</td>
 </tr>
@@ -3903,6 +3908,7 @@
 <td colspan="4">
 <p><code>homelab.cluster.sourceLocks</code></p>
 <p>The fetches each lock file of <code>lib.pins.locked</code> pins, by its path and their key, without their hash, for <code>lock-images</code> to lock them when a pin changes</p>
+<p><strong>Type</strong> <code>attribute set of attribute set of package</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
