@@ -3683,7 +3683,7 @@ are in <code>nixosTests</code> (<code>nix build .#nixosTests.&lt;name&gt;</code>
 in nested namespaces, with a test's payload loaded the way its node gets
 it:</p>
 <div class="highlight"><pre><span></span><code><span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>start
-<span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>load<span class="w"> </span>.#nixosTests.grafana
+<span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>load<span class="w"> </span>.#nixosTests.monitoring
 <span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>pods<span class="w"> </span>-A
 <span class="gp">$ </span>nix<span class="w"> </span>run<span class="w"> </span>github:nixos-homelab/shared#dev-cluster<span class="w"> </span>--<span class="w"> </span>stop
 </code></pre></div>

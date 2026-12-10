@@ -3789,6 +3789,9 @@ a Gateway with its HTTPRoutes.</p>
   (the bare domain when <code>gateway.subdomain = null</code>) routing to this
   Service port, with a redirect from HTTP; allows ingress from <code>gateway</code>.
   <code>httpRouteRules</code> go ahead of the catch-all rule.</li>
+<li><code>serviceAccount</code>: a ServiceAccount named after the workload, its token
+  mounted in the pod, and egress to <code>apiserver</code>, for pods that call the
+  Kubernetes API. Roles are bound to it outside the workload.</li>
 <li><code>policyPorts</code>: the names of the <code>ports</code> other pods may reach, all of
   them by default; see below.</li>
 <li><code>apiServerPorts</code>, <code>worldPorts</code>: the names of the <code>ports</code> the API server

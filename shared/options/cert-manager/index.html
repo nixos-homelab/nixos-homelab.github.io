@@ -3731,6 +3731,25 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/cert-manager/default.nix"><code>nix/modules/cert-manager/default.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.cert-manager.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.cert-manager.enable"><code>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to enable cert-manager, its ClusterIssuers and the libdns …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.cert-manager.enable</code></p>
+<p>Whether to enable cert-manager, its ClusterIssuers and the libdns webhook of their DNS-01 solver.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/cert-manager/default.nix"><code>nix/modules/cert-manager/default.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cert-manager.grafana.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.cert-manager.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
 <td>boolean</td>
@@ -3750,7 +3769,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.cert-manager.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.cert-manager.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>cert-<wbr>…</code></td>
 <td>Whether Alloy scrapes cert-manager's metrics.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3758,7 +3777,7 @@
 <p><code>homelab.cert-manager.metrics.enable</code></p>
 <p>Whether Alloy scrapes cert-manager's metrics.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>cert-manager<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/cert-manager/metrics.nix"><code>nix/modules/cert-manager/metrics.nix</code></a></p>
 </td>
