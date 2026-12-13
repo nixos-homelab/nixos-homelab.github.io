@@ -2303,34 +2303,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../networking/options/routed-ippool/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    routed-ippool
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../networking/options/unifi/" class="md-nav__link">
         
   
@@ -3777,9 +3749,9 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
 <p>The agents get the MCP servers in <code>homelab.mcp.servers</code> (see <strong>mcp</strong>) of
   the workloads that run in the configuration, signed in as <code>paseo</code>
   where the workload trusts a user name, and the pod may reach those
-  workloads. Each credential of a server is typed in as <code>PASEO_&lt;NAME&gt;</code> in
-  <code>sudo setup-secrets</code> and reaches the server as the environment
-  variable <code>&lt;NAME&gt;</code>.</p>
+  workloads. Each credential of a server is typed in under its own name
+  in <code>sudo setup-secrets</code> and reaches the server as the environment
+  variable of that name.</p>
 <p><code>kubernetes.clusterRoles</code> binds these ClusterRoles to the ServiceAccount
   <code>paseo</code>, whose token the pod mounts, puts kubectl in the image and lets
   the pod reach the API server. kubectl signs in with the token, as no

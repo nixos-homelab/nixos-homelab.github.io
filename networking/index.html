@@ -2292,34 +2292,6 @@
   
   
     <li class="md-nav__item">
-      <a href="options/routed-ippool/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    routed-ippool
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="options/unifi/" class="md-nav__link">
         
   
@@ -3624,12 +3596,12 @@
 
 <h1 id="nixos-homelab-networking">nixos-homelab-networking</h1>
 <p>The networking base that ties the rest of the homelab together. Every
-workload across every <code>nixos-homelab-*</code> repo declares <code>allowIngress</code>/
-<code>allowEgress</code> on its <a href="https://nixos-homelab.github.io/shared/kubenix/">kubenix
+workload across every <code>nixos-homelab-*</code> repo declares who may reach its
+ports (<code>from</code>) and what it may reach (<code>allowEgress</code>) on its <a href="https://nixos-homelab.github.io/shared/kubenix/">kubenix
 workload</a>
 -- this repo's <code>cilium</code> module is what actually enforces them as network
-policy; without it they're just labels. It also provides the CNI itself,
-inbound and outbound VPNs, routable IP pools, and DNS management.</p>
+policy; without it they're just intent. It also provides the CNI itself,
+inbound and outbound VPNs, and DNS management.</p>
 <p>See the <a href="https://nixos-homelab.github.io/networking/cilium/">Cilium network policies docs</a> for the
 policies this repo's <code>cilium</code> module gives kubenix pods and <code>lib.toPorts</code>, and
 <a href="https://nixos-homelab.github.io/networking/">the documentation</a>, under Options, for the full list of module options.</p>
@@ -3656,11 +3628,11 @@ policies this repo's <code>cilium</code> module gives kubenix pods and <code>lib
 <li><strong>cilium</strong>: the <a href="https://cilium.io">Cilium</a> CNI, plus the LoadBalancer
   IP pool it hands out from -- see <a href="https://nixos-homelab.github.io/networking/cilium/">the Cilium network policies docs</a> for
   the policies it gives the pods of kubenix submodules.</li>
-<li><strong>routed-ippool</strong>: a routable IPv4 pool for LoadBalancer services,
-  routed to the cluster from the LAN.</li>
 <li><strong>client-vpn</strong>: the inbound WireGuard gateway -- named access groups,
   each scoped to specific services or full cluster access, for remote
-  <code>kubectl</code>/service access.</li>
+  <code>kubectl</code>/service access. Its endpoints get their addresses from a
+  LoadBalancer pool of their own, which the network routes to the
+  cluster and the clients reach outside the tunnel.</li>
 <li><strong>privacy-vpn</strong>: an outbound WireGuard tunnel to an external VPN
   provider, for routing a workload's egress traffic through it (e.g.
   <code>homelab-media</code>'s <code>rtorrent</code>).</li>

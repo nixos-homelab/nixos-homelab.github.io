@@ -2043,6 +2043,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clusterwide-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clusterwide policies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cidr-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CIDR groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cilium-types" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2283,34 +2305,6 @@
     
   
     privacy-vpn
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../options/routed-ippool/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    routed-ippool
   
 
     
@@ -3606,6 +3600,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#clusterwide-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clusterwide policies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cidr-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CIDR groups
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cilium-types" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3652,17 +3668,90 @@
 (the feature <code>pod-policy</code>), added through kubenix <code>submodules.defaults</code>
 when <code>homelab.cilium.enable</code> is set. They select the pods by
 <code>app.kubernetes.io/name</code> of the instance, or the <code>selector</code> of <code>pods</code>:</p>
-<ul>
-<li><code>policyPorts</code>, all of <code>ports</code> unless set: pods labeled
-  <code>cluster.local/&lt;name&gt;-egress: allow</code> in any namespace may reach them,
-  through the CiliumClusterwideNetworkPolicy <code>pod-to-&lt;name&gt;</code> and the
-  CiliumNetworkPolicy <code>&lt;name&gt;-from-pod</code>.</li>
-<li><code>apiServerPorts</code>: the API server may reach them, <code>&lt;name&gt;-from-apiserver</code>.</li>
-<li><code>worldPorts</code>: the world outside the cluster may reach them,
-  <code>&lt;name&gt;-from-world</code>.</li>
-</ul>
+<p>One policy per source in the <code>from</code> lists of the <code>ports</code>, on the ports
+that name it:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Policy</th>
+<th>Lets in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pods</code></td>
+<td>CiliumNetworkPolicy <code>&lt;name&gt;-from-pod</code>, CiliumClusterwideNetworkPolicy <code>pod-to-&lt;name&gt;</code></td>
+<td>Pods labeled <code>cluster.local/&lt;name&gt;-egress: allow</code>, in any namespace</td>
+</tr>
+<tr>
+<td><code>apiserver</code></td>
+<td><code>&lt;name&gt;-from-apiserver</code></td>
+<td>The API server</td>
+</tr>
+<tr>
+<td><code>gateway</code></td>
+<td><code>&lt;name&gt;-from-gateway</code>, clusterwide <code>gateway-to-&lt;name&gt;</code></td>
+<td>The Gateways</td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td><code>&lt;name&gt;-from-all</code></td>
+<td>Any source, in or outside the cluster</td>
+</tr>
+<tr>
+<td>any other name</td>
+<td><code>&lt;name&gt;-from-&lt;group&gt;</code></td>
+<td>The CiliumCIDRGroup of that name, such as <code>local-lan</code></td>
+</tr>
+</tbody>
+</table>
+<p>A source inside the cluster needs egress of its own to get there: the
+clusterwide <code>deny-all</code> holds back both directions.</p>
 <p>They go in the manifest of the instance; change them through its
 <code>config</code>, as <code>kubernetes.resources.ciliumNetworkPolicies.&lt;name&gt;-from-pod</code>.</p>
+<h2 id="clusterwide-policies">Clusterwide policies</h2>
+<p><code>homelab.cilium.network-policies.enable</code> adds <code>deny-all</code> and the policies
+behind the names in <code>allowEgress</code> that are no workload:</p>
+<table>
+<thead>
+<tr>
+<th><code>allowEgress</code></th>
+<th>Reaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>apiserver</code></td>
+<td>The Kubernetes API server</td>
+</tr>
+<tr>
+<td><code>cluster</code></td>
+<td>Everything in the cluster</td>
+</tr>
+<tr>
+<td><code>gateway</code></td>
+<td>The Gateways. Cilium then enforces the egress policy of the pod against the workload behind the route, so name that workload too</td>
+</tr>
+<tr>
+<td><code>internet</code></td>
+<td>Every publicly routable address: no private, shared, loopback or link-local range, and not the LAN</td>
+</tr>
+<tr>
+<td><code>local-lan</code></td>
+<td>The CIDR group <code>local-lan</code></td>
+</tr>
+</tbody>
+</table>
+<p>The Gateways let in pods with <code>gateway</code> egress. <code>gatewayFrom</code> names more
+sources, <code>all</code> or CIDR groups. Cilium checks no policy of the workload
+behind a Gateway against a source that is no pod: such a source reaches
+every workload with a Gateway.</p>
+<h2 id="cidr-groups">CIDR groups</h2>
+<p><code>homelab.cilium.cidr-groups</code> makes the CiliumCIDRGroups <code>pods</code>,
+<code>services</code> and <code>local-lan</code>. A group written by hand
+(<code>kubernetes.resources.ciliumCIDRGroups.&lt;name&gt;</code>) is a source by that name
+too.</p>
 <h2 id="cilium-types">Cilium types</h2>
 <p><code>nixosModules.cilium-crds</code> (which <code>cilium</code> imports) adds the kubenix
 types of the Cilium CRDs, of the version of the chart <code>cilium</code> installs,

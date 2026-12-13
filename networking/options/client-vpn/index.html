@@ -2283,34 +2283,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../routed-ippool/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    routed-ippool
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../unifi/" class="md-nav__link">
         
   
@@ -3873,6 +3845,102 @@
 <p>Reserved IPs for the VPN endpoint</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.lbIpBlock4.cidr" tabindex="0">
+<td><a class="nd-name" href="#homelab.client-vpn.lbIpBlock4.cidr"><code>lbIpBlock4.<wbr>cidr</code></a></td>
+<td>null or string</td>
+<td><code>&quot;10.<wbr>45.<wbr>0.<wbr>0/<wbr>16&quot;</code></td>
+<td>IPv4 CIDR of the pool the VPN endpoints get their addresses from.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.client-vpn.lbIpBlock4.cidr</code></p>
+<p>IPv4 CIDR of the pool the VPN endpoints get their addresses from. Clients must reach it outside the tunnel, so it is a block of its own, apart from <code>homelab.cilium.lbIpBlock4</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"10.45.0.0/16"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.lbIpBlock4.start" tabindex="0">
+<td><a class="nd-name" href="#homelab.client-vpn.lbIpBlock4.start"><code>lbIpBlock4.<wbr>start</code></a></td>
+<td>null or string</td>
+<td><code>&quot;10.<wbr>45.<wbr>0.<wbr>2&quot;</code></td>
+<td>IPv4 range start of the pool of the VPN endpoints</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.client-vpn.lbIpBlock4.start</code></p>
+<p>IPv4 range start of the pool of the VPN endpoints</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"10.45.0.2"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.lbIpBlock4.stop" tabindex="0">
+<td><a class="nd-name" href="#homelab.client-vpn.lbIpBlock4.stop"><code>lbIpBlock4.<wbr>stop</code></a></td>
+<td>null or string</td>
+<td><code>&quot;10.<wbr>45.<wbr>0.<wbr>254&quot;</code></td>
+<td>IPv4 range end of the pool of the VPN endpoints</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.client-vpn.lbIpBlock4.stop</code></p>
+<p>IPv4 range end of the pool of the VPN endpoints</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"10.45.0.254"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.lbIpBlock6.cidr" tabindex="0">
+<td><a class="nd-name" href="#homelab.client-vpn.lbIpBlock6.cidr"><code>lbIpBlock6.<wbr>cidr</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>IPv6 CIDR of the pool of the VPN endpoints</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.client-vpn.lbIpBlock6.cidr</code></p>
+<p>IPv6 CIDR of the pool of the VPN endpoints</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.lbIpBlock6.start" tabindex="0">
+<td><a class="nd-name" href="#homelab.client-vpn.lbIpBlock6.start"><code>lbIpBlock6.<wbr>start</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>IPv6 range start of the pool of the VPN endpoints</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.client-vpn.lbIpBlock6.start</code></p>
+<p>IPv6 range start of the pool of the VPN endpoints</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.lbIpBlock6.stop" tabindex="0">
+<td><a class="nd-name" href="#homelab.client-vpn.lbIpBlock6.stop"><code>lbIpBlock6.<wbr>stop</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>IPv6 range end of the pool of the VPN endpoints</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.client-vpn.lbIpBlock6.stop</code></p>
+<p>IPv6 range end of the pool of the VPN endpoints</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
 </td>

@@ -2283,34 +2283,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../routed-ippool/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    routed-ippool
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../unifi/" class="md-nav__link">
         
   
@@ -3976,6 +3948,29 @@ cluster
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/network-policies.nix"><code>nix/modules/cilium/network-policies.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.cilium.network-policies.gatewayFrom" tabindex="0">
+<td><a class="nd-name" href="#homelab.cilium.network-policies.gatewayFrom"><code>network-policies.<wbr>gatewayFrom</code></a></td>
+<td>list of string</td>
+<td><code>[ ]</code></td>
+<td>Who may reach the Gateways besides the pods labeled …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.cilium.network-policies.gatewayFrom</code></p>
+<p>Who may reach the Gateways besides the pods labeled <code>cluster.local/gateway-egress: allow</code>: <code>all</code> for any
+source, or the names of CIDR groups, such as <code>local-lan</code>. Cilium checks no policy of the workload behind a
+Gateway against a source that is no pod, so each of these reaches every workload with a Gateway.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+  <span class="s2">"local-lan"</span>
+<span class="p">]</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/network-policies.nix"><code>nix/modules/cilium/network-policies.nix</code></a></p>
 </td>

@@ -2215,34 +2215,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../networking/options/routed-ippool/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    routed-ippool
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../networking/options/unifi/" class="md-nav__link">
         
   
@@ -3781,32 +3753,64 @@ a Gateway with its HTTPRoutes.</p>
   capabilities dropped, <code>NET_BIND_SERVICE</code> added when it has ports); set
   <code>securityContext.capabilities.add</code> for more.</li>
 <li><code>ports</code>: the container ports by name, a port number or
-  <code>{ containerPort; protocol; }</code>. They also make the Service, with the
-  same names.</li>
+  <code>{ containerPort; protocol; from; }</code>. They also make the Service, with
+  the same names. <code>from</code> says who may reach the port; see below.</li>
 <li><code>dataPath</code>: a 1Gi PersistentVolumeClaim named after the workload,
   mounted here in the main container.</li>
 <li><code>ingressPort</code>: a Gateway at <code>&lt;gateway.subdomain&gt;.&lt;gateway.domain&gt;</code>
   (the bare domain when <code>gateway.subdomain = null</code>) routing to this
-  Service port, with a redirect from HTTP; allows ingress from <code>gateway</code>.
-  <code>httpRouteRules</code> go ahead of the catch-all rule.</li>
+  Service port, with a redirect from HTTP; the Gateway may reach that
+  port. <code>httpRouteRules</code> go ahead of the catch-all rule.
+  <code>gateway.addresses</code> asks for fixed IP addresses for the Gateway.</li>
 <li><code>serviceAccount</code>: a ServiceAccount named after the workload, its token
   mounted in the pod, and egress to <code>apiserver</code>, for pods that call the
   Kubernetes API. Roles are bound to it outside the workload.</li>
-<li><code>policyPorts</code>: the names of the <code>ports</code> other pods may reach, all of
-  them by default; see below.</li>
-<li><code>apiServerPorts</code>, <code>worldPorts</code>: the names of the <code>ports</code> the API server
-  and the world outside the cluster may reach, none by default.</li>
-<li><code>allowIngress</code>/<code>allowEgress</code>: the pod labels
-  <code>cluster.local/&lt;workload&gt;-ingress</code>/<code>-egress: allow</code>, for the label
-  selectors of the network policies.</li>
+<li><code>allowEgress</code>: what the pod may connect to, as the pod labels
+  <code>cluster.local/&lt;name&gt;-egress: allow</code>: another workload by its name, or
+  a destination the CNI module knows, such as <code>internet</code> or <code>apiserver</code>.</li>
 </ul>
+<p>Who may reach a port is the list <code>from</code> on it, <code>[ "pods" ]</code> unless set:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pods</code></td>
+<td>Pods labeled <code>cluster.local/&lt;workload&gt;-egress: allow</code>, which is what naming the workload in their <code>allowEgress</code> does</td>
+</tr>
+<tr>
+<td><code>apiserver</code></td>
+<td>The Kubernetes API server, as it calls admission webhooks and API services</td>
+</tr>
+<tr>
+<td><code>gateway</code></td>
+<td>The Gateways of the cluster. The workload adds it to the port <code>ingressPort</code> names</td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td>Any source, in or outside the cluster</td>
+</tr>
+<tr>
+<td>any other name</td>
+<td>The CIDR group of that name the CNI module knows, such as <code>local-lan</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="ss">ports</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="ss">web</span> <span class="o">=</span> <span class="p">{</span> <span class="ss">containerPort</span> <span class="o">=</span> <span class="mi">8443</span><span class="p">;</span> <span class="ss">from</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"pods"</span> <span class="s2">"local-lan"</span> <span class="p">];</span> <span class="p">};</span>
+  <span class="ss">inform</span> <span class="o">=</span> <span class="p">{</span> <span class="ss">containerPort</span> <span class="o">=</span> <span class="mi">8080</span><span class="p">;</span> <span class="ss">from</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"local-lan"</span> <span class="p">];</span> <span class="p">};</span>
+<span class="p">};</span>
+</code></pre></div>
 <p>The workload holds no network policies of its own, only this intent
 (<code>policy.nix</code>). The module of the CNI turns it into policies for every
-instance with the feature <code>pod-policy</code> through <code>submodules.defaults</code>:
+instance with the feature <code>pod-policy</code> through <code>submodules.defaults</code>, as
 <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/README.md">networking's
 cilium</a>
-lets pods labeled <code>cluster.local/&lt;workload&gt;-egress: allow</code> reach the
-<code>policyPorts</code>, and so on. Without a CNI module there are none.
+does. Without a CNI module there are none.
 - <code>securityContext</code>: <code>runAsUser</code>, <code>runAsGroup</code> (also the <code>fsGroup</code>) and
   <code>supplementalGroups</code> of the pod. They default to
   <code>homelab.workloads.securityContext</code>, as <code>gateway.domain</code>,
@@ -3825,8 +3829,8 @@ every submodule that runs pods; <code>submodules.defaults</code> with
 <code>features = [ "pod-spec" ]</code> reaches all of them.</p>
 <h2 id="deployment-daemonset-job-cronjob-script">deployment, daemonset, job, cronjob, script</h2>
 <p>The pod alone, in the resource that runs it, named after the instance:
-<code>container</code>, <code>ports</code>, <code>policyPorts</code>, <code>apiServerPorts</code>, <code>worldPorts</code>,
-<code>allowIngress</code>, <code>allowEgress</code> and <code>securityContext</code> as in the workload, with no Namespace or Service. A Deployment
+<code>container</code>, <code>ports</code>, <code>allowEgress</code> and <code>securityContext</code> as in the
+workload, with no Namespace or Service. A Deployment
 is recreated on change; the pod of a Job or CronJob isn't restarted
 unless the instance sets <code>restartPolicy</code>. <code>cronjob</code> takes the <code>schedule</code>.</p>
 <p><code>script</code> runs a bash <code>script</code> once: a ConfigMap and a Job, the script
@@ -3858,8 +3862,8 @@ by name: a port number, or the fields of a ServicePort.</p>
 </code></pre></div>
 <h2 id="pods">pods</h2>
 <p>The policy intent of pods something else runs (a release, a static
-manifest, another module): <code>ports</code>, <code>policyPorts</code>, <code>apiServerPorts</code> and
-<code>worldPorts</code> as in the workload, for the pods with the labels <code>selector</code>
+manifest, another module): <code>ports</code> as in the workload, for the pods
+with the labels <code>selector</code>
 in the namespace of the instance, <code>app.kubernetes.io/name</code> of the
 instance name unless set. It writes no objects; the CNI module adds the
 policies as for any pod.</p>
@@ -3871,8 +3875,7 @@ policies as for any pod.</p>
       <span class="s2">"app.kubernetes.io/name"</span> <span class="o">=</span> <span class="s2">"webhook"</span><span class="p">;</span>
       <span class="s2">"app.kubernetes.io/instance"</span> <span class="o">=</span> <span class="s2">"cert-manager"</span><span class="p">;</span>
     <span class="p">};</span>
-    ports<span class="o">.</span><span class="ss">https</span> <span class="o">=</span> <span class="mi">10250</span><span class="p">;</span>
-    <span class="ss">apiServerPorts</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"https"</span> <span class="p">];</span>
+    ports<span class="o">.</span><span class="ss">https</span> <span class="o">=</span> <span class="p">{</span> <span class="ss">containerPort</span> <span class="o">=</span> <span class="mi">10250</span><span class="p">;</span> <span class="ss">from</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"pods"</span> <span class="s2">"apiserver"</span> <span class="p">];</span> <span class="p">};</span>
   <span class="p">};</span>
 <span class="p">};</span>
 </code></pre></div>
