@@ -2829,6 +2829,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../shared/lib/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../shared/lib/homepage/" class="md-nav__link">
         
   
@@ -3785,6 +3813,22 @@ start; rules made in Grafana's UI stay.</p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.alerting.groups.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.alerting.groups.&lt;name&gt;.enable"><code>alerting.<wbr>groups.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Grafana has the group's rules.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.alerting.groups.&lt;name&gt;.enable</code></p>
+<p>Whether Grafana has the group's rules.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.alerting.groups.&lt;name&gt;.interval" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.alerting.groups.&lt;name&gt;.interval"><code>alerting.<wbr>groups.<wbr>&lt;name&gt;.<wbr>interval</code></a></td>
 <td>string</td>
@@ -3987,6 +4031,22 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.drilldown.rows.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.drilldown.rows.&lt;name&gt;.enable"><code>drilldown.<wbr>rows.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether the Workload dashboard has the row.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.drilldown.rows.&lt;name&gt;.enable</code></p>
+<p>Whether the Workload dashboard has the row.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.drilldown.rows.&lt;name&gt;.order" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.drilldown.rows.&lt;name&gt;.order"><code>drilldown.<wbr>rows.<wbr>&lt;name&gt;.<wbr>order</code></a></td>
 <td>signed integer</td>
@@ -4074,7 +4134,7 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.annotations" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.home.annotations"><code>home.<wbr>annotations</code></a></td>
-<td>attribute set of…</td>
+<td>attribute set of (open…</td>
 <td><code>{ }<wbr></code></td>
 <td>Moments the Home dashboard's time series mark, from …</td>
 </tr>
@@ -4082,9 +4142,25 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <td colspan="4">
 <p><code>homelab.grafana.home.annotations</code></p>
 <p>Moments the Home dashboard's time series mark, from <code>lib.grafana.annotation</code>, by name.</p>
-<p><strong>Type</strong> <code>attribute set of attribute set of anything</code></p>
+<p><strong>Type</strong> <code>attribute set of (open submodule of attribute set of anything)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.annotations.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.home.annotations.&lt;name&gt;.enable"><code>home.<wbr>annotations.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether the Home dashboard has the annotation.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.home.annotations.&lt;name&gt;.enable</code></p>
+<p>Whether the Home dashboard has the annotation.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
@@ -4150,7 +4226,7 @@ in no area counts as <code>other</code>.</p>
 <td colspan="4">
 <p><code>homelab.grafana.home.graphs</code></p>
 <p>The panels below the health, packed onto the grid by <code>order</code> (each in the highest free spot, then widened into free
-columns to its right), each shown while it has series. Several modules
+columns to its right), each shown while it has enabled series. Several modules
 can feed one graph: one defines it (title, unit, ...), and each adds its <code>series</code>. A series' legend is its name
 unless its query says otherwise.</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
@@ -4404,6 +4480,22 @@ unless its query says otherwise.</p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.enable"><code>home.<wbr>graphs.<wbr>&lt;name&gt;.<wbr>series.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether the graph has the series.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.enable</code></p>
+<p>Whether the graph has the series.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.order" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.order"><code>home.<wbr>graphs.<wbr>&lt;name&gt;.<wbr>series.<wbr>&lt;name&gt;.<wbr>order</code></a></td>
 <td>signed integer</td>
@@ -4610,6 +4702,22 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.home.health.&lt;name&gt;.enable"><code>home.<wbr>health.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether the Home dashboard has the row.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.home.health.&lt;name&gt;.enable</code></p>
+<p>Whether the Home dashboard has the row.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.good" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.home.health.&lt;name&gt;.good"><code>home.<wbr>health.<wbr>&lt;name&gt;.<wbr>good</code></a></td>
 <td>string</td>
@@ -4731,8 +4839,8 @@ the same variable define it alike.</p>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.grafana.overviews</code></p>
-<p>Overview dashboards from the modules' panels, each provisioned while it has panels. Its name is the dashboard's
-uid; every one links to the others (tag <code>homelab</code>).</p>
+<p>Overview dashboards from the modules' panels, each provisioned while it has enabled panels. Its name is the
+dashboard's uid; every one links to the others (tag <code>homelab</code>).</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
@@ -4742,7 +4850,7 @@ uid; every one links to the others (tag <code>homelab</code>).</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.annotations" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.overviews.&lt;name&gt;.annotations"><code>overviews.<wbr>&lt;name&gt;.<wbr>annotations</code></a></td>
-<td>attribute set of…</td>
+<td>attribute set of (open…</td>
 <td><code>{ }<wbr></code></td>
 <td>Moments the board's time series mark, from <code>lib.grafana.annotation</code>, by …</td>
 </tr>
@@ -4751,9 +4859,25 @@ uid; every one links to the others (tag <code>homelab</code>).</p>
 <p><code>homelab.grafana.overviews.&lt;name&gt;.annotations</code></p>
 <p>Moments the board's time series mark, from <code>lib.grafana.annotation</code>, by name: a reboot, a pool going
 degraded, a deploy.</p>
-<p><strong>Type</strong> <code>attribute set of attribute set of anything</code></p>
+<p><strong>Type</strong> <code>attribute set of (open submodule of attribute set of anything)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.annotations.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.overviews.&lt;name&gt;.annotations.&lt;name&gt;.enable"><code>overviews.<wbr>&lt;name&gt;.<wbr>annotations.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether the dashboard has the annotation.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.overviews.&lt;name&gt;.annotations.&lt;name&gt;.enable</code></p>
+<p>Whether the dashboard has the annotation.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
@@ -4790,6 +4914,22 @@ their panels together by their orders: 100 to 199 for the first module, and so o
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.panels.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.overviews.&lt;name&gt;.panels.&lt;name&gt;.enable"><code>overviews.<wbr>&lt;name&gt;.<wbr>panels.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether the dashboard has the panel.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.overviews.&lt;name&gt;.panels.&lt;name&gt;.enable</code></p>
+<p>Whether the dashboard has the panel.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>

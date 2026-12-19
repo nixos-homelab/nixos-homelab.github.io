@@ -2761,6 +2761,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../shared/lib/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../shared/lib/homepage/" class="md-nav__link">
         
   
@@ -3615,12 +3643,10 @@ on the host.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql <span class="p">];</span>
-  config<span class="o">.</span>homelab<span class="o">.</span><span class="ss">postgresql</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-    databases<span class="o">.</span>myapp<span class="o">.</span>backup<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-  <span class="p">};</span>
+  config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>databases<span class="o">.</span>myapp<span class="o">.</span>backup<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>
 <li><strong>postgresql</strong>: a shared PostgreSQL instance with declarative database
@@ -3638,6 +3664,8 @@ on the host.</p>
   Redis.</li>
 <li><strong>redis-contract</strong>: <code>homelab.redis.databases</code> (entries with <code>enable</code> and <code>index</code>) and the read-only
   <code>homelab.redis.present</code>, without the module that runs Redis.</li>
+<li><strong>local-path</strong>: a PersistentVolume provisioner that makes volumes as
+  directories on the node.</li>
 <li><strong>nfs-provisioner</strong>: a dynamic PersistentVolume provisioner backed by
   an NFS export.</li>
 <li><strong>smb</strong>: Samba file sharing, with per-user passwords set up through

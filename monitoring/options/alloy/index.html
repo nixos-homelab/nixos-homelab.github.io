@@ -2829,6 +2829,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../shared/lib/features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../shared/lib/homepage/" class="md-nav__link">
         
   
@@ -3586,22 +3614,6 @@
 </tr>
 </thead>
 <tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.alloy.alerts.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.alloy.alerts.enable"><code>alerts.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
-<td>Whether Grafana alerts on Alloy's scrape targets, and on kernel errors …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.alloy.alerts.enable</code></p>
-<p>Whether Grafana alerts on Alloy's scrape targets, and on kernel errors in the journal while Alloy ships it.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/alerts.nix"><code>nix/modules/alloy/alerts.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.enable"><code>enable</code></a></td>
 <td>boolean</td>
@@ -3919,8 +3931,8 @@ record.</p>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.alloy.logs.journal</code></p>
-<p>Programs in the journal (<code>SYSLOG_IDENTIFIER</code>, else the command) and the format of their messages. The others
-get a generic format by the look of each message, and the level of their priority.</p>
+<p>Programs in the journal (<code>SYSLOG_IDENTIFIER</code>, else the command) and the format of their messages. Programs no
+enabled entry names get a generic format by the look of each message, and the level of their priority.</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
@@ -4010,6 +4022,22 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p>The level they get: one of the names in <code>homelab.alloy.logs.levels</code>.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"debug"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.alloy.logs.journal.&lt;name&gt;.enable"><code>logs.<wbr>journal.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Alloy parses the program's messages by this entry, in place of a …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.alloy.logs.journal.&lt;name&gt;.enable</code></p>
+<p>Whether Alloy parses the program's messages by this entry, in place of a generic format.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
@@ -4242,8 +4270,8 @@ raw levels of its own in its <code>levels</code>.</p>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.alloy.logs.pods</code></p>
-<p>Containers and the format of their lines, set by the module that runs them. A container no entry names gets a
-generic format by the look of each line, and no multiline records.</p>
+<p>Containers and the format of their lines, set by the module that runs them. A container no enabled entry names
+gets a generic format by the look of each line, and no multiline records.</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
@@ -4365,6 +4393,22 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p>The level they get: one of the names in <code>homelab.alloy.logs.levels</code>.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"debug"</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.alloy.logs.pods.&lt;name&gt;.enable"><code>logs.<wbr>pods.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Alloy parses the containers' lines by this entry, in place of a …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.alloy.logs.pods.&lt;name&gt;.enable</code></p>
+<p>Whether Alloy parses the containers' lines by this entry, in place of a generic format.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
@@ -4608,8 +4652,8 @@ headers.</p>
 <td colspan="4">
 <p><code>homelab.alloy.monitors</code></p>
 <p>What Alloy scrapes, a ServiceMonitor each. A module with metrics sets its own here (importing this module) and
-gets scraped exactly when Alloy is on: no flag per monitor. Every target gets a <code>node</code> label, the node of the
-pod behind it; the rest are the operator's (<code>namespace</code>, <code>service</code>, <code>pod</code>, <code>container</code>, <code>endpoint</code>, <code>job</code>,
+gets scraped exactly where Alloy runs and the entry is enabled. Every target gets a <code>node</code> label, the node of
+the pod behind it; the rest are the operator's (<code>namespace</code>, <code>service</code>, <code>pod</code>, <code>container</code>, <code>endpoint</code>, <code>job</code>,
 <code>instance</code>), and a target's own labels of those names are kept as <code>exported_&lt;name&gt;</code>.</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
@@ -4630,6 +4674,22 @@ pod behind it; the rest are the operator's (<code>namespace</code>, <code>servic
 <p>The policy name whose <code>cluster.local/&lt;egress&gt;-egress: allow</code> label lets Alloy reach the target, null for none.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> podPort <span class="o">!=</span> <span class="no">null</span> <span class="k">then</span> <span class="s2">"</span><span class="si">${</span>name<span class="si">}</span><span class="s2">-metrics"</span> <span class="k">else</span> name
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.alloy.monitors.&lt;name&gt;.enable"><code>monitors.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Alloy scrapes the target.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.alloy.monitors.&lt;name&gt;.enable</code></p>
+<p>Whether Alloy scrapes the target.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
@@ -4781,10 +4841,26 @@ network, a static policy).</p>
 <p>Exporters running on the hosts themselves (NixOS services, not pods), scraped by the Alloy of each node at its
 node's address and this port, with <code>job</code> the name and <code>instance</code> and <code>node</code> the node's name. Alloy carries the
 target's egress label, <code>cluster.local/&lt;name&gt;-egress: allow</code>, which the CNI module turns into egress to the
-hosts on that port. Like the monitors, scraped exactly while Alloy is on.</p>
+hosts on that port. Like the monitors, scraped exactly where Alloy runs and the entry is enabled.</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.alloy.nodeTargets.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.alloy.nodeTargets.&lt;name&gt;.enable"><code>nodeTargets.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Alloy scrapes the exporter.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.alloy.nodeTargets.&lt;name&gt;.enable</code></p>
+<p>Whether Alloy scrapes the exporter.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
