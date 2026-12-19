@@ -3788,9 +3788,9 @@ policies this repo's <code>cilium</code> module gives kubenix pods and <code>lib
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-networking<span class="o">.</span>nixosModules<span class="o">.</span>cilium <span class="p">];</span>
-  config<span class="o">.</span>homelab<span class="o">.</span>cilium<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>
 <li><strong>cilium</strong>: the <a href="https://cilium.io">Cilium</a> CNI, plus the LoadBalancer
