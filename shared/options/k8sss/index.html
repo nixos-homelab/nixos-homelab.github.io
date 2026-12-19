@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3620,7 +3760,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.k8sss.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.k8sss.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable k8sss.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3628,28 +3768,12 @@
 <p><code>homelab.k8sss.enable</code></p>
 <p>Whether to enable k8sss.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/k8sss/default.nix"><code>nix/modules/k8sss/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.k8sss.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.k8sss.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>k8sss.<wbr>…</code></td>
-<td>Whether the Workload dashboard has step-ca's rows.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.k8sss.grafana.enable</code></p>
-<p>Whether the Workload dashboard has step-ca's rows.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>k8sss<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>k8sss<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>present
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/k8sss/grafana.nix"><code>nix/modules/k8sss/grafana.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.k8sss.metrics.enable" tabindex="0">

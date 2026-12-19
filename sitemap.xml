@@ -17,6 +17,10 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://nixos-homelab.github.io/development/options/mcp/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://nixos-homelab.github.io/development/options/paseo-relay/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -53,6 +57,14 @@
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>
+         <loc>https://nixos-homelab.github.io/media/options/arrs/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://nixos-homelab.github.io/media/options/download-clients/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
          <loc>https://nixos-homelab.github.io/media/options/flaresolverr/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
@@ -62,6 +74,14 @@
     </url>
     <url>
          <loc>https://nixos-homelab.github.io/media/options/homepage/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://nixos-homelab.github.io/media/options/indexer-proxies/</loc>
+         <lastmod>2026-12-19</lastmod>
+    </url>
+    <url>
+         <loc>https://nixos-homelab.github.io/media/options/notification-targets/</loc>
          <lastmod>2026-12-19</lastmod>
     </url>
     <url>

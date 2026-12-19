@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1206,6 +1234,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../flaresolverr/" class="md-nav__link">
         
   
@@ -1304,17 +1388,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsflood" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.flood
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1339,6 +1412,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3599,17 +3728,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsflood" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.flood
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3661,7 +3779,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.flood.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.flood.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable flood.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3669,137 +3787,12 @@
 <p><code>homelab.flood.enable</code></p>
 <p>Whether to enable flood.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/default.nix"><code>nix/modules/flood/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flood.integrations.prowlarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.flood.integrations.prowlarr.enable"><code>integrations.<wbr>prowlarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>flood.<wbr>…</code></td>
-<td>Whether to integrate Flood with Prowlarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flood.integrations.prowlarr.enable</code></p>
-<p>Whether to integrate Flood with Prowlarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>flood<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/integration.nix"><code>nix/modules/flood/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flood.integrations.prowlarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.flood.integrations.prowlarr.settings"><code>integrations.<wbr>prowlarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flood.integrations.prowlarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/integration.nix"><code>nix/modules/flood/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flood.integrations.radarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.flood.integrations.radarr.enable"><code>integrations.<wbr>radarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>flood.<wbr>…</code></td>
-<td>Whether to integrate Flood with Radarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flood.integrations.radarr.enable</code></p>
-<p>Whether to integrate Flood with Radarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>flood<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>radarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/integration.nix"><code>nix/modules/flood/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flood.integrations.radarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.flood.integrations.radarr.settings"><code>integrations.<wbr>radarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flood.integrations.radarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/integration.nix"><code>nix/modules/flood/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flood.integrations.sonarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.flood.integrations.sonarr.enable"><code>integrations.<wbr>sonarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>flood.<wbr>…</code></td>
-<td>Whether to integrate Flood with Sonarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flood.integrations.sonarr.enable</code></p>
-<p>Whether to integrate Flood with Sonarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>flood<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/integration.nix"><code>nix/modules/flood/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flood.integrations.sonarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.flood.integrations.sonarr.settings"><code>integrations.<wbr>sonarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flood.integrations.sonarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/integration.nix"><code>nix/modules/flood/integration.nix</code></a></p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="homelabhomepageintegrationsflood">homelab.homepage.integrations.flood</h2>
-<table class="nd-options">
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.homepage.integrations.flood.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.homepage.integrations.flood.enable"><code>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>flood.<wbr>…</code></td>
-<td>integration of flood with homepage</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.homepage.integrations.flood.enable</code></p>
-<p>integration of flood with homepage</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>flood<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>homepage<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flood/homepage.nix"><code>nix/modules/flood/homepage.nix</code></a></p>
 </td>
 </tr>
 </tbody>

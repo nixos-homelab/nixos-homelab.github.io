@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3641,15 +3781,18 @@ photo backup, file sync, and mail backup.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-personal<span class="o">.</span>nixosModules<span class="o">.</span>immich <span class="p">];</span>
-  config<span class="o">.</span>homelab<span class="o">.</span>immich<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>
 <li><strong>immich</strong>: <a href="https://immich.app">Immich</a>, self-hosted photo and video
   backup.</li>
 <li><strong>syncthing</strong>: continuous file synchronization between devices.</li>
 <li><strong>imap-backup</strong>: backs up IMAP mail accounts on a schedule.</li>
+<li><strong>homepage</strong>: the layout of the Personal section of homepage
+  (<code>homelab.homepage.sections.Personal</code>), against the homepage contract of
+  <code>homelab-shared</code>.</li>
 </ul>
 
 

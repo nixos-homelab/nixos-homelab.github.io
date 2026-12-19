@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1206,6 +1234,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../flaresolverr/" class="md-nav__link">
         
   
@@ -1270,6 +1354,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -1494,17 +1634,6 @@
     <span class="md-ellipsis">
       
         homelab.sonarr
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationssonarr" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.sonarr
       
     </span>
   </a>
@@ -3599,17 +3728,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationssonarr" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.sonarr
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3639,23 +3757,6 @@
 </tr>
 </thead>
 <tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.alerts.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.sonarr.alerts.enable"><code>alerts.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sonarr.<wbr>…</code></td>
-<td>Whether Grafana shows Sonarr's health issues as alerts.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sonarr.alerts.enable</code></p>
-<p>Whether Grafana shows Sonarr's health issues as alerts.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.sonarr.debug" tabindex="0">
 <td><a class="nd-name" href="#homelab.sonarr.debug"><code>debug</code></a></td>
 <td>boolean</td>
@@ -3675,10 +3776,50 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.downloadClients" tabindex="0">
+<td><a class="nd-name" href="#homelab.sonarr.downloadClients"><code>downloadClients</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>The clients of <code>homelab.downloadClients</code> for Sonarr, by name.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.sonarr.downloadClients</code></p>
+<p>The clients of <code>homelab.downloadClients</code> for Sonarr, by name.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">SABnzbd</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">enable</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.downloadClients.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.sonarr.downloadClients.&lt;name&gt;.enable"><code>downloadClients.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Sonarr is set up with the client.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.sonarr.downloadClients.&lt;name&gt;.enable</code></p>
+<p>Whether Sonarr is set up with the client.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.sonarr.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.sonarr.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable sonarr.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3686,29 +3827,12 @@
 <p><code>homelab.sonarr.enable</code></p>
 <p>Whether to enable sonarr.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.sonarr.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sonarr.<wbr>…</code></td>
-<td>Whether the Media and Workload dashboards have Sonarr's panels and row.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sonarr.grafana.enable</code></p>
-<p>Whether the Media and Workload dashboards have Sonarr's panels and row.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/grafana.nix"><code>nix/modules/sonarr/grafana.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.sonarr.mediaManagement" tabindex="0">
@@ -3737,7 +3861,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.sonarr.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.sonarr.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes Sonarr's metrics, and runs its exportarr sidecar.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3745,25 +3869,9 @@
 <p><code>homelab.sonarr.metrics.enable</code></p>
 <p>Whether Alloy scrapes Sonarr's metrics, and runs its exportarr sidecar.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/metrics.nix"><code>nix/modules/sonarr/metrics.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.mountPaths" tabindex="0">
-<td><a class="nd-name" href="#homelab.sonarr.mountPaths"><code>mountPaths</code></a></td>
-<td>list of absolute path</td>
-<td><code>[ ]</code></td>
-<td>Paths from the host to mirror into the container</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sonarr.mountPaths</code></p>
-<p>Paths from the host to mirror into the container</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.sonarr.naming" tabindex="0">
@@ -3778,6 +3886,74 @@
 <p>Naming settings, as the fields of <code>/api/v3/config/naming</code> (<code>renameEpisodes</code>, <code>standardEpisodeFormat</code>, ...). Merged into the current settings; those left out stay as they are.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.notificationEvents" tabindex="0">
+<td><a class="nd-name" href="#homelab.sonarr.notificationEvents"><code>notificationEvents</code></a></td>
+<td>attribute set of boolean</td>
+<td><code>{ onEpisodeFileDelete =…</code></td>
+<td>The events Sonarr notifies every target of, as the flags of its …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.sonarr.notificationEvents</code></p>
+<p>The events Sonarr notifies every target of, as the flags of its notification API. Each default can be turned
+off and other flags added one by one.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">onEpisodeFileDelete</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+  <span class="ss">onImportComplete</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+  <span class="ss">onRename</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+  <span class="ss">onSeriesDelete</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+  <span class="ss">onUpgrade</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">onGrab</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.notificationTargets" tabindex="0">
+<td><a class="nd-name" href="#homelab.sonarr.notificationTargets"><code>notificationTargets</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>The targets of <code>homelab.notificationTargets</code> for Sonarr, by name.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.sonarr.notificationTargets</code></p>
+<p>The targets of <code>homelab.notificationTargets</code> for Sonarr, by name.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="s2">"Plex Media Server"</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">enable</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.sonarr.notificationTargets.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.sonarr.notificationTargets.&lt;name&gt;.enable"><code>notificationTargets.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Sonarr is set up with the target.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.sonarr.notificationTargets.&lt;name&gt;.enable</code></p>
+<p>Whether Sonarr is set up with the target.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
 </td>
@@ -3813,40 +3989,11 @@ missing ones and never removes one.</p>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.sonarr.volumes</code></p>
-<p>Volumes to mount into the container expressed as a map of mountpath to volume source (as specificed on the pod spec). rtorrent &amp; usenet download volumes are added automatically.</p>
+<p>Volumes to mount into the container expressed as a map of mountpath to volume source (as specificed on the pod spec). The download volumes of the registered download clients are added automatically.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/default.nix"><code>nix/modules/sonarr/default.nix</code></a></p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="homelabhomepageintegrationssonarr">homelab.homepage.integrations.sonarr</h2>
-<table class="nd-options">
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.homepage.integrations.sonarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.homepage.integrations.sonarr.enable"><code>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sonarr.<wbr>…</code></td>
-<td>integration of sonarr with homepage</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.homepage.integrations.sonarr.enable</code></p>
-<p>integration of sonarr with homepage</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>homepage<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sonarr/homepage.nix"><code>nix/modules/sonarr/homepage.nix</code></a></p>
 </td>
 </tr>
 </tbody>

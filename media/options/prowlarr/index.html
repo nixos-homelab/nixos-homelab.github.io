@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1206,6 +1234,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../flaresolverr/" class="md-nav__link">
         
   
@@ -1270,6 +1354,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -1382,17 +1522,6 @@
     <span class="md-ellipsis">
       
         homelab.prowlarr
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsprowlarr" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.prowlarr
       
     </span>
   </a>
@@ -3599,17 +3728,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsprowlarr" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.prowlarr
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3639,6 +3757,46 @@
 </tr>
 </thead>
 <tbody>
+<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.applications" tabindex="0">
+<td><a class="nd-name" href="#homelab.prowlarr.applications"><code>applications</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>The arrs of <code>homelab.arrs</code> Prowlarr registers as applications, by name.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.prowlarr.applications</code></p>
+<p>The arrs of <code>homelab.arrs</code> Prowlarr registers as applications, by name.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">radarr</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">enable</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/applications.nix"><code>nix/modules/prowlarr/applications.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.applications.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.prowlarr.applications.&lt;name&gt;.enable"><code>applications.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Prowlarr registers the arr.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.prowlarr.applications.&lt;name&gt;.enable</code></p>
+<p>Whether Prowlarr registers the arr.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/applications.nix"><code>nix/modules/prowlarr/applications.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.debug" tabindex="0">
 <td><a class="nd-name" href="#homelab.prowlarr.debug"><code>debug</code></a></td>
 <td>boolean</td>
@@ -3658,10 +3816,50 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/default.nix"><code>nix/modules/prowlarr/default.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.downloadClients" tabindex="0">
+<td><a class="nd-name" href="#homelab.prowlarr.downloadClients"><code>downloadClients</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>The clients of <code>homelab.downloadClients</code> for Prowlarr, by name.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.prowlarr.downloadClients</code></p>
+<p>The clients of <code>homelab.downloadClients</code> for Prowlarr, by name.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">SABnzbd</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">enable</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/default.nix"><code>nix/modules/prowlarr/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.downloadClients.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.prowlarr.downloadClients.&lt;name&gt;.enable"><code>downloadClients.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether Prowlarr is set up with the client.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.prowlarr.downloadClients.&lt;name&gt;.enable</code></p>
+<p>Whether Prowlarr is set up with the client.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/default.nix"><code>nix/modules/prowlarr/default.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.prowlarr.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable prowlarr.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3669,7 +3867,7 @@
 <p><code>homelab.prowlarr.enable</code></p>
 <p>Whether to enable prowlarr.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
@@ -3677,91 +3875,50 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/default.nix"><code>nix/modules/prowlarr/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.prowlarr.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>prowlarr.<wbr>…</code></td>
-<td>Whether the Media and Workload dashboards have Prowlarr's rows.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.prowlarr.grafana.enable</code></p>
-<p>Whether the Media and Workload dashboards have Prowlarr's rows.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/grafana.nix"><code>nix/modules/prowlarr/grafana.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.integrations.radarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.prowlarr.integrations.radarr.enable"><code>integrations.<wbr>radarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>prowlarr.<wbr>…</code></td>
-<td>Whether to integrate Prowlarr with Radarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.prowlarr.integrations.radarr.enable</code></p>
-<p>Whether to integrate Prowlarr with Radarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>radarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/integration.nix"><code>nix/modules/prowlarr/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.integrations.radarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.prowlarr.integrations.radarr.settings"><code>integrations.<wbr>radarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
+<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.indexerProxies" tabindex="0">
+<td><a class="nd-name" href="#homelab.prowlarr.indexerProxies"><code>indexerProxies</code></a></td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
+<td>The proxies of <code>homelab.indexerProxies</code> Prowlarr is set up with, by …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
-<p><code>homelab.prowlarr.integrations.radarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
+<p><code>homelab.prowlarr.indexerProxies</code></p>
+<p>The proxies of <code>homelab.indexerProxies</code> Prowlarr is set up with, by name.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/integration.nix"><code>nix/modules/prowlarr/integration.nix</code></a></p>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">FlareSolverr</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">enable</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/indexer-proxies.nix"><code>nix/modules/prowlarr/indexer-proxies.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.integrations.sonarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.prowlarr.integrations.sonarr.enable"><code>integrations.<wbr>sonarr.<wbr>enable</code></a></td>
+<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.indexerProxies.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.prowlarr.indexerProxies.&lt;name&gt;.enable"><code>indexerProxies.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>prowlarr.<wbr>…</code></td>
-<td>Whether to integrate Prowlarr with Sonarr</td>
+<td><code>true</code></td>
+<td>Whether Prowlarr is set up with the proxy.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
-<p><code>homelab.prowlarr.integrations.sonarr.enable</code></p>
-<p>Whether to integrate Prowlarr with Sonarr</p>
+<p><code>homelab.prowlarr.indexerProxies.&lt;name&gt;.enable</code></p>
+<p>Whether Prowlarr is set up with the proxy.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/integration.nix"><code>nix/modules/prowlarr/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.integrations.sonarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.prowlarr.integrations.sonarr.settings"><code>integrations.<wbr>sonarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.prowlarr.integrations.sonarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/integration.nix"><code>nix/modules/prowlarr/integration.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/indexer-proxies.nix"><code>nix/modules/prowlarr/indexer-proxies.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.prowlarr.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.prowlarr.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes Prowlarr's metrics, and runs its exportarr …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3769,38 +3926,9 @@
 <p><code>homelab.prowlarr.metrics.enable</code></p>
 <p>Whether Alloy scrapes Prowlarr's metrics, and runs its exportarr sidecar.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/metrics.nix"><code>nix/modules/prowlarr/metrics.nix</code></a></p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="homelabhomepageintegrationsprowlarr">homelab.homepage.integrations.prowlarr</h2>
-<table class="nd-options">
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.homepage.integrations.prowlarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.homepage.integrations.prowlarr.enable"><code>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>prowlarr.<wbr>…</code></td>
-<td>Whether to integrate Prowlarr with homepage</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.homepage.integrations.prowlarr.enable</code></p>
-<p>Whether to integrate Prowlarr with homepage</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>homepage<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/prowlarr/homepage.nix"><code>nix/modules/prowlarr/homepage.nix</code></a></p>
 </td>
 </tr>
 </tbody>

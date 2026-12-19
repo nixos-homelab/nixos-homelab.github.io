@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3614,6 +3754,22 @@
 </tr>
 </thead>
 <tbody>
+<tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.clientIP" tabindex="0">
+<td><a class="nd-name" href="#homelab.privacy-vpn.clientIP"><code>clientIP</code></a></td>
+<td>null or string (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>privacy-<wbr>…</code></td>
+<td>The address of the host in the tunnel, IPv4 where it has one, null where …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.privacy-vpn.clientIP</code></p>
+<p>The address of the host in the tunnel, IPv4 where it has one, null where the VPN is absent</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>privacy-vpn<span class="o">.</span>tunnel<span class="o">.</span>clientIP <span class="ow">or</span> <span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/contract.nix"><code>nix/modules/privacy-vpn/contract.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.clientIP4" tabindex="0">
 <td><a class="nd-name" href="#homelab.privacy-vpn.clientIP4"><code>clientIP4</code></a></td>
 <td>null or string</td>
@@ -3644,6 +3800,23 @@
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/default.nix"><code>nix/modules/privacy-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.egressLabels" tabindex="0">
+<td><a class="nd-name" href="#homelab.privacy-vpn.egressLabels"><code>egressLabels</code></a></td>
+<td>attribute set of string…</td>
+<td><code>config.<wbr>homelab.<wbr>privacy-<wbr>…</code></td>
+<td>The labels that send the egress of a pod through the tunnel, empty where …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.privacy-vpn.egressLabels</code></p>
+<p>The labels that send the egress of a pod through the tunnel, empty where the VPN is absent</p>
+<p><strong>Type</strong> <code>attribute set of string (read-only)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>privacy-vpn<span class="o">.</span>tunnel<span class="o">.</span>egressLabels <span class="ow">or</span> <span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/contract.nix"><code>nix/modules/privacy-vpn/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.enable" tabindex="0">
@@ -3700,6 +3873,22 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/default.nix"><code>nix/modules/privacy-vpn/default.nix</code></a></p>
 </td>
 </tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.gatewayIP" tabindex="0">
+<td><a class="nd-name" href="#homelab.privacy-vpn.gatewayIP"><code>gatewayIP</code></a></td>
+<td>null or string (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>privacy-<wbr>…</code></td>
+<td>The address of the VPN gateway in the tunnel, IPv4 where it has one, …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.privacy-vpn.gatewayIP</code></p>
+<p>The address of the VPN gateway in the tunnel, IPv4 where it has one, null where the VPN is absent</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>privacy-vpn<span class="o">.</span>tunnel<span class="o">.</span>gatewayIP <span class="ow">or</span> <span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/contract.nix"><code>nix/modules/privacy-vpn/contract.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.gatewayIP4" tabindex="0">
 <td><a class="nd-name" href="#homelab.privacy-vpn.gatewayIP4"><code>gatewayIP4</code></a></td>
 <td>null or string</td>
@@ -3743,6 +3932,38 @@
 <p><code>homelab.privacy-vpn.gatewayPublicKey</code></p>
 <p>Public key of the VPN gateway</p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/default.nix"><code>nix/modules/privacy-vpn/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.interface" tabindex="0">
+<td><a class="nd-name" href="#homelab.privacy-vpn.interface"><code>interface</code></a></td>
+<td>null or string (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>privacy-<wbr>…</code></td>
+<td>The network interface of the tunnel on the host, null where the VPN is …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.privacy-vpn.interface</code></p>
+<p>The network interface of the tunnel on the host, null where the VPN is absent</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>privacy-vpn<span class="o">.</span>tunnel<span class="o">.</span>interface <span class="ow">or</span> <span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/contract.nix"><code>nix/modules/privacy-vpn/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.privacy-vpn.present" tabindex="0">
+<td><a class="nd-name" href="#homelab.privacy-vpn.present"><code>present</code></a></td>
+<td>boolean (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>privacy-<wbr>…</code></td>
+<td>Whether the privacy VPN runs on this host</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.privacy-vpn.present</code></p>
+<p>Whether the privacy VPN runs on this host</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>privacy-vpn<span class="o">.</span>providedBy <span class="o">!=</span> <span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/privacy-vpn/contract.nix"><code>nix/modules/privacy-vpn/contract.nix</code></a></p>
 </td>
 </tr>
 </tbody>

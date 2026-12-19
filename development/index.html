@@ -731,6 +731,34 @@
   
   
     <li class="md-nav__item">
+      <a href="options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="options/paseo-relay/" class="md-nav__link">
         
   
@@ -1281,6 +1309,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1345,6 +1429,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3661,44 +3801,72 @@ keeping the dependencies of its repositories up to date.</p>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>
 <li><strong>forgejo</strong>: Forgejo with its database in the <code>postgresql</code> module of
   <code>homelab-storage</code>, local accounts only and registration closed. The web UI
   and SSH share the address of its Gateway: HTTPS on 443, git over SSH on
   port 22 to Forgejo's built-in SSH server. An admin user is created at
-  start, with a password <code>setup-secrets</code> generates into the Secret
-  <code>forgejo-secrets</code> (<code>ADMIN_PASSWORD</code>).</li>
-<li><strong>mcp</strong>: <code>homelab.mcp.servers</code>, the MCP servers of the workloads. Each
+  start, <code>forgejo-admin</code> with the address <code>forgejo-admin@&lt;domain&gt;</code>, and a
+  password <code>setup-secrets</code> generates into the Secret <code>forgejo-secrets</code>
+  (<code>ADMIN_PASSWORD</code>). The data is on a volume of 10Gi. Name, address and
+  size are set on the instance:</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>kubernetes<span class="o">.</span>submodules<span class="o">.</span>instances<span class="o">.</span><span class="ss">forgejo</span> <span class="o">=</span> <span class="p">{</span>
+  args<span class="o">.</span>container<span class="o">.</span><span class="ss">env</span> <span class="o">=</span> <span class="p">{</span>
+    ADMIN_USERNAME<span class="o">.</span><span class="ss">value</span> <span class="o">=</span> <span class="s2">"admin"</span><span class="p">;</span>
+    ADMIN_EMAIL<span class="o">.</span><span class="ss">value</span> <span class="o">=</span> <span class="s2">"admin@example.org"</span><span class="p">;</span>
+  <span class="p">};</span>
+  config<span class="o">.</span>kubernetes<span class="o">.</span>resources<span class="o">.</span>persistentVolumeClaims<span class="o">.</span>forgejo<span class="o">.</span>spec<span class="o">.</span>resources<span class="o">.</span>requests<span class="o">.</span><span class="ss">storage</span> <span class="o">=</span> <span class="s2">"50Gi"</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+- <strong>mcp</strong>: <code>homelab.mcp.servers</code>, the MCP servers of the workloads. Each
   workload module declares its own, whether the workload runs in the
   configuration or not, and each agent host runs those of the workloads
   it reaches: the <code>paseo</code> module here, an agent sandbox elsewhere. A
   server is a stdio package that reaches its workload at
   <code>HOMELAB_MCP_URL</code>, signs in as <code>HOMELAB_MCP_USER</code> where the workload
   trusts a user name, and reads its <code>secrets</code> from environment variables
-  of those names. Each host has credentials of its own. <code>running</code> says
-  whether the workload runs in the configuration, <code>service</code> is where it
-  answers and <code>egress</code> the policy that lets a pod reach it.</li>
-<li><strong>paseo-relay</strong>: the <a href="https://github.com/getpaseo/paseo-relay">Paseo relay</a>,
+  of those names. Each host has credentials of its own. <code>enable</code>
+  (default true) is the switch a configuration sets to keep a server
+  from its agent hosts, and every reader takes only enabled servers.
+  <code>running</code>, set by the workload module, says whether the workload runs
+  in the configuration, <code>service</code> is where it answers and <code>egress</code> the
+  policy that lets a pod reach it.
+- <strong>paseo-relay</strong>: the <a href="https://github.com/getpaseo/paseo-relay">Paseo relay</a>,
   built from a pinned commit, as one node, behind the Service <code>paseo-relay</code>
   on port 4000, plain WebSocket: Paseo encrypts end to end. In the cluster,
   pods labeled <code>cluster.local/paseo-relay-egress: allow</code> reach it. From
   outside, clients reach it through the Gateway of <code>paseo-web</code> when that
-  module is enabled too.</li>
-<li><strong>paseo</strong>: a headless <a href="https://paseo.sh">Paseo</a> daemon for scheduled
+  module is enabled too.
+- <strong>paseo</strong>: a headless <a href="https://paseo.sh">Paseo</a> daemon for scheduled
   Claude Code agents, with the <code>claude</code> CLI in its image and its home
-  directory (<code>~/.paseo</code>, <code>~/.claude</code>) on a volume. It has no ingress:
-  clients reach it only through a Paseo relay, by default the Service
-  <code>paseo-relay</code> in the namespace <code>paseo-relay</code>. The pairing links carry
+  directory (<code>~/.paseo</code>, <code>~/.claude</code>) on a volume of 5Gi. It has no
+  ingress: clients reach it only through a Paseo relay, by default the
+  Service <code>paseo-relay</code> in the namespace <code>paseo-relay</code> (the environment
+  variable <code>PASEO_RELAY_ENDPOINT</code>). The pairing links carry
   <code>homelab.paseo.relay.publicEndpoint</code>, the address clients reach the
   relay at: the <code>hostname</code> of <code>paseo-web</code> on port 443, over TLS, when
-  <code>paseo-relay</code> and <code>paseo-web</code> are enabled, to set otherwise. They open
-  the web app of <code>paseo-web</code> when that module is enabled (<code>appBaseUrl</code>),
-  else <code>https://app.paseo.sh</code>. Its pods may reach the relay and the
-  internet, for the Anthropic API. Clients show the daemon under the
-  hostname of its pod, <code>homelab.paseo.hostname</code> (<code>paseo</code> by default),
-  which stays the same across rollouts.</li>
-</ul>
+  <code>paseo-relay</code> and <code>paseo-web</code> are enabled, to set otherwise
+  (<code>PASEO_RELAY_PUBLIC_USE_TLS</code> follows <code>relay.useTls</code> then). They open
+  the web app of <code>paseo-web</code> when that module is enabled
+  (<code>PASEO_APP_BASE_URL</code>), else <code>https://app.paseo.sh</code>. Its pods may reach
+  the relay and the internet, for the Anthropic API. Clients show the
+  daemon under the hostname of its pod, <code>paseo</code> by default, which stays
+  the same across rollouts. These are set on the instance:</p>
+<div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>kubernetes<span class="o">.</span>submodules<span class="o">.</span>instances<span class="o">.</span><span class="ss">paseo</span> <span class="o">=</span> <span class="p">{</span>
+  args<span class="o">.</span>container<span class="o">.</span><span class="ss">env</span> <span class="o">=</span> <span class="p">{</span>
+    PASEO_RELAY_ENDPOINT<span class="o">.</span><span class="ss">value</span> <span class="o">=</span> <span class="s2">"relay.example.org:4000"</span><span class="p">;</span>
+    PASEO_RELAY_PUBLIC_USE_TLS<span class="o">.</span><span class="ss">value</span> <span class="o">=</span> <span class="s2">"true"</span><span class="p">;</span>
+    PASEO_APP_BASE_URL<span class="o">.</span><span class="ss">value</span> <span class="o">=</span> <span class="s2">"https://paseo.example.org"</span><span class="p">;</span>
+  <span class="p">};</span>
+  config<span class="o">.</span>kubernetes<span class="o">.</span><span class="ss">resources</span> <span class="o">=</span> <span class="p">{</span>
+    deployments<span class="o">.</span>paseo<span class="o">.</span>spec<span class="o">.</span>template<span class="o">.</span>spec<span class="o">.</span><span class="ss">hostname</span> <span class="o">=</span> <span class="s2">"homelab"</span><span class="p">;</span>
+    persistentVolumeClaims<span class="o">.</span>paseo<span class="o">.</span>spec<span class="o">.</span>resources<span class="o">.</span>requests<span class="o">.</span><span class="ss">storage</span> <span class="o">=</span> <span class="s2">"20Gi"</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">};</span>
+</code></pre></div>
 <p><code>settings</code> goes into <code>~/.paseo/config.json</code> at each start, merged over
   what is there, with the keys of
   <a href="https://paseo.sh/docs/configuration">the Paseo configuration</a>. Dictation,
@@ -3723,12 +3891,13 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   homelab-finance, for example:</p>
 <div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>paseo<span class="o">.</span>environmentSecrets<span class="o">.</span><span class="ss">GHOSTFOLIO_TOKEN</span> <span class="o">=</span> <span class="s2">"GHOSTFOLIO_TOKEN"</span><span class="p">;</span>
 </code></pre></div>
-<p><code>allowEgress</code> lets the daemon and its agents reach apps in the cluster
-  besides the relay, by the names of their egress policies, such as
-  <code>[ "ghostfolio" ]</code> for the Ghostfolio API at
-  <code>http://ghostfolio.ghostfolio:3333</code>. The image has Paseo, Claude Code
-  and the usual command line tools (bash, coreutils, findutils, grep, sed,
-  awk, curl, jq, ripgrep, git, gh and more, listed at <code>extraPackages</code>);
+<p><code>homelab.kubernetes.submodules.instances.paseo.args.allowEgress</code> lets
+  the daemon and its agents reach apps in the cluster besides the relay,
+  by the names of their egress policies, such as <code>[ "ghostfolio" ]</code> for
+  the Ghostfolio API at <code>http://ghostfolio.ghostfolio:3333</code>. The image has
+  Paseo, Claude Code and the usual command line tools (bash, coreutils,
+  findutils, grep, sed, awk, curl, jq, ripgrep, git, gh and more, listed
+  at <code>extraPackages</code>);
   <code>extraPackages</code> adds tools the agents call, such as <code>[ pkgs.python3 ]</code>.
   <code>mcpServers</code> goes into <code>mcpServers</code> of <code>~/.claude.json</code> at each start,
   replacing servers of the same name, and <code>homeFiles</code> links files into
@@ -3774,8 +3943,8 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   keeping the image, profiles and the GC roots of the agents; the pod
   shares one process namespace, so store paths that running processes use
   stay too.</p>
-<p>The agents get the MCP servers in <code>homelab.mcp.servers</code> (see <strong>mcp</strong>) of
-  the workloads that run in the configuration, signed in as <code>paseo</code>
+<p>The agents get the enabled MCP servers in <code>homelab.mcp.servers</code> (see
+  <strong>mcp</strong>) of the workloads that run in the configuration, signed in as <code>paseo</code>
   where the workload trusts a user name, and the pod may reach those
   workloads. Each credential of a server is typed in under its own name
   in <code>sudo setup-secrets</code> and reaches the server as the environment
@@ -3789,8 +3958,8 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   graph in the checkout <code>beads.repository</code>: on the <code>PATH</code>, working on that
   graph from any directory, and as the MCP server <code>beads</code>.
   <code>beads.syncPackage</code> commits and pushes the graph: a container runs it
-  with the checkout as argument whenever <code>.beads/issues.jsonl</code> or a file
-  in <code>.beads/graph</code> changes, and every 5 minutes.</p>
+  with the checkout as argument whenever <code>.beads/issues.jsonl</code> changes,
+  and every 5 minutes.</p>
 <p>Pair a client with the link <code>kubectl -n paseo exec deploy/paseo --
   paseo daemon pair</code> prints. <code>claude-code</code> is unfree: allow it in
   <code>nixpkgs.config.allowUnfreePredicate</code>.
@@ -3805,7 +3974,10 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   the same hostname; the other paths of the relay (<code>/health</code>, <code>/ready</code>,
   <code>/metrics</code>) stay inside the cluster. On start the app also tries a
   daemon at <code>localhost:6767</code>, which turns it away unless its
-  <code>daemon.cors.allowedOrigins</code> lists the origin of the app.</p>
+  <code>daemon.cors.allowedOrigins</code> lists the origin of the app.
+- <strong>homepage</strong>: the layout of the Development section of homepage
+  (<code>homelab.homepage.sections.Development</code>), against the homepage contract
+  of <code>homelab-shared</code>.</p>
 <h2 id="monitoring">Monitoring</h2>
 <p>With the Alloy, Loki and Grafana modules of <code>homelab-monitoring</code> enabled:</p>
 <ul>
@@ -3814,12 +3986,12 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   row with them: whether it admits new connections, open WebSockets and
   sessions, traffic, connections turned away or dropped, and delivery wait.
   Grafana alerts when the relay refuses or closes connections at the
-  connection limit or under memory pressure (<code>alerts.enable</code>). Its logs (the
+  connection limit or under memory pressure. Its logs (the
   Elixir Logger, with the crash reports of a failed boot) are parsed into
   level and message.</li>
 <li><strong>paseo</strong>: the daemon serves no metrics. Its logs (pino JSON from the
   worker, plain lines from the supervisor) are parsed into level, message,
-  module and error, and Grafana alerts on them (<code>alerts.enable</code>): the daemon
+  module and error, and Grafana alerts on them: the daemon
   off the relay without getting back on, a crash of the worker (the
   supervisor restarts it inside the container, out of sight of the restart
   alerts of <code>homelab-monitoring</code>), and schedules failing to run.</li>

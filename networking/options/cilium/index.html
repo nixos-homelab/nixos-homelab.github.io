@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3614,23 +3754,6 @@
 </tr>
 </thead>
 <tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.cilium.alerts.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.cilium.alerts.enable"><code>alerts.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>cilium.<wbr>…</code></td>
-<td>Whether Grafana alerts on Cilium's policy denials and drops.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.cilium.alerts.enable</code></p>
-<p>Whether Grafana alerts on Cilium's policy denials and drops.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>cilium<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>cilium<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/alerts.nix"><code>nix/modules/cilium/alerts.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cilium.bgp.clusterASN" tabindex="0">
 <td><a class="nd-name" href="#homelab.cilium.bgp.clusterASN"><code>bgp.<wbr>clusterASN</code></a></td>
 <td>signed integer</td>
@@ -3816,23 +3939,6 @@ cluster
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/firewall.nix"><code>nix/modules/cilium/firewall.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.cilium.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.cilium.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>cilium.<wbr>…</code></td>
-<td>Whether the Cluster dashboard has Cilium's panels.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.cilium.grafana.enable</code></p>
-<p>Whether the Cluster dashboard has Cilium's panels.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>cilium<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>cilium<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/grafana.nix"><code>nix/modules/cilium/grafana.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.cilium.lbIpBlock4.cidr" tabindex="0">
 <td><a class="nd-name" href="#homelab.cilium.lbIpBlock4.cidr"><code>lbIpBlock4.<wbr>cidr</code></a></td>
 <td>null or string</td>
@@ -3933,14 +4039,14 @@ cluster
 <td><a class="nd-name" href="#homelab.cilium.masquerade.enable"><code>masquerade.<wbr>enable</code></a></td>
 <td>boolean</td>
 <td><code>config.<wbr>homelab.<wbr>privacy-<wbr>…</code></td>
-<td>Whether to turn on masquerading (automatically turned on if …</td>
+<td>Whether to turn on masquerading, which the privacy VPN needs</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.cilium.masquerade.enable</code></p>
-<p>Whether to turn on masquerading (automatically turned on if ${config.homelab.privacy-vpn.enable} is on)</p>
+<p>Whether to turn on masquerading, which the privacy VPN needs</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>privacy-vpn<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>privacy-vpn<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/default.nix"><code>nix/modules/cilium/default.nix</code></a></p>
 </td>
@@ -3948,7 +4054,7 @@ cluster
 <tr aria-expanded="false" class="nd-option" id="homelab.cilium.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.cilium.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes the Cilium agent's and operator's metrics, and the …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3956,7 +4062,7 @@ cluster
 <p><code>homelab.cilium.metrics.enable</code></p>
 <p>Whether Alloy scrapes the Cilium agent's and operator's metrics, and the agent serves them.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/metrics.nix"><code>nix/modules/cilium/metrics.nix</code></a></p>
 </td>

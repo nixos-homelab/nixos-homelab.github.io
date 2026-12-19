@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3834,7 +3974,7 @@ a Gateway with its HTTPRoutes.</p>
 <span class="p">};</span>
 </code></pre></div>
 <p>The workload holds no network policies of its own, only this intent
-(<code>policy.nix</code>). The module of the CNI turns it into policies for every
+(<code>_policy.nix</code>). The module of the CNI turns it into policies for every
 instance with the feature <code>pod-policy</code> through <code>submodules.defaults</code>, as
 <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/cilium/README.md">networking's
 cilium</a>
@@ -3852,7 +3992,7 @@ take attribute sets:</p>
   deployments<span class="o">.</span>unifi<span class="o">.</span>spec<span class="o">.</span>template<span class="o">.</span>spec<span class="o">.</span>volumes<span class="o">.</span>config<span class="o">.</span>hostPath<span class="o">.</span><span class="ss">path</span> <span class="o">=</span> <span class="s2">"/srv/unifi"</span><span class="p">;</span>
 <span class="p">};</span>
 </code></pre></div>
-<p><code>pod-spec.nix</code> holds the main container and the pod security context for
+<p><code>_pod-spec.nix</code> holds the main container and the pod security context for
 every submodule that runs pods; <code>submodules.defaults</code> with
 <code>features = [ "pod-spec" ]</code> reaches all of them.</p>
 <h2 id="deployment-daemonset-job-cronjob-script">deployment, daemonset, job, cronjob, script</h2>

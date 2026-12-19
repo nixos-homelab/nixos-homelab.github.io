@@ -653,6 +653,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../paseo-relay/" class="md-nav__link">
         
   
@@ -745,17 +773,6 @@
     <span class="md-ellipsis">
       
         homelab.paseo-web
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationspaseo-web" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.paseo-web
       
     </span>
   </a>
@@ -1272,6 +1289,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1336,6 +1409,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3596,17 +3725,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationspaseo-web" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.paseo-web
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3658,7 +3776,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo-web.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo-web.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable the Paseo web app, for browsers that reach Paseo …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3666,7 +3784,7 @@
 <p><code>homelab.paseo-web.enable</code></p>
 <p>Whether to enable the Paseo web app, for browsers that reach Paseo daemons through the relay.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
@@ -3704,35 +3822,6 @@
 <div class="highlight"><pre><span></span><code><span class="err">`</span>homelab<span class="o">.</span>paseo<span class="o">.</span>package<span class="err">`</span> when the configuration has the <span class="err">`</span>paseo<span class="err">`</span> module<span class="p">,</span> <span class="k">else</span> Paseo <span class="mf">0.19.2</span> built from the <span class="err">`</span>paseo<span class="err">`</span> flake input
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo-web/default.nix"><code>nix/modules/paseo-web/default.nix</code></a></p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="homelabhomepageintegrationspaseo-web">homelab.homepage.integrations.paseo-web</h2>
-<table class="nd-options">
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.homepage.integrations.paseo-web.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.homepage.integrations.paseo-web.enable"><code>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>paseo-<wbr>…</code></td>
-<td>integration of paseo-web with homepage</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.homepage.integrations.paseo-web.enable</code></p>
-<p>integration of paseo-web with homepage</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>paseo-web<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>homepage<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo-web/homepage.nix"><code>nix/modules/paseo-web/homepage.nix</code></a></p>
 </td>
 </tr>
 </tbody>

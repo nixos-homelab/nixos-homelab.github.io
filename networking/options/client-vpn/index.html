@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3652,23 +3792,6 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.client-vpn.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>client-<wbr>…</code></td>
-<td>Whether the Workload dashboard has Client VPN's rows.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.client-vpn.grafana.enable</code></p>
-<p>Whether the Workload dashboard has Client VPN's rows.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>client-vpn<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>client-vpn<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/grafana.nix"><code>nix/modules/client-vpn/grafana.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.groups" tabindex="0">
 <td><a class="nd-name" href="#homelab.client-vpn.groups"><code>groups</code></a></td>
 <td>attribute set of…</td>
@@ -3696,32 +3819,6 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.groups.&lt;name&gt;.cidr4" tabindex="0">
-<td><a class="nd-name" href="#homelab.client-vpn.groups.&lt;name&gt;.cidr4"><code>groups.<wbr>&lt;name&gt;.<wbr>cidr4</code></a></td>
-<td>string</td>
-<td>—</td>
-<td>IPv4 CIDR of the tunnel</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.client-vpn.groups.&lt;name&gt;.cidr4</code></p>
-<p>IPv4 CIDR of the tunnel</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.groups.&lt;name&gt;.cidr6" tabindex="0">
-<td><a class="nd-name" href="#homelab.client-vpn.groups.&lt;name&gt;.cidr6"><code>groups.<wbr>&lt;name&gt;.<wbr>cidr6</code></a></td>
-<td>string</td>
-<td>—</td>
-<td>IPv6 CIDR of the tunnel</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.client-vpn.groups.&lt;name&gt;.cidr6</code></p>
-<p>IPv6 CIDR of the tunnel</p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
 </td>
 </tr>
@@ -3861,22 +3958,6 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.groups.&lt;name&gt;.reservedIPs" tabindex="0">
-<td><a class="nd-name" href="#homelab.client-vpn.groups.&lt;name&gt;.reservedIPs"><code>groups.<wbr>&lt;name&gt;.<wbr>reservedIPs</code></a></td>
-<td>list of string</td>
-<td><code>[ ]</code></td>
-<td>Reserved IPs for the VPN endpoint</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.client-vpn.groups.&lt;name&gt;.reservedIPs</code></p>
-<p>Reserved IPs for the VPN endpoint</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/default.nix"><code>nix/modules/client-vpn/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.lbIpBlock4.cidr" tabindex="0">
 <td><a class="nd-name" href="#homelab.client-vpn.lbIpBlock4.cidr"><code>lbIpBlock4.<wbr>cidr</code></a></td>
 <td>null or string</td>
@@ -3976,7 +4057,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.client-vpn.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.client-vpn.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes the client VPN's peers, and runs a WireGuard …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3984,7 +4065,7 @@
 <p><code>homelab.client-vpn.metrics.enable</code></p>
 <p>Whether Alloy scrapes the client VPN's peers, and runs a WireGuard exporter as a sidecar of each group.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/networking/blob/main/nix/modules/client-vpn/metrics.nix"><code>nix/modules/client-vpn/metrics.nix</code></a></p>
 </td>

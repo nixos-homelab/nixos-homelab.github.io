@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://nixos-homelab.github.io/development/options/paseo-relay/">
       
       
-        <link rel="prev" href="../homepage/">
+        <link rel="prev" href="../mcp/">
       
       
         <link rel="next" href="../paseo-web/">
@@ -650,6 +650,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1261,6 +1289,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1325,6 +1409,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3614,23 +3754,6 @@
 </tr>
 </thead>
 <tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo-relay.alerts.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo-relay.alerts.enable"><code>alerts.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>paseo-<wbr>…</code></td>
-<td>Whether Grafana alerts when the relay turns away or drops connections …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo-relay.alerts.enable</code></p>
-<p>Whether Grafana alerts when the relay turns away or drops connections for capacity or memory pressure.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>paseo-relay<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>paseo-relay<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo-relay/alerts.nix"><code>nix/modules/paseo-relay/alerts.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo-relay.debug" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo-relay.debug"><code>debug</code></a></td>
 <td>boolean</td>
@@ -3653,7 +3776,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo-relay.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo-relay.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable the Paseo relay, which daemons and clients of Paseo …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3661,7 +3784,7 @@
 <p><code>homelab.paseo-relay.enable</code></p>
 <p>Whether to enable the Paseo relay, which daemons and clients of Paseo meet through.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
@@ -3669,27 +3792,10 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo-relay/default.nix"><code>nix/modules/paseo-relay/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo-relay.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo-relay.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>paseo-<wbr>…</code></td>
-<td>Whether the Workload dashboard has the row of the relay.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo-relay.grafana.enable</code></p>
-<p>Whether the Workload dashboard has the row of the relay.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>paseo-relay<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>paseo-relay<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo-relay/grafana.nix"><code>nix/modules/paseo-relay/grafana.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo-relay.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo-relay.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes the metrics of the relay.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3697,7 +3803,7 @@
 <p><code>homelab.paseo-relay.metrics.enable</code></p>
 <p>Whether Alloy scrapes the metrics of the relay.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo-relay/metrics.nix"><code>nix/modules/paseo-relay/metrics.nix</code></a></p>
 </td>
@@ -3706,14 +3812,14 @@
 <td><a class="nd-name" href="#homelab.paseo-relay.package"><code>package</code></a></td>
 <td>package</td>
 <td><code>pkgs.<wbr>callPackage .<wbr>/<wbr>…</code></td>
-<td>The relay, built from the commit pinned in <code>package.nix</code> of this module</td>
+<td>The relay, built from the commit pinned in <code>_package.nix</code> of this module</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.paseo-relay.package</code></p>
-<p>The relay, built from the commit pinned in <code>package.nix</code> of this module</p>
+<p>The relay, built from the commit pinned in <code>_package.nix</code> of this module</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>callPackage <span class="l">./package.nix</span> <span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>callPackage <span class="l">./_package.nix</span> <span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo-relay/default.nix"><code>nix/modules/paseo-relay/default.nix</code></a></p>
 </td>

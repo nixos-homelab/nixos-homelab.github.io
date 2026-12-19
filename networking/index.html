@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3656,6 +3796,8 @@ policies this repo's <code>cilium</code> module gives kubenix pods and <code>lib
 <li><strong>cilium</strong>: the <a href="https://cilium.io">Cilium</a> CNI, plus the LoadBalancer
   IP pool it hands out from -- see <a href="https://nixos-homelab.github.io/networking/cilium/">the Cilium network policies docs</a> for
   the policies it gives the pods of kubenix submodules.</li>
+<li><strong>cilium-crds</strong>: the kubenix types of the Cilium CRDs, for modules that
+  write Cilium resources; it deploys nothing.</li>
 <li><strong>client-vpn</strong>: the inbound WireGuard gateway -- named access groups,
   each scoped to specific services or full cluster access, for remote
   <code>kubectl</code>/service access. Its endpoints get their addresses from a
@@ -3663,13 +3805,22 @@ policies this repo's <code>cilium</code> module gives kubenix pods and <code>lib
   cluster and the clients reach outside the tunnel.</li>
 <li><strong>privacy-vpn</strong>: an outbound WireGuard tunnel to an external VPN
   provider, for routing a workload's egress traffic through it (e.g.
-  <code>homelab-media</code>'s <code>rtorrent</code>).</li>
+  <code>homelab-media</code>'s <code>rtorrent</code>). It imports <code>cilium</code>, whose egress
+  gateway it uses, and <code>privacy-vpn-contract</code>.</li>
+<li><strong>privacy-vpn-contract</strong>: what other modules read of the privacy VPN
+  without the module that runs it: the read-only
+  <code>homelab.privacy-vpn.present</code> and the facts of the tunnel, <code>interface</code>,
+  <code>clientIP</code>, <code>gatewayIP</code> and <code>egressLabels</code>, null or empty where it is
+  absent.</li>
 <li><strong>external-dns</strong>: <a href="https://github.com/kubernetes-sigs/external-dns">external-dns</a>,
   managing DNS records for cluster services automatically.</li>
 <li><strong>unifi</strong>: Unifi Network Controller, for managing Ubiquiti networking
   gear.</li>
 <li><strong>netutils</strong>: a debugging container with common networking tools, for
   troubleshooting from inside the cluster.</li>
+<li><strong>homepage</strong>: the layout of the Networking section of homepage
+  (<code>homelab.homepage.sections.Networking</code>), against the homepage contract
+  of <code>homelab-shared</code>.</li>
 </ul>
 
 

@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1193,6 +1221,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1257,6 +1341,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3757,26 +3897,10 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/personal/blob/main/nix/modules/imap-backup/default.nix"><code>nix/modules/imap-backup/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.imap-backup.alerts.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.imap-backup.alerts.enable"><code>alerts.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>imap-<wbr>…</code></td>
-<td>Whether Grafana alerts when imap-backup hasn't succeeded for a day.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.imap-backup.alerts.enable</code></p>
-<p>Whether Grafana alerts when imap-backup hasn't succeeded for a day.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>imap-backup<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/personal/blob/main/nix/modules/imap-backup/alerts.nix"><code>nix/modules/imap-backup/alerts.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.imap-backup.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.imap-backup.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable imap-backup.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3784,29 +3908,10 @@
 <p><code>homelab.imap-backup.enable</code></p>
 <p>Whether to enable imap-backup.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/personal/blob/main/nix/modules/imap-backup/default.nix"><code>nix/modules/imap-backup/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.imap-backup.schedule" tabindex="0">
-<td><a class="nd-name" href="#homelab.imap-backup.schedule"><code>schedule</code></a></td>
-<td>null or string</td>
-<td><code>&quot;10 3 * * *&quot;</code></td>
-<td>Cronjob notation of when the imap-backup should run</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.imap-backup.schedule</code></p>
-<p>Cronjob notation of when the imap-backup should run</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"10 3 * * *"</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"10 3 * * *"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/personal/blob/main/nix/modules/imap-backup/default.nix"><code>nix/modules/imap-backup/default.nix</code></a></p>
 </td>

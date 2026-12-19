@@ -653,6 +653,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../paseo-relay/" class="md-nav__link">
         
   
@@ -1261,6 +1289,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../media/options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../media/options/flaresolverr/" class="md-nav__link">
         
   
@@ -1325,6 +1409,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../media/options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3614,65 +3754,6 @@
 </tr>
 </thead>
 <tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.alerts.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.alerts.enable"><code>alerts.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>paseo.<wbr>…</code></td>
-<td>Whether Grafana alerts on the logs of the daemon: off the relay, a crash …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.alerts.enable</code></p>
-<p>Whether Grafana alerts on the logs of the daemon: off the relay, a crash of the worker, schedules failing.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>paseo<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>logs<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>loki<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/alerts.nix"><code>nix/modules/paseo/alerts.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.allowEgress" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.allowEgress"><code>allowEgress</code></a></td>
-<td>list of string</td>
-<td><code>[ ]</code></td>
-<td>Apps the pods of the daemon may reach besides the relay and the …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.allowEgress</code></p>
-<p>Apps the pods of the daemon may reach besides the relay and the internet, by the names of their egress
-policies: services in the cluster its agents use, such as <code>ghostfolio</code>.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span>
-  <span class="s2">"ghostfolio"</span>
-<span class="p">]</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.appBaseUrl" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.appBaseUrl"><code>appBaseUrl</code></a></td>
-<td>null or string</td>
-<td><code>if config.<wbr>homelab.<wbr>paseo-<wbr>…</code></td>
-<td>URL of the Paseo web app the pairing links of the daemon open …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.appBaseUrl</code></p>
-<p>URL of the Paseo web app the pairing links of the daemon open (<code>&lt;appBaseUrl&gt;/#offer=...</code>). Null leaves it to
-Paseo: <code>app.baseUrl</code> of <code>~/.paseo/config.json</code>, else <code>https://app.paseo.sh</code>.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span> config<span class="o">.</span>homelab<span class="o">.</span>paseo-web<span class="o">.</span>enable <span class="k">then</span> <span class="s2">"https://</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>paseo-web<span class="o">.</span>hostname<span class="si">}</span><span class="s2">"</span> <span class="k">else</span> <span class="no">null</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"https://paseo.example.org"</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.beads.package" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.beads.package"><code>beads.<wbr>package</code></a></td>
 <td>null or package</td>
@@ -3720,7 +3801,7 @@ Unfree: allow it with <code>nixpkgs.config.allowUnfreePredicate</code>.</p>
 <td colspan="4">
 <p><code>homelab.paseo.beads.syncPackage</code></p>
 <p>What commits and pushes the graph of <code>repository</code>, run by a container beside the daemon with the checkout as
-the only argument, each time <code>.beads/issues.jsonl</code> or a file in <code>.beads/graph</code> changes, and every 5 minutes.
+the only argument, each time <code>.beads/issues.jsonl</code> changes, and every 5 minutes.
 Null runs none.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
@@ -3789,7 +3870,7 @@ projects. The keys are those of <a href="https://code.claude.com/docs/en/setting
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable a headless Paseo daemon for scheduled Claude Code …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3797,7 +3878,7 @@ projects. The keys are those of <a href="https://code.claude.com/docs/en/setting
 <p><code>homelab.paseo.enable</code></p>
 <p>Whether to enable a headless Paseo daemon for scheduled Claude Code agents.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
@@ -4007,26 +4088,6 @@ agents, such as <code>.claude/CLAUDE.md</code> for Claude Code. The link replace
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.hostname" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.hostname"><code>hostname</code></a></td>
-<td>string</td>
-<td><code>&quot;paseo&quot;</code></td>
-<td>Hostname of the pod.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.hostname</code></p>
-<p>Hostname of the pod. The daemon reports it to clients as the name of the host, so a fixed one keeps the label
-when a rollout replaces the pod, whose name would otherwise be the hostname.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"paseo"</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"nas"</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.kubernetes.clusterRoles" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.kubernetes.clusterRoles"><code>kubernetes.<wbr>clusterRoles</code></a></td>
 <td>list of string</td>
@@ -4220,22 +4281,6 @@ processes use.</p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.relay.endpoint" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.relay.endpoint"><code>relay.<wbr>endpoint</code></a></td>
-<td>string</td>
-<td><code>&quot;paseo-<wbr>relay.<wbr>paseo-<wbr>…</code></td>
-<td><code>host:port</code> of the relay the daemon connects to.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.relay.endpoint</code></p>
-<p><code>host:port</code> of the relay the daemon connects to.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"paseo-relay.paseo-relay:4000"</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.relay.publicEndpoint" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.relay.publicEndpoint"><code>relay.<wbr>publicEndpoint</code></a></td>
 <td>null or string</td>
@@ -4258,32 +4303,16 @@ processes use.</p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.relay.publicUseTls" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.relay.publicUseTls"><code>relay.<wbr>publicUseTls</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>paseo-<wbr>…</code></td>
-<td>Whether clients connect to <code>publicEndpoint</code> over TLS.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.relay.publicUseTls</code></p>
-<p>Whether clients connect to <code>publicEndpoint</code> over TLS.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>paseo-relay<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>paseo-web<span class="o">.</span>enable <span class="o">||</span> config<span class="o">.</span>homelab<span class="o">.</span>paseo<span class="o">.</span>relay<span class="o">.</span>useTls
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.relay.useTls" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.relay.useTls"><code>relay.<wbr>useTls</code></a></td>
 <td>boolean</td>
 <td><code>false</code></td>
-<td>Whether the daemon connects to <code>endpoint</code> over TLS.</td>
+<td>Whether the daemon connects to the relay over TLS.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.paseo.relay.useTls</code></p>
-<p>Whether the daemon connects to <code>endpoint</code> over TLS.</p>
+<p>Whether the daemon connects to the relay over TLS.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">false</span>
 </code></pre></div>
@@ -4368,22 +4397,6 @@ the daemon or <code>paseo daemon config</code> wrote there stay. Empty for the d
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> features<span class="o">.</span>dictation<span class="o">.</span><span class="ss">enabled</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.storage" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.storage"><code>storage</code></a></td>
-<td>string</td>
-<td><code>&quot;5Gi&quot;</code></td>
-<td>Size of the volume with the home directory of the daemon: the state of …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.storage</code></p>
-<p>Size of the volume with the home directory of the daemon: the state of Paseo (<code>~/.paseo</code>) and of Claude Code (<code>~/.claude</code>), and the checkouts of the agents.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"5Gi"</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>

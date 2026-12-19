@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://nixos-homelab.github.io/media/options/flaresolverr/">
       
       
-        <link rel="prev" href="../../lib/integration/">
+        <link rel="prev" href="../download-clients/">
       
       
         <link rel="next" href="../flood/">
@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1203,6 +1231,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1328,6 +1412,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3639,7 +3779,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.flaresolverr.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.flaresolverr.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable FlareSolverr.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3647,61 +3787,12 @@
 <p><code>homelab.flaresolverr.enable</code></p>
 <p>Whether to enable FlareSolverr.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flaresolverr/default.nix"><code>nix/modules/flaresolverr/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flaresolverr.integrations.prowlarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.flaresolverr.integrations.prowlarr.enable"><code>integrations.<wbr>prowlarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>…</code></td>
-<td>Whether to add FlareSolverr to Prowlarr as an indexer proxy</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flaresolverr.integrations.prowlarr.enable</code></p>
-<p>Whether to add FlareSolverr to Prowlarr as an indexer proxy</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>flaresolverr<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flaresolverr/integration.nix"><code>nix/modules/flaresolverr/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flaresolverr.integrations.prowlarr.requestTimeout" tabindex="0">
-<td><a class="nd-name" href="#homelab.flaresolverr.integrations.prowlarr.requestTimeout"><code>integrations.<wbr>prowlarr.<wbr>requestTimeout</code></a></td>
-<td>positive integer,…</td>
-<td><code>60</code></td>
-<td>How long FlareSolverr may take to solve a challenge, in seconds</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flaresolverr.integrations.prowlarr.requestTimeout</code></p>
-<p>How long FlareSolverr may take to solve a challenge, in seconds</p>
-<p><strong>Type</strong> <code>positive integer, meaning &gt;0</code></p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="mi">60</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flaresolverr/integration.nix"><code>nix/modules/flaresolverr/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.flaresolverr.integrations.prowlarr.tag" tabindex="0">
-<td><a class="nd-name" href="#homelab.flaresolverr.integrations.prowlarr.tag"><code>integrations.<wbr>prowlarr.<wbr>tag</code></a></td>
-<td>string</td>
-<td><code>&quot;flaresolverr&quot;</code></td>
-<td>The Prowlarr tag of the proxy: indexers with it go through FlareSolverr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.flaresolverr.integrations.prowlarr.tag</code></p>
-<p>The Prowlarr tag of the proxy: indexers with it go through FlareSolverr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"flaresolverr"</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/flaresolverr/integration.nix"><code>nix/modules/flaresolverr/integration.nix</code></a></p>
 </td>
 </tr>
 </tbody>

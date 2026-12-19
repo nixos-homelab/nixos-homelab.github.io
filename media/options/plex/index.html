@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://nixos-homelab.github.io/media/options/plex/">
       
       
-        <link rel="prev" href="../homepage/">
+        <link rel="prev" href="../notification-targets/">
       
       
         <link rel="next" href="../prowlarr/">
@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1206,6 +1234,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../flaresolverr/" class="md-nav__link">
         
   
@@ -1270,6 +1354,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -1354,17 +1494,6 @@
     <span class="md-ellipsis">
       
         homelab.plex
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsplex" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.plex
       
     </span>
   </a>
@@ -3599,17 +3728,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsplex" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.plex
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3661,7 +3779,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.plex.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.plex.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable Plex Media Server.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3669,7 +3787,7 @@
 <p><code>homelab.plex.enable</code></p>
 <p>Whether to enable Plex Media Server.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
@@ -3677,191 +3795,85 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/default.nix"><code>nix/modules/plex/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>plex.<wbr>…</code></td>
-<td>Whether the Media and Workload dashboards have Plex's rows.</td>
+<tr aria-expanded="false" class="nd-option" id="homelab.plex.libraries" tabindex="0">
+<td><a class="nd-name" href="#homelab.plex.libraries"><code>libraries</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>The arrs of <code>homelab.arrs</code> with a library, by name, that Plex makes a …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
-<p><code>homelab.plex.grafana.enable</code></p>
-<p>Whether the Media and Workload dashboards have Plex's rows.</p>
+<p><code>homelab.plex.libraries</code></p>
+<p>The arrs of <code>homelab.arrs</code> with a library, by name, that Plex makes a library section of: of their root folders
+that lie in a volume of Plex. A section is created only while no section has any of them; sections are never
+changed or removed.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>plex<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>plex<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/grafana.nix"><code>nix/modules/plex/grafana.nix</code></a></p>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  <span class="ss">sonarr</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">language</span> <span class="o">=</span> <span class="s2">"da-DK"</span><span class="p">;</span>
+    <span class="ss">name</span> <span class="o">=</span> <span class="s2">"Series"</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/libraries.nix"><code>nix/modules/plex/libraries.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.radarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.radarr.enable"><code>integrations.<wbr>radarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>plex.<wbr>…</code></td>
-<td>Whether to integrate Plex with Radarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.integrations.radarr.enable</code></p>
-<p>Whether to integrate Plex with Radarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>plex<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>radarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.radarr.library.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.radarr.library.enable"><code>integrations.<wbr>radarr.<wbr>library.<wbr>enable</code></a></td>
+<tr aria-expanded="false" class="nd-option" id="homelab.plex.libraries.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.plex.libraries.&lt;name&gt;.enable"><code>libraries.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
 <td>boolean</td>
 <td><code>true</code></td>
-<td>Whether to create a library section for the root folders of Radarr …</td>
+<td>Whether Plex makes a library section of the arr.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
-<p><code>homelab.plex.integrations.radarr.library.enable</code></p>
-<p>Whether to create a library section for the root folders of Radarr (<code>homelab.radarr.rootFolders</code>) that lie
-in a volume of Plex. It is created only while no section has any of them; sections are never changed or
-removed.</p>
+<p><code>homelab.plex.libraries.&lt;name&gt;.enable</code></p>
+<p>Whether Plex makes a library section of the arr.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/libraries.nix"><code>nix/modules/plex/libraries.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.radarr.library.language" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.radarr.library.language"><code>integrations.<wbr>radarr.<wbr>library.<wbr>language</code></a></td>
+<tr aria-expanded="false" class="nd-option" id="homelab.plex.libraries.&lt;name&gt;.language" tabindex="0">
+<td><a class="nd-name" href="#homelab.plex.libraries.&lt;name&gt;.language"><code>libraries.<wbr>&lt;name&gt;.<wbr>language</code></a></td>
 <td>string</td>
 <td><code>&quot;en-<wbr>US&quot;</code></td>
 <td>Language of the library section, as a code like <code>en-US</code>.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
-<p><code>homelab.plex.integrations.radarr.library.language</code></p>
+<p><code>homelab.plex.libraries.&lt;name&gt;.language</code></p>
 <p>Language of the library section, as a code like <code>en-US</code>.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"en-US"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/libraries.nix"><code>nix/modules/plex/libraries.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.radarr.library.name" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.radarr.library.name"><code>integrations.<wbr>radarr.<wbr>library.<wbr>name</code></a></td>
+<tr aria-expanded="false" class="nd-option" id="homelab.plex.libraries.&lt;name&gt;.name" tabindex="0">
+<td><a class="nd-name" href="#homelab.plex.libraries.&lt;name&gt;.name"><code>libraries.<wbr>&lt;name&gt;.<wbr>name</code></a></td>
 <td>string</td>
-<td><code>&quot;Movies&quot;</code></td>
+<td><code>`Movies` for a library…</code></td>
 <td>Name of the library section.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
-<p><code>homelab.plex.integrations.radarr.library.name</code></p>
+<p><code>homelab.plex.libraries.&lt;name&gt;.name</code></p>
 <p>Name of the library section.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"Movies"</span>
+<div class="highlight"><pre><span></span><code><span class="err">`</span>Movies<span class="err">`</span> for a library of type <span class="err">`</span>movie<span class="err">`</span><span class="p">,</span> <span class="err">`</span>TV Shows<span class="err">`</span> for <span class="err">`</span>show<span class="err">`</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.radarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.radarr.settings"><code>integrations.<wbr>radarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.integrations.radarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.sonarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.sonarr.enable"><code>integrations.<wbr>sonarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>plex.<wbr>…</code></td>
-<td>Whether to integrate Plex with Sonarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.integrations.sonarr.enable</code></p>
-<p>Whether to integrate Plex with Sonarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>plex<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.sonarr.library.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.sonarr.library.enable"><code>integrations.<wbr>sonarr.<wbr>library.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>true</code></td>
-<td>Whether to create a library section for the root folders of Sonarr …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.integrations.sonarr.library.enable</code></p>
-<p>Whether to create a library section for the root folders of Sonarr (<code>homelab.sonarr.rootFolders</code>) that lie
-in a volume of Plex. It is created only while no section has any of them; sections are never changed or
-removed.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">true</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.sonarr.library.language" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.sonarr.library.language"><code>integrations.<wbr>sonarr.<wbr>library.<wbr>language</code></a></td>
-<td>string</td>
-<td><code>&quot;en-<wbr>US&quot;</code></td>
-<td>Language of the library section, as a code like <code>en-US</code>.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.integrations.sonarr.library.language</code></p>
-<p>Language of the library section, as a code like <code>en-US</code>.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"en-US"</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.sonarr.library.name" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.sonarr.library.name"><code>integrations.<wbr>sonarr.<wbr>library.<wbr>name</code></a></td>
-<td>string</td>
-<td><code>&quot;TV Shows&quot;</code></td>
-<td>Name of the library section.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.integrations.sonarr.library.name</code></p>
-<p>Name of the library section.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"TV Shows"</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.integrations.sonarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.integrations.sonarr.settings"><code>integrations.<wbr>sonarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.integrations.sonarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/integration.nix"><code>nix/modules/plex/integration.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/libraries.nix"><code>nix/modules/plex/libraries.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.plex.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.plex.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes Plex's metrics, and runs its …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3869,44 +3881,9 @@ removed.</p>
 <p><code>homelab.plex.metrics.enable</code></p>
 <p>Whether Alloy scrapes Plex's metrics, and runs its prometheus-plex-exporter sidecar.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/metrics.nix"><code>nix/modules/plex/metrics.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.reservedIPs" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.reservedIPs"><code>reservedIPs</code></a></td>
-<td>list of string</td>
-<td><code>[ ]</code></td>
-<td>Reserved IPs for the Plex loadbalancer</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.reservedIPs</code></p>
-<p>Reserved IPs for the Plex loadbalancer</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/default.nix"><code>nix/modules/plex/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.plex.tlsDomains" tabindex="0">
-<td><a class="nd-name" href="#homelab.plex.tlsDomains"><code>tlsDomains</code></a></td>
-<td>list of string</td>
-<td><code>[ &quot;plex.<wbr>${config.<wbr>…</code></td>
-<td>List of domains the plex serving certificate should contain</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.plex.tlsDomains</code></p>
-<p>List of domains the plex serving certificate should contain</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="s2">"plex.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">"</span><span class="p">]</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span><span class="s2">"plex.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">"</span> <span class="s2">"plex.external.</span><span class="si">${</span>config<span class="o">.</span>homelab<span class="o">.</span>workloads<span class="o">.</span>domain<span class="si">}</span><span class="s2">"</span><span class="p">]</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/default.nix"><code>nix/modules/plex/default.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.plex.volumes" tabindex="0">
@@ -3923,35 +3900,6 @@ removed.</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/default.nix"><code>nix/modules/plex/default.nix</code></a></p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="homelabhomepageintegrationsplex">homelab.homepage.integrations.plex</h2>
-<table class="nd-options">
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.homepage.integrations.plex.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.homepage.integrations.plex.enable"><code>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>plex.<wbr>…</code></td>
-<td>integration of Plex with homepage</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.homepage.integrations.plex.enable</code></p>
-<p>integration of Plex with homepage</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>plex<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>homepage<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/plex/homepage.nix"><code>nix/modules/plex/homepage.nix</code></a></p>
 </td>
 </tr>
 </tbody>

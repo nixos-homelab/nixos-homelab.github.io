@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1284,6 +1312,62 @@
   
   
     <li class="md-nav__item">
+      <a href="options/arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options/download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="options/flaresolverr/" class="md-nav__link">
         
   
@@ -1348,6 +1432,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options/indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options/notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -3670,12 +3810,9 @@ with API keys and download-client registrations handled automatically.</p>
     inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>sonarr
     inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>radarr
   <span class="p">];</span>
-  <span class="ss">config</span> <span class="o">=</span> <span class="p">{</span>
-    homelab<span class="o">.</span>sonarr<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-    homelab<span class="o">.</span>radarr<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-  <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>
 <li><strong>plex</strong>: Plex Media Server.</li>
@@ -3683,13 +3820,27 @@ with API keys and download-client registrations handled automatically.</p>
 <li><strong>prowlarr</strong>: indexer management, auto-registered with Sonarr/Radarr.</li>
 <li><strong>flood</strong>: web UI and download client for <code>rtorrent</code>, auto-registered
   with Sonarr/Radarr/Prowlarr.</li>
-<li><strong>rtorrent</strong>: the torrent daemon <code>flood</code> drives, optionally routed
-  through <code>homelab-networking</code>'s <code>privacy-vpn</code>.</li>
+<li><strong>rtorrent</strong>: the torrent daemon <code>flood</code> drives, routed through the
+  <code>privacy-vpn</code> of <code>homelab-networking</code> where the host imports it.</li>
 <li><strong>sabnzbd</strong>: Usenet download client, auto-registered the same way as
-  <code>flood</code>.</li>
+  <code>flood</code> and routed the same way as <code>rtorrent</code>.</li>
 <li><strong>flaresolverr</strong>: solves Cloudflare challenges for Prowlarr, registered as
   its indexer proxy under the tag <code>flaresolverr</code>. Give that tag to the
   indexers behind Cloudflare.</li>
+<li><strong>arrs</strong>: what Sonarr, Radarr and Prowlarr state about themselves
+  (<code>homelab.arrs</code>), read by the download clients, Prowlarr and Plex.</li>
+<li><strong>download-clients</strong>: the download clients the *Arrs are set up with
+  (<code>homelab.downloadClients</code>); a client registers itself here.</li>
+<li><strong>indexer-proxies</strong>: the indexer proxies Prowlarr is set up with
+  (<code>homelab.indexerProxies</code>); a proxy registers itself here.</li>
+<li><strong>notification-targets</strong>: the notification targets Sonarr and Radarr
+  are set up with (<code>homelab.notificationTargets</code>); a target registers
+  itself here.</li>
+<li><strong>homepage</strong>: the layout of the Media section of homepage
+  (<code>homelab.homepage.sections.Media</code>), against the homepage contract of
+  <code>homelab-shared</code>.</li>
+<li><strong>servarr-logs</strong>: the log format of Sonarr, Radarr and Prowlarr, which
+  Alloy parses their lines by (<code>homelab.alloy.logs.formats.servarr</code>).</li>
 </ul>
 <h2 id="metrics">Metrics</h2>
 <p>With <code>homelab-monitoring</code>'s Alloy enabled, Plex, Sonarr, Radarr, Prowlarr,

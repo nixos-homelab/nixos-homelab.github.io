@@ -643,6 +643,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../development/options/mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    mcp
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../development/options/paseo-relay/" class="md-nav__link">
         
   
@@ -1206,6 +1234,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../arrs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    arrs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../download-clients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    download-clients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../flaresolverr/" class="md-nav__link">
         
   
@@ -1270,6 +1354,62 @@
     
   
     homepage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../indexer-proxies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    indexer-proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notification-targets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notification-targets
   
 
     
@@ -1466,17 +1606,6 @@
     <span class="md-ellipsis">
       
         homelab.sabnzbd
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationssabnzbd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.sabnzbd
       
     </span>
   </a>
@@ -3599,17 +3728,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationssabnzbd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.sabnzbd
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3677,7 +3795,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.sabnzbd.enable"><code>enable</code></a></td>
 <td>boolean</td>
-<td><code>false</code></td>
+<td><code>true</code></td>
 <td>Whether to enable sabnzbd.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3685,7 +3803,7 @@
 <p><code>homelab.sabnzbd.enable</code></p>
 <p>Whether to enable sabnzbd.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
@@ -3693,123 +3811,10 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/default.nix"><code>nix/modules/sabnzbd/default.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.sabnzbd.grafana.enable"><code>grafana.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sabnzbd.<wbr>…</code></td>
-<td>Whether the Media and Workload dashboards have SABnzbd's rows.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sabnzbd.grafana.enable</code></p>
-<p>Whether the Media and Workload dashboards have SABnzbd's rows.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sabnzbd<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>sabnzbd<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/grafana.nix"><code>nix/modules/sabnzbd/grafana.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.integrations.prowlarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.sabnzbd.integrations.prowlarr.enable"><code>integrations.<wbr>prowlarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sabnzbd.<wbr>…</code></td>
-<td>Whether to integrate SABNzbd with Prowlarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sabnzbd.integrations.prowlarr.enable</code></p>
-<p>Whether to integrate SABNzbd with Prowlarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sabnzbd<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>prowlarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/integration.nix"><code>nix/modules/sabnzbd/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.integrations.prowlarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.sabnzbd.integrations.prowlarr.settings"><code>integrations.<wbr>prowlarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sabnzbd.integrations.prowlarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/integration.nix"><code>nix/modules/sabnzbd/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.integrations.radarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.sabnzbd.integrations.radarr.enable"><code>integrations.<wbr>radarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sabnzbd.<wbr>…</code></td>
-<td>Whether to integrate SABNzbd with Radarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sabnzbd.integrations.radarr.enable</code></p>
-<p>Whether to integrate SABNzbd with Radarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sabnzbd<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>radarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/integration.nix"><code>nix/modules/sabnzbd/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.integrations.radarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.sabnzbd.integrations.radarr.settings"><code>integrations.<wbr>radarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sabnzbd.integrations.radarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/integration.nix"><code>nix/modules/sabnzbd/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.integrations.sonarr.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.sabnzbd.integrations.sonarr.enable"><code>integrations.<wbr>sonarr.<wbr>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sabnzbd.<wbr>…</code></td>
-<td>Whether to integrate SABNzbd with Sonarr</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sabnzbd.integrations.sonarr.enable</code></p>
-<p>Whether to integrate SABNzbd with Sonarr</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sabnzbd<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>sonarr<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/integration.nix"><code>nix/modules/sabnzbd/integration.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.integrations.sonarr.settings" tabindex="0">
-<td><a class="nd-name" href="#homelab.sabnzbd.integrations.sonarr.settings"><code>integrations.<wbr>sonarr.<wbr>settings</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Settings of the integration, the fields property will be converted from …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.sabnzbd.integrations.sonarr.settings</code></p>
-<p>Settings of the integration, the fields property will be converted from a attrSet to a name value pair array</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/integration.nix"><code>nix/modules/sabnzbd/integration.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.sabnzbd.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.sabnzbd.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes SABnzbd's metrics, and runs its exportarr sidecar.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3817,38 +3822,9 @@
 <p><code>homelab.sabnzbd.metrics.enable</code></p>
 <p>Whether Alloy scrapes SABnzbd's metrics, and runs its exportarr sidecar.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/metrics.nix"><code>nix/modules/sabnzbd/metrics.nix</code></a></p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="homelabhomepageintegrationssabnzbd">homelab.homepage.integrations.sabnzbd</h2>
-<table class="nd-options">
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.homepage.integrations.sabnzbd.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.homepage.integrations.sabnzbd.enable"><code>enable</code></a></td>
-<td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>sabnzbd.<wbr>…</code></td>
-<td>integration of sabnzbd with homepage</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.homepage.integrations.sabnzbd.enable</code></p>
-<p>integration of sabnzbd with homepage</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>sabnzbd<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>homepage<span class="o">.</span>enable
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/media/blob/main/nix/modules/sabnzbd/homepage.nix"><code>nix/modules/sabnzbd/homepage.nix</code></a></p>
 </td>
 </tr>
 </tbody>
