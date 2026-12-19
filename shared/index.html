@@ -3681,8 +3681,17 @@ gate: the VM tests are.</p>
   configuration in <code>homelab.kubernetes</code>, with the <code>workload</code> submodule --
   see <a href="https://nixos-homelab.github.io/shared/kubenix/">the kubenix docs</a>.
   <code>cluster</code> imports it and hands what it holds to the runner.</li>
-<li><strong>homepage</strong>: the <a href="https://gethomepage.dev">homepage</a> dashboard, with a
-  per-service <code>integrations</code> allow-list.</li>
+<li><strong>homepage</strong>: the <a href="https://gethomepage.dev">homepage</a> dashboard
+  (<code>homelab.homepage</code>). It imports <code>homepage-contract</code> and turns the
+  enabled entries into the configuration of homepage, its egress and the
+  secrets setup-secrets writes for it.</li>
+<li><strong>homepage-contract</strong>: the options other modules write their entries
+  to (<code>homelab.homepage.{services,widgets,bookmarks}</code>), each with the
+  workloads homepage has to reach and the secrets it reads;
+  <code>homelab.homepage.envFrom</code> for Secrets homepage loads that the writer
+  provides itself; and the read-only <code>homelab.homepage.present</code>. It
+  imports nothing of the cluster, so a module can add an entry whether
+  or not the host runs homepage.</li>
 <li><strong>cert-manager</strong>: cert-manager plus a LibDNS ACME webhook, for
   automated TLS certificates.</li>
 <li><strong>k8sss</strong>: deploys <a href="https://github.com/andsens/k8sss">k8sss</a> for

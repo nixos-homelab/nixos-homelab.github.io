@@ -1700,17 +1700,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsgrafana" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.grafana
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3568,17 +3557,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#homelabhomepageintegrationsgrafana" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        homelab.homepage.integrations.grafana
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -3694,12 +3672,12 @@ to a contact point left without integrations with it.</p>
 <p><code>homelab.grafana.alerting.enable</code></p>
 <p>Whether to enable Grafana alerting provisioned from Nix.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.alerting.environmentSecrets" tabindex="0">
@@ -3804,7 +3782,7 @@ start; rules made in Grafana's UI stay.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.alerting.groups.&lt;name&gt;.interval" tabindex="0">
@@ -3820,7 +3798,7 @@ start; rules made in Grafana's UI stay.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"1m"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.alerting.groups.&lt;name&gt;.rules" tabindex="0">
@@ -3837,7 +3815,7 @@ start; rules made in Grafana's UI stay.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.alerting.messages" tabindex="0">
@@ -3926,28 +3904,6 @@ settings (<code>title</code> and <code>message</code> for pushover, webhook and 
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/alerting.nix"><code>nix/modules/grafana/alerting.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.grafana.apiServerAccess" tabindex="0">
-<td><a class="nd-name" href="#homelab.grafana.apiServerAccess"><code>apiServerAccess</code></a></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>Whether to enable the API server's service proxy reaching Grafana's web …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.grafana.apiServerAccess</code></p>
-<p>Whether to enable the API server's service proxy reaching Grafana's web port. Grafana trusts the login headers of whatever
-reaches it, and the proxy forwards a client's headers, so whoever may <code>get</code> <code>services/proxy</code> on grafana can
-read Grafana as any user. Meant for short-lived checks
-.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">true</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/default.nix"><code>nix/modules/grafana/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.dashboards" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.dashboards"><code>dashboards</code></a></td>
 <td>attribute set of…</td>
@@ -4028,7 +3984,7 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/drilldown.nix"><code>nix/modules/grafana/drilldown.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.drilldown.rows.&lt;name&gt;.order" tabindex="0">
@@ -4044,7 +4000,7 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">500</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/drilldown.nix"><code>nix/modules/grafana/drilldown.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.drilldown.rows.&lt;name&gt;.row" tabindex="0">
@@ -4060,7 +4016,7 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/drilldown.nix"><code>nix/modules/grafana/drilldown.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.drilldown.rows.&lt;name&gt;.workload" tabindex="0">
@@ -4076,7 +4032,7 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/drilldown.nix"><code>nix/modules/grafana/drilldown.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.drilldown.variables" tabindex="0">
@@ -4094,7 +4050,7 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/drilldown.nix"><code>nix/modules/grafana/drilldown.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.enable" tabindex="0">
@@ -4130,7 +4086,7 @@ workload is picked; one without shows for every workload. Queries filter on <cod
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.areas" tabindex="0">
@@ -4149,7 +4105,7 @@ in no area counts as <code>other</code>.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.areas.&lt;name&gt;.color" tabindex="0">
@@ -4165,7 +4121,7 @@ in no area counts as <code>other</code>.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.areas.&lt;name&gt;.namespaces" tabindex="0">
@@ -4181,7 +4137,7 @@ in no area counts as <code>other</code>.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs" tabindex="0">
@@ -4201,7 +4157,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.custom" tabindex="0">
@@ -4217,7 +4173,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.decimals" tabindex="0">
@@ -4233,7 +4189,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.description" tabindex="0">
@@ -4246,7 +4202,7 @@ unless its query says otherwise.</p>
 <td colspan="4">
 <p><code>homelab.grafana.home.graphs.&lt;name&gt;.description</code></p>
 <p>What the panel shows and how it's computed.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.h" tabindex="0">
@@ -4263,7 +4219,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">8</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.legend" tabindex="0">
@@ -4280,7 +4236,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.links" tabindex="0">
@@ -4297,7 +4253,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.max" tabindex="0">
@@ -4314,7 +4270,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.min" tabindex="0">
@@ -4331,7 +4287,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.options" tabindex="0">
@@ -4347,7 +4303,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.order" tabindex="0">
@@ -4363,7 +4319,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">500</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.overrides" tabindex="0">
@@ -4380,7 +4336,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.queryOptions" tabindex="0">
@@ -4396,7 +4352,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series" tabindex="0">
@@ -4413,7 +4369,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.below" tabindex="0">
@@ -4429,7 +4385,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">false</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.color" tabindex="0">
@@ -4445,7 +4401,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.order" tabindex="0">
@@ -4461,7 +4417,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">500</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.overrides" tabindex="0">
@@ -4478,7 +4434,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.series.&lt;name&gt;.query" tabindex="0">
@@ -4494,7 +4450,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.stack" tabindex="0">
@@ -4510,7 +4466,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">false</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.thresholds" tabindex="0">
@@ -4527,7 +4483,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.title" tabindex="0">
@@ -4540,7 +4496,7 @@ unless its query says otherwise.</p>
 <td colspan="4">
 <p><code>homelab.grafana.home.graphs.&lt;name&gt;.title</code></p>
 <p>The panel's title.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.type" tabindex="0">
@@ -4556,7 +4512,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"timeseries"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.unit" tabindex="0">
@@ -4572,7 +4528,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.graphs.&lt;name&gt;.w" tabindex="0">
@@ -4589,7 +4545,7 @@ unless its query says otherwise.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">8</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health" tabindex="0">
@@ -4608,7 +4564,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.all" tabindex="0">
@@ -4621,7 +4577,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <td colspan="4">
 <p><code>homelab.grafana.home.health.&lt;name&gt;.all</code></p>
 <p>How many there are, as one series.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.crit" tabindex="0">
@@ -4638,7 +4594,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mf">0.9</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.description" tabindex="0">
@@ -4651,7 +4607,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <td colspan="4">
 <p><code>homelab.grafana.home.health.&lt;name&gt;.description</code></p>
 <p>What healthy means for it, for the panel's description.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.good" tabindex="0">
@@ -4664,7 +4620,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <td colspan="4">
 <p><code>homelab.grafana.home.health.&lt;name&gt;.good</code></p>
 <p>How many are healthy, as one series.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.order" tabindex="0">
@@ -4680,7 +4636,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">500</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.health.&lt;name&gt;.title" tabindex="0">
@@ -4696,7 +4652,7 @@ over time and right now. <code>good</code> and <code>all</code> are PromQL givin
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"‹name›"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.home.tiles" tabindex="0">
@@ -4731,7 +4687,7 @@ the same variable define it alike.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/home.nix"><code>nix/modules/grafana/home.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.homeDashboard" tabindex="0">
@@ -4753,7 +4709,7 @@ the same variable define it alike.</p>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.grafana.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes Grafana's own metrics.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -4761,7 +4717,7 @@ the same variable define it alike.</p>
 <p><code>homelab.grafana.metrics.enable</code></p>
 <p>Whether Alloy scrapes Grafana's own metrics.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/metrics.nix"><code>nix/modules/grafana/metrics.nix</code></a></p>
 </td>
@@ -4781,7 +4737,7 @@ uid; every one links to the others (tag <code>homelab</code>).</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.annotations" tabindex="0">
@@ -4799,7 +4755,7 @@ degraded, a deploy.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.description" tabindex="0">
@@ -4815,7 +4771,7 @@ degraded, a deploy.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.panels" tabindex="0">
@@ -4835,7 +4791,7 @@ their panels together by their orders: 100 to 199 for the first module, and so o
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.panels.&lt;name&gt;.h" tabindex="0">
@@ -4852,7 +4808,7 @@ their panels together by their orders: 100 to 199 for the first module, and so o
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">8</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.panels.&lt;name&gt;.order" tabindex="0">
@@ -4868,7 +4824,7 @@ their panels together by their orders: 100 to 199 for the first module, and so o
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">500</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.panels.&lt;name&gt;.panel" tabindex="0">
@@ -4884,7 +4840,7 @@ their panels together by their orders: 100 to 199 for the first module, and so o
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.panels.&lt;name&gt;.w" tabindex="0">
@@ -4901,7 +4857,7 @@ their panels together by their orders: 100 to 199 for the first module, and so o
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="mi">8</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.title" tabindex="0">
@@ -4914,7 +4870,7 @@ their panels together by their orders: 100 to 199 for the first module, and so o
 <td colspan="4">
 <p><code>homelab.grafana.overviews.&lt;name&gt;.title</code></p>
 <p>The dashboard's title.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.overviews.&lt;name&gt;.variables" tabindex="0">
@@ -4932,7 +4888,23 @@ same variable define it alike.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/overviews.nix"><code>nix/modules/grafana/overviews.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.grafana.present" tabindex="0">
+<td><a class="nd-name" href="#homelab.grafana.present"><code>present</code></a></td>
+<td>boolean (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>grafana.<wbr>…</code></td>
+<td>Whether Grafana runs on this host, read-only: true where the Grafana …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.grafana.present</code></p>
+<p>Whether Grafana runs on this host, read-only: true where the Grafana module is on.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>providedBy <span class="o">!=</span> <span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.signals" tabindex="0">
@@ -4951,7 +4923,7 @@ exporter is behind it.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/default.nix"><code>nix/modules/grafana/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.signals.allocatable" tabindex="0">
@@ -4968,7 +4940,7 @@ exporter is behind it.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/default.nix"><code>nix/modules/grafana/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.signals.diskInfo" tabindex="0">
@@ -4985,7 +4957,7 @@ exporter is behind it.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/default.nix"><code>nix/modules/grafana/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.signals.limits" tabindex="0">
@@ -5002,7 +4974,7 @@ exporter is behind it.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/default.nix"><code>nix/modules/grafana/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.grafana.signals.requests" tabindex="0">
@@ -5019,36 +4991,7 @@ exporter is behind it.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/default.nix"><code>nix/modules/grafana/default.nix</code></a></p>
-</td>
-</tr>
-</tbody>
-</table>
-<h2 id="homelabhomepageintegrationsgrafana">homelab.homepage.integrations.grafana</h2>
-<table class="nd-options">
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-<th>Default</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr aria-expanded="false" class="nd-option" id="homelab.homepage.integrations.grafana.enable" tabindex="0">
-<td><a class="nd-name" href="#homelab.homepage.integrations.grafana.enable"><code>enable</code></a></td>
-<td>boolean</td>
-<td><code>false</code></td>
-<td>integration of grafana with homepage</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.homepage.integrations.grafana.enable</code></p>
-<p>integration of grafana with homepage</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="no">false</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/homepage.nix"><code>nix/modules/grafana/homepage.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/contract.nix"><code>nix/modules/grafana/contract.nix</code></a></p>
 </td>
 </tr>
 </tbody>

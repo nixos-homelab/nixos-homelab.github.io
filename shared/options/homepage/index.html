@@ -3118,10 +3118,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#homelabhomepagesections" class="md-nav__link">
+  <a href="#homelabhomepage" class="md-nav__link">
     <span class="md-ellipsis">
       
-        homelab.homepage.sections
+        homelab.homepage
       
     </span>
   </a>
@@ -3550,10 +3550,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#homelabhomepagesections" class="md-nav__link">
+  <a href="#homelabhomepage" class="md-nav__link">
     <span class="md-ellipsis">
       
-        homelab.homepage.sections
+        homelab.homepage
       
     </span>
   </a>
@@ -3578,7 +3578,7 @@
 
 
 <h1 id="homepage">homepage</h1>
-<h2 id="homelabhomepagesections">homelab.homepage.sections</h2>
+<h2 id="homelabhomepage">homelab.homepage</h2>
 <table class="nd-options">
 <thead>
 <tr>
@@ -3588,7 +3588,521 @@
 <th>Description</th>
 </tr>
 </thead>
-<tbody></tbody>
+<tbody>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.assets" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.assets"><code>assets</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>Assets to embed in the homepage image, <EMBEDDED-NAME> -&gt; <PATH></td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.assets</code></p>
+<p>Assets to embed in the homepage image, <EMBEDDED-NAME> -&gt; <PATH></p>
+<p><strong>Type</strong> <code>attribute set of absolute path</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/default.nix"><code>nix/modules/homepage/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.backgroundImage" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.backgroundImage"><code>backgroundImage</code></a></td>
+<td>absolute path</td>
+<td><code>.<wbr>/<wbr>background.<wbr>jpg</code></td>
+<td>Background image</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.backgroundImage</code></p>
+<p>Background image</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="l">./background.jpg</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/default.nix"><code>nix/modules/homepage/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.bookmarks" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.bookmarks"><code>bookmarks</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>Bookmarks to add to homepage.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.bookmarks</code></p>
+<p>Bookmarks to add to homepage. The structure is <SECTION>.<NAME>.{SETTINGS}</p>
+<p><strong>Type</strong> <code>attribute set of attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.description" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.description"><code>bookmarks.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>description</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>Description of the link</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.description</code></p>
+<p>Description of the link</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.enable"><code>bookmarks.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to enable the bookmark.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.enable</code></p>
+<p>Whether to enable the bookmark.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.href" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.href"><code>bookmarks.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>href</code></a></td>
+<td>string</td>
+<td>—</td>
+<td>Link for the bookmark</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.href</code></p>
+<p>Link for the bookmark</p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.icon" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.icon"><code>bookmarks.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>icon</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>Reference to an icon</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.bookmarks.&lt;name&gt;.&lt;name&gt;.icon</code></p>
+<p>Reference to an icon</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.debug" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.debug"><code>debug</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to enable debug mode.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.debug</code></p>
+<p>Whether to enable debug mode.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/default.nix"><code>nix/modules/homepage/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.enable"><code>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to enable homepage.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.enable</code></p>
+<p>Whether to enable homepage.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/default.nix"><code>nix/modules/homepage/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.envByName" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.envByName"><code>envByName</code></a></td>
+<td>attribute set of anything</td>
+<td><code>{ }<wbr></code></td>
+<td>Additional environment options to add to the homepage container</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.envByName</code></p>
+<p>Additional environment options to add to the homepage container</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/default.nix"><code>nix/modules/homepage/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.envFrom" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.envFrom"><code>envFrom</code></a></td>
+<td>list of attribute set…</td>
+<td><code>[ ]</code></td>
+<td>Additional environment options to add to the homepage container</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.envFrom</code></p>
+<p>Additional environment options to add to the homepage container</p>
+<p><strong>Type</strong> <code>list of attribute set of anything</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.present" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.present"><code>present</code></a></td>
+<td>boolean (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>homepage.<wbr>…</code></td>
+<td>Whether homepage runs on this host</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.present</code></p>
+<p>Whether homepage runs on this host</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>homepage<span class="o">.</span>providedBy <span class="o">!=</span> <span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services"><code>services</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>Services to add to homepage.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services</code></p>
+<p>Services to add to homepage. The structure is <SECTION>.<NAME>.{SETTINGS}</p>
+<p><strong>Type</strong> <code>attribute set of attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.description" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.description"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>description</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>Description of the service</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.description</code></p>
+<p>Description of the service</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.egress" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.egress"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>egress</code></a></td>
+<td>list of string</td>
+<td><code>[ ]</code></td>
+<td>Workloads homepage connects to for this entry.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.egress</code></p>
+<p>Workloads homepage connects to for this entry. Where homepage runs and the entry is enabled, they go into the <code>allowEgress</code> of homepage</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.enable"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to enable the service.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.enable</code></p>
+<p>Whether to enable the service.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.href" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.href"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>href</code></a></td>
+<td>string</td>
+<td>—</td>
+<td>Link to the service</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.href</code></p>
+<p>Link to the service</p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.icon" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.icon"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>icon</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>Reference to an icon</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.icon</code></p>
+<p>Reference to an icon</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>secrets</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>Secrets homepage reads for this entry, <SECRET-NAME> -&gt; {data, label}.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets</code></p>
+<p>Secrets homepage reads for this entry, <SECRET-NAME> -&gt; {data, label}. Where homepage runs and the entry is enabled, setup-secrets writes each into the homepage namespace and homepage gets it with <code>envFrom</code></p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets.&lt;name&gt;.data" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets.&lt;name&gt;.data"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>secrets.<wbr>&lt;name&gt;.<wbr>data</code></a></td>
+<td>attribute set of string</td>
+<td><code>{ }<wbr></code></td>
+<td>Fields of the Secret (the environment variables of homepage), <FIELD> -&gt; …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets.&lt;name&gt;.data</code></p>
+<p>Fields of the Secret (the environment variables of homepage), <FIELD> -&gt; <SETUP-SECRETS-SOURCE></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets.&lt;name&gt;.label" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets.&lt;name&gt;.label"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>secrets.<wbr>&lt;name&gt;.<wbr>label</code></a></td>
+<td>string</td>
+<td><code>the sources of `data`,…</code></td>
+<td>Names the setup-secrets destination: <code>Homepage (&lt;label&gt;)</code></td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.secrets.&lt;name&gt;.label</code></p>
+<p>Names the setup-secrets destination: <code>Homepage (&lt;label&gt;)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>the sources of <span class="err">`</span>data<span class="err">`</span><span class="p">,</span> joined <span class="k">with</span> <span class="err">`</span><span class="p">,</span> <span class="err">`</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.sort" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.sort"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>sort</code></a></td>
+<td>signed integer</td>
+<td><code>100</code></td>
+<td>Sorting key of the service</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.sort</code></p>
+<p>Sorting key of the service</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="mi">100</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.widgets" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.widgets"><code>services.<wbr>&lt;name&gt;.<wbr>&lt;name&gt;.<wbr>widgets</code></a></td>
+<td>list of attribute set…</td>
+<td><code>[ ]</code></td>
+<td>Widget configurations</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.services.&lt;name&gt;.&lt;name&gt;.widgets</code></p>
+<p>Widget configurations</p>
+<p><strong>Type</strong> <code>list of attribute set of anything</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets"><code>widgets</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>Information widgets to add to homepage, <TYPE> -&gt; <SETTINGS></td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets</code></p>
+<p>Information widgets to add to homepage, <TYPE> -&gt; <SETTINGS></p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets.&lt;name&gt;.egress" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets.&lt;name&gt;.egress"><code>widgets.<wbr>&lt;name&gt;.<wbr>egress</code></a></td>
+<td>list of string</td>
+<td><code>[ ]</code></td>
+<td>Workloads homepage connects to for this entry.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets.&lt;name&gt;.egress</code></p>
+<p>Workloads homepage connects to for this entry. Where homepage runs and the entry is enabled, they go into the <code>allowEgress</code> of homepage</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets.&lt;name&gt;.enable"><code>widgets.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to enable the widget.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets.&lt;name&gt;.enable</code></p>
+<p>Whether to enable the widget.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets.&lt;name&gt;.secrets" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets.&lt;name&gt;.secrets"><code>widgets.<wbr>&lt;name&gt;.<wbr>secrets</code></a></td>
+<td>attribute set of…</td>
+<td><code>{ }<wbr></code></td>
+<td>Secrets homepage reads for this entry, <SECRET-NAME> -&gt; {data, label}.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets.&lt;name&gt;.secrets</code></p>
+<p>Secrets homepage reads for this entry, <SECRET-NAME> -&gt; {data, label}. Where homepage runs and the entry is enabled, setup-secrets writes each into the homepage namespace and homepage gets it with <code>envFrom</code></p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets.&lt;name&gt;.secrets.&lt;name&gt;.data" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets.&lt;name&gt;.secrets.&lt;name&gt;.data"><code>widgets.<wbr>&lt;name&gt;.<wbr>secrets.<wbr>&lt;name&gt;.<wbr>data</code></a></td>
+<td>attribute set of string</td>
+<td><code>{ }<wbr></code></td>
+<td>Fields of the Secret (the environment variables of homepage), <FIELD> -&gt; …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets.&lt;name&gt;.secrets.&lt;name&gt;.data</code></p>
+<p>Fields of the Secret (the environment variables of homepage), <FIELD> -&gt; <SETUP-SECRETS-SOURCE></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets.&lt;name&gt;.secrets.&lt;name&gt;.label" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets.&lt;name&gt;.secrets.&lt;name&gt;.label"><code>widgets.<wbr>&lt;name&gt;.<wbr>secrets.<wbr>&lt;name&gt;.<wbr>label</code></a></td>
+<td>string</td>
+<td><code>the sources of `data`,…</code></td>
+<td>Names the setup-secrets destination: <code>Homepage (&lt;label&gt;)</code></td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets.&lt;name&gt;.secrets.&lt;name&gt;.label</code></p>
+<p>Names the setup-secrets destination: <code>Homepage (&lt;label&gt;)</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>the sources of <span class="err">`</span>data<span class="err">`</span><span class="p">,</span> joined <span class="k">with</span> <span class="err">`</span><span class="p">,</span> <span class="err">`</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets.&lt;name&gt;.settings" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets.&lt;name&gt;.settings"><code>widgets.<wbr>&lt;name&gt;.<wbr>settings</code></a></td>
+<td>attribute set of anything</td>
+<td><code>{ }<wbr></code></td>
+<td>Widget settings</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets.&lt;name&gt;.settings</code></p>
+<p>Widget settings</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.homepage.widgets.&lt;name&gt;.sort" tabindex="0">
+<td><a class="nd-name" href="#homelab.homepage.widgets.&lt;name&gt;.sort"><code>widgets.<wbr>&lt;name&gt;.<wbr>sort</code></a></td>
+<td>signed integer</td>
+<td><code>100</code></td>
+<td>Sorting key of the widget</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.homepage.widgets.&lt;name&gt;.sort</code></p>
+<p>Sorting key of the widget</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="mi">100</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/homepage/contract.nix"><code>nix/modules/homepage/contract.nix</code></a></p>
+</td>
+</tr>
+</tbody>
 </table>
 
 

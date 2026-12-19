@@ -3602,22 +3602,6 @@
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/alerts.nix"><code>nix/modules/alloy/alerts.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.alloy.allowEgress" tabindex="0">
-<td><a class="nd-name" href="#homelab.alloy.allowEgress"><code>allowEgress</code></a></td>
-<td>list of string</td>
-<td><code>[ ]</code></td>
-<td>Which services alloy should be allowed access to</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.alloy.allowEgress</code></p>
-<p>Which services alloy should be allowed access to</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.alloy.enable"><code>enable</code></a></td>
 <td>boolean</td>
@@ -3668,7 +3652,7 @@ demotion's <code>enable</code>. Off, every message keeps the level it came with.
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.enable" tabindex="0">
@@ -3687,7 +3671,7 @@ demotion's <code>enable</code>. Off, every message keeps the level it came with.
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.fields" tabindex="0">
@@ -3780,7 +3764,7 @@ metadata (Alloy seeds an entry's labels into the extracted map, so no catch-all 
   <span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats" tabindex="0">
@@ -3792,13 +3776,13 @@ metadata (Alloy seeds an entry's labels into the extracted map, so no catch-all 
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.alloy.logs.formats</code></p>
-<p>Parsers by name. This module has the generic ones (logfmt, json, klog, go, golog, plain); a module adds the
-dialects of its apps next to them.</p>
+<p>Parsers by name. This module has the generic ones (logfmt, json, klog, go, golog, nest, plain), a module
+that imports it can read them, and a module adds the dialects of its apps next to them.</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.decolorize" tabindex="0">
@@ -3814,7 +3798,7 @@ dialects of its apps next to them.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">false</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.fields" tabindex="0">
@@ -3831,7 +3815,7 @@ null) or an extracted value. Null where the format reads no key-value pairs.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.fields.kind" tabindex="0">
@@ -3844,7 +3828,7 @@ null) or an extracted value. Null where the format reads no key-value pairs.</p>
 <td colspan="4">
 <p><code>homelab.alloy.logs.formats.&lt;name&gt;.fields.kind</code></p>
 <p>How the key-value pairs are written.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.fields.source" tabindex="0">
@@ -3860,7 +3844,7 @@ null) or an extracted value. Null where the format reads no key-value pairs.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.firstline" tabindex="0">
@@ -3877,7 +3861,7 @@ before them (a stack trace, a pretty-printed object), up to 500 lines. Null for 
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.levels" tabindex="0">
@@ -3905,7 +3889,7 @@ lowercased.</p>
   <span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.formats.&lt;name&gt;.stages" tabindex="0">
@@ -3923,7 +3907,7 @@ stays whole), <code>level</code> with the raw level, and other fields either und
 containers that run several programs. Match the message with <code>(?s)</code> so it keeps the lines of a multiline
 record.</p>
 <p><strong>Type</strong> <code>strings concatenated with &quot;\n&quot;</code></p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal" tabindex="0">
@@ -3941,7 +3925,7 @@ get a generic format by the look of each message, and the level of their priorit
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.demote" tabindex="0">
@@ -3960,7 +3944,7 @@ content is all in fields. They get <code>level</code> in place of the one they c
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.demote.&lt;name&gt;.enable" tabindex="0">
@@ -3976,7 +3960,7 @@ content is all in fields. They get <code>level</code> in place of the one they c
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>logs<span class="o">.</span>demoteNoise
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.demote.&lt;name&gt;.expression" tabindex="0">
@@ -3989,7 +3973,7 @@ content is all in fields. They get <code>level</code> in place of the one they c
 <td colspan="4">
 <p><code>homelab.alloy.logs.journal.&lt;name&gt;.demote.&lt;name&gt;.expression</code></p>
 <p>An RE2 regular expression the whole message matches, after parsing and redaction.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.demote.&lt;name&gt;.fields" tabindex="0">
@@ -4011,7 +3995,7 @@ must match as well, for a message that says little and leaves the rest to its fi
   <span class="ss">error</span> <span class="o">=</span> <span class="s2">"error syncing CronJobController .*"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.demote.&lt;name&gt;.level" tabindex="0">
@@ -4027,7 +4011,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"debug"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.examples" tabindex="0">
@@ -4043,7 +4027,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.examples.*.expect" tabindex="0">
@@ -4061,7 +4045,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.examples.*.labels" tabindex="0">
@@ -4077,7 +4061,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.examples.*.lines" tabindex="0">
@@ -4093,7 +4077,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.fields" tabindex="0">
@@ -4110,7 +4094,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.format" tabindex="0">
@@ -4123,7 +4107,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <td colspan="4">
 <p><code>homelab.alloy.logs.journal.&lt;name&gt;.format</code></p>
 <p>The name of the format in <code>homelab.alloy.logs.formats</code>.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.program" tabindex="0">
@@ -4139,7 +4123,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>name
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.journal.&lt;name&gt;.service" tabindex="0">
@@ -4155,7 +4139,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.keepRaw" tabindex="0">
@@ -4232,7 +4216,7 @@ raw levels of its own in its <code>levels</code>.</p>
   <span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pipeline" tabindex="0">
@@ -4264,7 +4248,7 @@ generic format by the look of each line, and no multiline records.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.container" tabindex="0">
@@ -4280,7 +4264,7 @@ generic format by the look of each line, and no multiline records.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>name
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.containerPattern" tabindex="0">
@@ -4296,7 +4280,7 @@ generic format by the look of each line, and no multiline records.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.demote" tabindex="0">
@@ -4315,7 +4299,7 @@ content is all in fields. They get <code>level</code> in place of the one they c
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.demote.&lt;name&gt;.enable" tabindex="0">
@@ -4331,7 +4315,7 @@ content is all in fields. They get <code>level</code> in place of the one they c
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>logs<span class="o">.</span>demoteNoise
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.demote.&lt;name&gt;.expression" tabindex="0">
@@ -4344,7 +4328,7 @@ content is all in fields. They get <code>level</code> in place of the one they c
 <td colspan="4">
 <p><code>homelab.alloy.logs.pods.&lt;name&gt;.demote.&lt;name&gt;.expression</code></p>
 <p>An RE2 regular expression the whole message matches, after parsing and redaction.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.demote.&lt;name&gt;.fields" tabindex="0">
@@ -4366,7 +4350,7 @@ must match as well, for a message that says little and leaves the rest to its fi
   <span class="ss">error</span> <span class="o">=</span> <span class="s2">"error syncing CronJobController .*"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.demote.&lt;name&gt;.level" tabindex="0">
@@ -4382,7 +4366,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"debug"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.examples" tabindex="0">
@@ -4398,7 +4382,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.examples.*.expect" tabindex="0">
@@ -4416,7 +4400,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.examples.*.labels" tabindex="0">
@@ -4432,7 +4416,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.examples.*.lines" tabindex="0">
@@ -4448,7 +4432,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.fields" tabindex="0">
@@ -4465,7 +4449,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.format" tabindex="0">
@@ -4478,7 +4462,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <td colspan="4">
 <p><code>homelab.alloy.logs.pods.&lt;name&gt;.format</code></p>
 <p>The name of the format in <code>homelab.alloy.logs.formats</code>.</p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.namespace" tabindex="0">
@@ -4494,7 +4478,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>name
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.program" tabindex="0">
@@ -4510,7 +4494,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.pods.&lt;name&gt;.service" tabindex="0">
@@ -4526,7 +4510,7 @@ must match as well, for a message that says little and leaves the rest to its fi
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/logs.nix"><code>nix/modules/alloy/logs.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.logs.redact.expressions" tabindex="0">
@@ -4631,7 +4615,7 @@ pod behind it; the rest are the operator's (<code>namespace</code>, <code>servic
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.egress" tabindex="0">
@@ -4647,7 +4631,7 @@ pod behind it; the rest are the operator's (<code>namespace</code>, <code>servic
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="k">if</span> podPort <span class="o">!=</span> <span class="no">null</span> <span class="k">then</span> <span class="s2">"</span><span class="si">${</span>name<span class="si">}</span><span class="s2">-metrics"</span> <span class="k">else</span> name
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.endpoint" tabindex="0">
@@ -4663,7 +4647,7 @@ pod behind it; the rest are the operator's (<code>namespace</code>, <code>servic
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.manifest" tabindex="0">
@@ -4682,7 +4666,7 @@ its own, <code>&lt;name&gt;-metrics-policy</code>, for targets without an instan
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>namespace
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.namespace" tabindex="0">
@@ -4698,7 +4682,7 @@ its own, <code>&lt;name&gt;-metrics-policy</code>, for targets without an instan
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>name
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.path" tabindex="0">
@@ -4714,7 +4698,7 @@ its own, <code>&lt;name&gt;-metrics-policy</code>, for targets without an instan
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.perNode" tabindex="0">
@@ -4730,7 +4714,7 @@ its own, <code>&lt;name&gt;-metrics-policy</code>, for targets without an instan
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">false</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.podPort" tabindex="0">
@@ -4750,23 +4734,7 @@ network, a static policy).</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">null</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.podSelector" tabindex="0">
-<td><a class="nd-name" href="#homelab.alloy.monitors.&lt;name&gt;.podSelector"><code>monitors.<wbr>&lt;name&gt;.<wbr>podSelector</code></a></td>
-<td>attribute set of string</td>
-<td><code>selector</code></td>
-<td>Labels of the pods <code>podPort</code> is on, in <code>namespace</code>.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.alloy.monitors.&lt;name&gt;.podSelector</code></p>
-<p>Labels of the pods <code>podPort</code> is on, in <code>namespace</code>.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>selector
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.port" tabindex="0">
@@ -4782,7 +4750,7 @@ network, a static policy).</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"metrics"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.monitors.&lt;name&gt;.selector" tabindex="0">
@@ -4798,7 +4766,7 @@ network, a static policy).</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="s2">"app.kubernetes.io/name"</span> <span class="o">=</span> name<span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.nodeTargets" tabindex="0">
@@ -4818,7 +4786,7 @@ hosts on that port. Like the monitors, scraped exactly while Alloy is on.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.alloy.nodeTargets.&lt;name&gt;.port" tabindex="0">
@@ -4832,7 +4800,23 @@ hosts on that port. Like the monitors, scraped exactly while Alloy is on.</p>
 <p><code>homelab.alloy.nodeTargets.&lt;name&gt;.port</code></p>
 <p>The port the exporter listens on, on every node.</p>
 <p><strong>Type</strong> <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/default.nix"><code>nix/modules/alloy/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.alloy.present" tabindex="0">
+<td><a class="nd-name" href="#homelab.alloy.present"><code>present</code></a></td>
+<td>boolean (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
+<td>Whether Alloy runs on this host, read-only: true where the Alloy module …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.alloy.present</code></p>
+<p>Whether Alloy runs on this host, read-only: true where the Alloy module is on.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>providedBy <span class="o">!=</span> <span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/contract.nix"><code>nix/modules/alloy/contract.nix</code></a></p>
 </td>
 </tr>
 </tbody>

@@ -3727,17 +3727,25 @@ feed it, for both cluster and host-level monitoring.</p>
 <ul>
 <li><strong>grafana</strong>: dashboards, provisioned with datasources for Mimir and Loki.
   <code>homelab.grafana.dashboards.&lt;name&gt;</code> provisions a dashboard (read-only in
-  the UI), and <code>homelab.grafana.homeDashboard</code> makes one Grafana's home. The modules' tiles
-  (<code>homelab.grafana.home.tiles</code>) make a Home dashboard, which is the home by default.
+  the UI), and <code>homelab.grafana.homeDashboard</code> makes one Grafana's home. The health rows and graphs of the modules
+  (<code>homelab.grafana.home</code>) make a Home dashboard, which is the home by default.
   <code>homelab.grafana.alerting</code> provisions alert rules and where they notify (see Alerting below).
   The agents of the configuration get <a href="https://github.com/grafana/mcp-grafana">mcp-grafana</a> as the MCP server
   <code>grafana</code> (<code>homelab.mcp.servers</code> of <code>homelab-development</code>), with the read tools only, signed in as a Viewer
   through the login headers Grafana trusts.</li>
+<li><strong>grafana-contract</strong>: the options of Grafana that other modules read and write, without the module that runs it:
+  the Home dashboard (<code>homelab.grafana.home</code>), <code>overviews</code>, the rows and variables of the Workload dashboard
+  (<code>drilldown</code>), <code>signals</code>, the alert groups and <code>homelab.grafana.alerting.enable</code>. <code>homelab.grafana.present</code> is
+  read-only, true where Grafana is on.</li>
 <li><strong>mimir</strong>: long-term Prometheus-compatible metrics storage.</li>
 <li><strong>loki</strong>: log storage, one binary on its volume, with <code>homelab.loki.retention</code> (30 days by default). On, it has
   Alloy ship the logs (see Logs below).</li>
 <li><strong>alloy</strong>: the <a href="https://grafana.com/docs/alloy/">Grafana Alloy</a> agent, a DaemonSet that scrapes the metrics of
   <code>homelab.alloy.monitors</code> into Mimir and, with Loki on, ships the logs of the pods and the journal of its node.</li>
+<li><strong>alloy-contract</strong>, <strong>loki-contract</strong>, <strong>mimir-contract</strong>: the options of Alloy, Loki and Mimir that other modules
+  read and write, without the modules that run them. Each has <code>homelab.&lt;name&gt;.present</code>, read-only, true where that
+  module is on. The Alloy contract also holds the monitors, the node targets, the log sources and the generic log
+  formats.</li>
 <li><strong>kube-state-metrics</strong>: metrics about the cluster's objects (Deployments,
   pods, nodes, ...), Secrets excepted.</li>
 <li><strong>node-exporter</strong>: host-level metrics (CPU, memory, disk, network).</li>
