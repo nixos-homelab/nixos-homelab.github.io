@@ -3634,13 +3634,13 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>loki<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>logs<span class="o">.</span>enable
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/grafana/log-views.nix"><code>nix/modules/grafana/log-views.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/loki/contract.nix"><code>nix/modules/loki/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.loki.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.loki.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes Loki's own metrics.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3648,7 +3648,7 @@
 <p><code>homelab.loki.metrics.enable</code></p>
 <p>Whether Alloy scrapes Loki's own metrics.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/loki/metrics.nix"><code>nix/modules/loki/metrics.nix</code></a></p>
 </td>

@@ -3597,7 +3597,7 @@
 <p><code>homelab.alloy.alerts.enable</code></p>
 <p>Whether Grafana alerts on Alloy's scrape targets, and on kernel errors in the journal while Alloy ships it.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/alloy/alerts.nix"><code>nix/modules/alloy/alerts.nix</code></a></p>
 </td>

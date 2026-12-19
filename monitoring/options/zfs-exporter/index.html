@@ -3597,7 +3597,7 @@
 <p><code>homelab.zfs-exporter.alerts.enable</code></p>
 <p>Whether Grafana alerts on the ZFS pools, and on ZED's zevents while Loki runs.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>zfs-exporter<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>zfs-exporter<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/zfs-exporter/alerts.nix"><code>nix/modules/zfs-exporter/alerts.nix</code></a></p>
 </td>
@@ -3632,7 +3632,7 @@
 <p><code>homelab.zfs-exporter.grafana.enable</code></p>
 <p>Whether the NAS health dashboard has the ZFS exporter's panels.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>zfs-exporter<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>zfs-exporter<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/monitoring/blob/main/nix/modules/zfs-exporter/grafana.nix"><code>nix/modules/zfs-exporter/grafana.nix</code></a></p>
 </td>

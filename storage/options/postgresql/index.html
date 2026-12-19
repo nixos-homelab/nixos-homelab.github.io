@@ -3597,8 +3597,8 @@
 <p><code>homelab.postgresql.alerts.enable</code></p>
 <p>Whether Grafana alerts on PostgreSQL being down and on its backups.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable<span class="p">,</span> where homelab-monitoring's Grafana module is imported
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
+<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/alerts.nix"><code>nix/modules/postgresql/alerts.nix</code></a></p>
 </td>
@@ -3606,15 +3606,18 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases" tabindex="0">
 <td><a class="nd-name" href="#homelab.postgresql.databases"><code>databases</code></a></td>
 <td>attribute set of…</td>
-<td>—</td>
-<td>Databases to create and backup, indexed by serviceName</td>
+<td><code>{ }<wbr></code></td>
+<td>Databases to create and backup, indexed by serviceName.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.postgresql.databases</code></p>
-<p>Databases to create and backup, indexed by serviceName</p>
+<p>Databases to create and backup, indexed by serviceName. Where PostgreSQL runs, the workload named after an enabled entry waits for its databases and may connect to PostgreSQL</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases.&lt;name&gt;.backup.enable" tabindex="0">
@@ -3633,26 +3636,7 @@
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases.&lt;name&gt;.backup.schedule" tabindex="0">
-<td><a class="nd-name" href="#homelab.postgresql.databases.&lt;name&gt;.backup.schedule"><code>databases.<wbr>&lt;name&gt;.<wbr>backup.<wbr>schedule</code></a></td>
-<td>null or string</td>
-<td><code>&quot;10 3 * * *&quot;</code></td>
-<td>Cronjob notation of when the database should be dumped</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.postgresql.databases.&lt;name&gt;.backup.schedule</code></p>
-<p>Cronjob notation of when the database should be dumped</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"10 3 * * *"</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="s2">"10 3 * * *"</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases.&lt;name&gt;.dbName" tabindex="0">
@@ -3668,7 +3652,23 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"`&lt;serviceName&gt;`"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.postgresql.databases.&lt;name&gt;.enable"><code>databases.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether PostgreSQL creates the database</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.postgresql.databases.&lt;name&gt;.enable</code></p>
+<p>Whether PostgreSQL creates the database</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases.&lt;name&gt;.namespace" tabindex="0">
@@ -3684,7 +3684,7 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"`&lt;serviceName&gt;`"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases.&lt;name&gt;.setupCommands" tabindex="0">
@@ -3700,7 +3700,7 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.databases.&lt;name&gt;.username" tabindex="0">
@@ -3716,7 +3716,7 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">"`&lt;dbName&gt;`"</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.debug" tabindex="0">
@@ -3734,22 +3734,6 @@
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.postgresql.dumpsVolume" tabindex="0">
-<td><a class="nd-name" href="#homelab.postgresql.dumpsVolume"><code>dumpsVolume</code></a></td>
-<td>attribute set of anything</td>
-<td><code>{ }<wbr></code></td>
-<td>Volume source (as specificed on the pod spec) to place database dumps in</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.postgresql.dumpsVolume</code></p>
-<p>Volume source (as specificed on the pod spec) to place database dumps in</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
 </td>
@@ -3787,7 +3771,7 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="s2">""</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.grafana.enable" tabindex="0">
@@ -3801,8 +3785,8 @@
 <p><code>homelab.postgresql.grafana.enable</code></p>
 <p>Whether the Workload dashboard has PostgreSQL's rows.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable<span class="p">,</span> where homelab-monitoring's Grafana module is imported
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
+<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/grafana.nix"><code>nix/modules/postgresql/grafana.nix</code></a></p>
 </td>
@@ -3836,7 +3820,7 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.image.package" tabindex="0">
@@ -3852,13 +3836,13 @@
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>postgresql_18
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/default.nix"><code>nix/modules/postgresql/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.postgresql.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.postgresql.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes PostgreSQL's metrics, and runs its exporter …</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3866,9 +3850,25 @@
 <p><code>homelab.postgresql.metrics.enable</code></p>
 <p>Whether Alloy scrapes PostgreSQL's metrics, and runs its exporter sidecar.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/metrics.nix"><code>nix/modules/postgresql/metrics.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.postgresql.present" tabindex="0">
+<td><a class="nd-name" href="#homelab.postgresql.present"><code>present</code></a></td>
+<td>boolean (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>…</code></td>
+<td>Whether PostgreSQL runs on this host</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.postgresql.present</code></p>
+<p>Whether PostgreSQL runs on this host</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>postgresql<span class="o">.</span>providedBy <span class="o">!=</span> <span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/postgresql/contract.nix"><code>nix/modules/postgresql/contract.nix</code></a></p>
 </td>
 </tr>
 </tbody>

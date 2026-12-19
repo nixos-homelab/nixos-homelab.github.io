@@ -3652,8 +3652,7 @@ networking's Cilium.</p>
 <p><code>homelab.k3s.grafana.enable</code></p>
 <p>Whether the Cluster dashboard has CoreDNS's panels, and k3s' journal while <code>homelab.loki.grafana.enable</code> is on.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>k3s<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>k3s<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>k3s<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>k3s<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/k3s/grafana.nix"><code>nix/modules/k3s/grafana.nix</code></a></p>
 </td>
@@ -3661,7 +3660,7 @@ networking's Cilium.</p>
 <tr aria-expanded="false" class="nd-option" id="homelab.k3s.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.k3s.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes the metrics of the CoreDNS k3s runs.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3669,7 +3668,7 @@ networking's Cilium.</p>
 <p><code>homelab.k3s.metrics.enable</code></p>
 <p>Whether Alloy scrapes the metrics of the CoreDNS k3s runs.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/k3s/metrics.nix"><code>nix/modules/k3s/metrics.nix</code></a></p>
 </td>

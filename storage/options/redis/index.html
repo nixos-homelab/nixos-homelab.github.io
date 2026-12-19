@@ -3597,7 +3597,7 @@
 <p><code>homelab.redis.alerts.enable</code></p>
 <p>Whether Grafana alerts on Redis being down.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>alerting<span class="o">.</span>enable
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/alerts.nix"><code>nix/modules/redis/alerts.nix</code></a></p>
@@ -3605,18 +3605,49 @@
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.redis.databases" tabindex="0">
 <td><a class="nd-name" href="#homelab.redis.databases"><code>databases</code></a></td>
-<td>attribute set of string</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
-<td>A map of symbolic names to redis db indices.</td>
+<td>Redis databases, indexed by serviceName.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.redis.databases</code></p>
-<p>A map of symbolic names to redis db indices. Overlaps will cause an assertion failure.</p>
+<p>Redis databases, indexed by serviceName. Where Redis runs, the workload named after an enabled entry may connect to it</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/default.nix"><code>nix/modules/redis/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/contract.nix"><code>nix/modules/redis/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.redis.databases.&lt;name&gt;.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.redis.databases.&lt;name&gt;.enable"><code>databases.<wbr>&lt;name&gt;.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>Whether the database is in use</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.redis.databases.&lt;name&gt;.enable</code></p>
+<p>Whether the database is in use</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/contract.nix"><code>nix/modules/redis/contract.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.redis.databases.&lt;name&gt;.index" tabindex="0">
+<td><a class="nd-name" href="#homelab.redis.databases.&lt;name&gt;.index"><code>databases.<wbr>&lt;name&gt;.<wbr>index</code></a></td>
+<td>integer between 0 and…</td>
+<td>—</td>
+<td>Index of the database.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.redis.databases.&lt;name&gt;.index</code></p>
+<p>Index of the database. Enabled entries must not share one</p>
+<p><strong>Type</strong> <code>integer between 0 and 15 (both inclusive)</code></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/contract.nix"><code>nix/modules/redis/contract.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.redis.enable" tabindex="0">
@@ -3649,8 +3680,8 @@
 <p><code>homelab.redis.grafana.enable</code></p>
 <p>Whether the Workload dashboard has Redis's rows.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
-<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>metrics<span class="o">.</span>enable <span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
+<span class="o">&amp;&amp;</span> config<span class="o">.</span>homelab<span class="o">.</span>grafana<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/grafana.nix"><code>nix/modules/redis/grafana.nix</code></a></p>
 </td>
@@ -3658,7 +3689,7 @@
 <tr aria-expanded="false" class="nd-option" id="homelab.redis.metrics.enable" tabindex="0">
 <td><a class="nd-name" href="#homelab.redis.metrics.enable"><code>metrics.<wbr>enable</code></a></td>
 <td>boolean</td>
-<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>enable</code></td>
+<td><code>config.<wbr>homelab.<wbr>alloy.<wbr>…</code></td>
 <td>Whether Alloy scrapes Redis's metrics, and runs its exporter sidecar.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -3666,9 +3697,25 @@
 <p><code>homelab.redis.metrics.enable</code></p>
 <p>Whether Alloy scrapes Redis's metrics, and runs its exporter sidecar.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>enable
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>alloy<span class="o">.</span>present
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/metrics.nix"><code>nix/modules/redis/metrics.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.redis.present" tabindex="0">
+<td><a class="nd-name" href="#homelab.redis.present"><code>present</code></a></td>
+<td>boolean (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>redis.<wbr>…</code></td>
+<td>Whether Redis runs on this host</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.redis.present</code></p>
+<p>Whether Redis runs on this host</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>redis<span class="o">.</span>providedBy <span class="o">!=</span> <span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/storage/blob/main/nix/modules/redis/contract.nix"><code>nix/modules/redis/contract.nix</code></a></p>
 </td>
 </tr>
 </tbody>

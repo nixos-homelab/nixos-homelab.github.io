@@ -3624,9 +3624,20 @@ on the host.</p>
 <h2 id="modules">Modules</h2>
 <ul>
 <li><strong>postgresql</strong>: a shared PostgreSQL instance with declarative database
-  creation and backups.</li>
+  creation and backups. It imports <code>postgresql-contract</code>, creates the
+  enabled databases, and lets the workload named after one wait for its
+  databases and connect to PostgreSQL.</li>
+<li><strong>postgresql-contract</strong>: the options other modules write and read
+  without the module that runs PostgreSQL: <code>homelab.postgresql.databases</code>
+  (each entry with <code>enable</code>, true by default), <code>extraSettings</code>,
+  <code>image.package</code>, <code>image.extensions</code>, and the read-only
+  <code>homelab.postgresql.present</code>.</li>
 <li><strong>redis</strong>: a shared Redis instance with a database-index registry, to
-  keep workloads from colliding on the same DB number.</li>
+  keep workloads from colliding on the same DB number. It imports
+  <code>redis-contract</code> and lets the workload named after an entry connect to
+  Redis.</li>
+<li><strong>redis-contract</strong>: <code>homelab.redis.databases</code> (entries with <code>enable</code> and <code>index</code>) and the read-only
+  <code>homelab.redis.present</code>, without the module that runs Redis.</li>
 <li><strong>nfs-provisioner</strong>: a dynamic PersistentVolume provisioner backed by
   an NFS export.</li>
 <li><strong>smb</strong>: Samba file sharing, with per-user passwords set up through
