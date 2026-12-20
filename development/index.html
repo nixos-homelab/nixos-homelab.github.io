@@ -3825,10 +3825,35 @@ keeping the dependencies of its repositories up to date.</p>
       <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/development"</span><span class="p">;</span>
       inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
     <span class="p">};</span>
+    <span class="ss">homelab-storage</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/storage"</span><span class="p">;</span>
+      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
+    <span class="p">};</span>
     <span class="o">...</span>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A host sets what <a href="https://github.com/nixos-homelab/shared#setup">the setup of homelab-shared</a>
+names, and here:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
+    inputs<span class="o">.</span>homelab-development<span class="o">.</span>nixosModules<span class="o">.</span>paseo-relay
+    inputs<span class="o">.</span>homelab-development<span class="o">.</span>nixosModules<span class="o">.</span>paseo-web
+  <span class="p">];</span>
+  nixpkgs<span class="o">.</span>config<span class="o">.</span><span class="ss">allowUnfreePackages</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"claude-code"</span> <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>postgresql</code> of <code>homelab-storage</code>: the database of <strong>forgejo</strong>, which asserts
+  that it is present.</li>
+<li><code>paseo-relay</code> and <code>paseo-web</code>: the relay and the Gateway in front of it,
+  the address <strong>paseo</strong> puts in its pairing links. Without them, set
+  <code>homelab.paseo.relay.publicEndpoint</code>.</li>
+<li><code>nixpkgs.config.allowUnfreePackages</code>: <code>claude-code</code>, which <strong>paseo</strong>
+  runs agents with, is unfree.</li>
+</ul>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>
@@ -3990,7 +4015,7 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   and every 5 minutes.</p>
 <p>Pair a client with the link <code>kubectl -n paseo exec deploy/paseo --
   paseo daemon pair</code> prints. <code>claude-code</code> is unfree: allow it in
-  <code>nixpkgs.config.allowUnfreePredicate</code>.
+  <code>nixpkgs.config.allowUnfreePackages</code>.
 - <strong>paseo-web</strong>: the Paseo web app, for browsers, at <code>paseo.&lt;domain&gt;</code>
   (<code>hostname</code>) behind a Gateway with a cert-manager certificate. It is the
   browser build of the same Paseo as the <code>paseo</code> module, served by

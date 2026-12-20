@@ -3808,6 +3808,26 @@ on the host.</p>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A host sets what <a href="https://github.com/nixos-homelab/shared#setup">the setup of shared</a>
+names. Beyond that, <code>nfs-provisioner</code> needs the export it creates volumes in,
+here with a placeholder value:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>nfs-provisioner <span class="p">];</span>
+  homelab<span class="o">.</span><span class="ss">nfs-provisioner</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">path</span> <span class="o">=</span> <span class="s2">"/srv/nfs"</span><span class="p">;</span>
+    <span class="ss">defaultClass</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>homelab.nfs-provisioner.path</code>: the export on the NFS server that volumes
+  are created in.</li>
+<li><code>homelab.nfs-provisioner.defaultClass</code>: only one provisioner is the
+  default StorageClass, and <code>nfs-provisioner</code> and <code>local-path</code> both are
+  unless set otherwise. The <code>false</code> above is for a host that runs both.</li>
+</ul>
+<p>Then a host imports the modules it runs:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql <span class="p">];</span>

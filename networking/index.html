@@ -3813,11 +3813,33 @@ policies this repo's <code>cilium</code> module gives kubenix pods and <code>lib
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A host sets what the <a href="https://github.com/nixos-homelab/shared#setup">setup of
+homelab-shared</a> names,
+imports the modules it runs and sets what they need, here with
+placeholder values:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
-  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-networking<span class="o">.</span>nixosModules<span class="o">.</span>cilium <span class="p">];</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-networking<span class="o">.</span>nixosModules<span class="o">.</span>privacy-vpn <span class="p">];</span>
+  homelab<span class="o">.</span><span class="ss">privacy-vpn</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">gatewayAddress</span> <span class="o">=</span> <span class="s2">"[2001:db8::10]:51820"</span><span class="p">;</span>
+    <span class="ss">gatewayPublicKey</span> <span class="o">=</span> <span class="s2">"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="</span><span class="p">;</span>
+  <span class="p">};</span>
+  nixpkgs<span class="o">.</span>config<span class="o">.</span><span class="ss">allowUnfreePackages</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"unifi-controller"</span>
+    <span class="s2">"mongodb"</span>
+  <span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
+<ul>
+<li><code>homelab.privacy-vpn.gatewayAddress</code> and <code>.gatewayPublicKey</code>: the
+  endpoint and the public key of the WireGuard server of the VPN
+  provider.</li>
+<li><code>nixpkgs.config.allowUnfreePackages</code>: <code>unifi</code> runs the UniFi
+  controller and MongoDB, both unfree. <code>allowUnfree = true</code> or an
+  <code>allowUnfreePredicate</code> that allows them does as well.</li>
+</ul>
+<p><code>cilium</code> implements the Gateway API and sets
+<code>homelab.workloads.gatewayClassName</code> to <code>cilium</code> by default.</p>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>

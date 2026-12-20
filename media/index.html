@@ -3828,10 +3828,33 @@ with API keys and download-client registrations handled automatically.</p>
       <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/media"</span><span class="p">;</span>
       inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
     <span class="p">};</span>
+    <span class="ss">homelab-storage</span> <span class="o">=</span> <span class="p">{</span>
+      <span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos-homelab/storage"</span><span class="p">;</span>
+      inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"nixpkgs"</span><span class="p">;</span>
+    <span class="p">};</span>
     <span class="o">...</span>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A host sets what the setup of <a href="https://github.com/nixos-homelab/shared#setup">nixos-homelab</a>
+names, and in addition:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql <span class="p">];</span>
+  nixpkgs<span class="o">.</span>config<span class="o">.</span><span class="ss">allowUnfreePackages</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"plexmediaserver"</span>
+    <span class="s2">"unrar"</span>
+  <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>imports</code>: the PostgreSQL implementation of
+  <a href="https://github.com/nixos-homelab/storage">nixos-homelab-storage</a>. Sonarr,
+  Radarr and Prowlarr keep their state in PostgreSQL and fail to evaluate without it.</li>
+<li><code>nixpkgs.config.allowUnfreePackages</code>: permits the unfree packages
+  <code>plexmediaserver</code> (Plex) and <code>unrar</code> (SABnzbd).</li>
+</ul>
+<p>The host imports the workloads it runs:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>

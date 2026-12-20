@@ -3806,11 +3806,20 @@ photo backup, file sync, and mail backup.</p>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A host sets what the <a href="https://github.com/nixos-homelab/shared#setup">setup of shared</a> names, and the
+features of this flake it runs are imported from <code>inputs.homelab-personal.nixosModules</code>. Immich also needs the
+PostgreSQL and Redis of <a href="https://github.com/nixos-homelab/storage">storage</a> on the host:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
-  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-personal<span class="o">.</span>nixosModules<span class="o">.</span>immich <span class="p">];</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>redis
+  <span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
+<ul>
+<li><strong>immich</strong>: asserts that PostgreSQL and Redis are present on the host.</li>
+</ul>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>

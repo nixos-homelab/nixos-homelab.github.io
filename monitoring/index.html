@@ -3907,14 +3907,16 @@ feed it, for both cluster and host-level monitoring.</p>
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A host sets what the <a href="https://github.com/nixos-homelab/shared#setup">setup of shared</a> names and imports the features
+it runs, such as <code>inputs.homelab-monitoring.nixosModules.grafana</code>. Grafana needs one more import:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
-  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
-    inputs<span class="o">.</span>homelab-monitoring<span class="o">.</span>nixosModules<span class="o">.</span>grafana
-    inputs<span class="o">.</span>homelab-monitoring<span class="o">.</span>nixosModules<span class="o">.</span>mimir
-  <span class="p">];</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql <span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
+<ul>
+<li><code>homelab-storage.nixosModules.postgresql</code>: the PostgreSQL that Grafana stores data in.</li>
+</ul>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
 <ul>
@@ -3948,7 +3950,9 @@ feed it, for both cluster and host-level monitoring.</p>
 <li><strong>homepage</strong>: the layout of the Monitoring section of homepage (<code>homelab.homepage.sections.Monitoring</code>), against the
   homepage contract of <code>homelab-shared</code>.</li>
 </ul>
-<p>The exporters import the contracts of Alloy and Grafana only, and all five run where Alloy is present: a host imports the modules of the providers it runs.</p>
+<p>kube-state-metrics, node-exporter and the three host exporters run where Alloy is present: a host imports the modules of
+the providers it runs. smartctl-, systemd- and zfs-exporter import the contracts of Alloy and Grafana only and deploy
+nothing without Alloy. kube-state-metrics and node-exporter import <code>cluster</code> of shared as well.</p>
 <h2 id="logs">Logs</h2>
 <p>Alloy tails the containers of the pods on its node through the API server and the journal of the node through a
 read-only hostPath, and writes one Loki record per log record:</p>
