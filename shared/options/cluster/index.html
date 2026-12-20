@@ -3676,6 +3676,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../storage/options/storage-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage-class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4002,6 +4030,22 @@
 <td colspan="4">
 <p><code>homelab.cluster.podCidr6</code></p>
 <p>IPv6 CIDR for the pods</p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/cluster/default.nix"><code>nix/modules/cluster/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.cluster.present" tabindex="0">
+<td><a class="nd-name" href="#homelab.cluster.present"><code>present</code></a></td>
+<td>boolean (read-<wbr>only)</td>
+<td><code>config.<wbr>homelab.<wbr>cluster.<wbr>…</code></td>
+<td>Whether a runner runs the cluster on this host, read-only: true where …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.cluster.present</code></p>
+<p>Whether a runner runs the cluster on this host, read-only: true where the <code>k3s</code> module is on.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>config<span class="o">.</span>homelab<span class="o">.</span>cluster<span class="o">.</span>providedBy <span class="o">!=</span> <span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/shared/blob/main/nix/modules/cluster/default.nix"><code>nix/modules/cluster/default.nix</code></a></p>
 </td>
 </tr>

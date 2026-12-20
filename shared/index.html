@@ -3696,6 +3696,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../storage/options/storage-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage-class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3809,18 +3837,66 @@ for the typed resources and submodules of <code>homelab.kubernetes</code>, and
   <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A host imports the runner <code>k3s</code>, <code>cert-manager</code> and the features it
+runs, and sets what every host of the homelab needs, here with
+placeholder values:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
-  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-shared<span class="o">.</span>nixosModules<span class="o">.</span>k3s <span class="p">];</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-shared<span class="o">.</span>nixosModules<span class="o">.</span>k3s
+    inputs<span class="o">.</span>homelab-shared<span class="o">.</span>nixosModules<span class="o">.</span>cert-manager
+  <span class="p">];</span>
+  homelab<span class="o">.</span><span class="ss">workloads</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">domain</span> <span class="o">=</span> <span class="s2">"example.org"</span><span class="p">;</span>
+    <span class="ss">gatewayClassName</span> <span class="o">=</span> <span class="s2">"cilium"</span><span class="p">;</span>
+  <span class="p">};</span>
+  homelab<span class="o">.</span><span class="ss">cert-manager</span> <span class="o">=</span>
+    <span class="k">let</span>
+      <span class="ss">webhook-config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="ss">provider</span> <span class="o">=</span> <span class="s2">"cloudflare"</span><span class="p">;</span>
+        <span class="ss">secretName</span> <span class="o">=</span> <span class="s2">"dns-credentials"</span><span class="p">;</span>
+      <span class="p">};</span>
+    <span class="k">in</span>
+    <span class="p">{</span>
+      <span class="ss">acme-staging-issuer</span> <span class="o">=</span> <span class="p">{</span> <span class="k">inherit</span> webhook-config<span class="p">;</span> <span class="p">};</span>
+      <span class="ss">acme-production-issuer</span> <span class="o">=</span> <span class="p">{</span> <span class="k">inherit</span> webhook-config<span class="p">;</span> <span class="p">};</span>
+    <span class="p">};</span>
+  users<span class="o">.</span>users<span class="o">.</span><span class="ss">admin</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">isNormalUser</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+    <span class="ss">uid</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">;</span>
+    <span class="ss">extraGroups</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"wheel"</span> <span class="p">];</span>
+    openssh<span class="o">.</span>authorizedKeys<span class="o">.</span><span class="ss">keys</span> <span class="o">=</span> <span class="p">[</span>
+      <span class="s2">"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN+kj02ez01d/NBAbS3ybonaf76LMymdbEblV9pHEwZj admin@example.org"</span>
+    <span class="p">];</span>
+  <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
+<ul>
+<li><code>homelab.workloads.domain</code>: the domain the hostnames of workloads end
+  in.</li>
+<li><code>homelab.workloads.gatewayClassName</code>: the class of the Gateways, from
+  the module that implements the Gateway API (<code>cilium</code> of
+  <a href="https://github.com/nixos-homelab/networking">nixos-homelab-networking</a>).</li>
+<li><code>homelab.cert-manager.acme-{staging,production}-issuer.webhook-config</code>:
+  the <a href="https://github.com/libdns">libdns</a> provider that solves the DNS-01
+  challenges of each issuer, and the Secret in the namespace
+  <code>cert-manager</code> with its credentials.</li>
+<li>A user in <code>wheel</code> with a <code>uid</code> and an SSH key without options: k8sss
+  makes the key an admin of the cluster.</li>
+</ul>
+<p>k3s keeps its state in <code>homelab.k3s.dataDir</code>, by default
+<code>/var/lib/rancher/k3s</code>. A new host gets its certificates from the
+staging issuer of Let's Encrypt, which browsers do not trust and which
+has room for the retries of a first setup. Once they issue, set
+<code>homelab.workloads.acmeProvider = "letsencrypt-production";</code>.</p>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="checks-and-the-dev-cluster">Checks and the dev cluster</h2>
 <p><code>nix flake check</code> in a homelab repo runs the fast checks: the manifests
 against their schemas, the log parsers, the queries, and the workloads
 with the contracts of the providers they write to (homepage, Alloy,
 Grafana, Loki, Mimir) and none of the implementations of other repos
-(<code>without-providers</code>). The NixOS VM tests
+(<code>without-providers</code>), and each workload with only <code>k3s</code> and the host
+module of the setup (<code>alone</code>). The NixOS VM tests
 are in <code>nixosTests</code> (<code>nix build .#nixosTests.&lt;name&gt;</code>) and run in CI.</p>
 <p>To work on a module with real pods, <code>dev-cluster</code> runs k3s unprivileged,
 in nested namespaces, with a test's payload loaded the way its node gets
@@ -3841,7 +3917,8 @@ gate: the VM tests are.</p>
   in this ecosystem builds on, whichever runner runs the cluster: IP
   families, pod/service CIDRs, debug tools, backup aggregation, the
   images to preload and the manifests to apply, and the facts the runner
-  sets (kubeconfig, unit, Kubernetes version).</li>
+  sets (kubeconfig, unit, Kubernetes version). A host with manifests to
+  apply and no runner fails to evaluate.</li>
 <li><strong>k3s</strong>: runs the cluster on <a href="https://k3s.io">k3s</a> (<code>homelab.k3s</code>): it
   imports <code>cluster</code>, preloads its images (each once, so a boot or deploy
   imports only the images that changed), applies its manifests, removes

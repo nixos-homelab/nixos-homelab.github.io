@@ -3682,6 +3682,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="options/storage-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage-class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3805,9 +3833,14 @@ on the host.</p>
 <li><strong>redis-contract</strong>: <code>homelab.redis.databases</code> (entries with <code>enable</code> and <code>index</code>) and the read-only
   <code>homelab.redis.present</code>, without the module that runs Redis.</li>
 <li><strong>local-path</strong>: a PersistentVolume provisioner that makes volumes as
-  directories on the node.</li>
+  directories on the node. It imports <code>storage-class-contract</code>.</li>
 <li><strong>nfs-provisioner</strong>: a dynamic PersistentVolume provisioner backed by
-  an NFS export.</li>
+  an NFS export. It imports <code>storage-class-contract</code>.</li>
+<li><strong>storage-class-contract</strong>: which provisioner is the default
+  StorageClass, without the modules that run them. Each provisioner that
+  is on and has <code>defaultClass</code> set adds its name, <code>homelab.storage-class.default</code>
+  reads it (null where there is none), and the evaluation fails where
+  more than one does: set <code>defaultClass = false</code> on all but one.</li>
 <li><strong>smb</strong>: Samba file sharing, with per-user passwords set up through
   <code>setup-secrets</code>.</li>
 </ul>

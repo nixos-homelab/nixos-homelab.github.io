@@ -3673,6 +3673,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../storage/options/storage-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    storage-class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3927,8 +3955,8 @@
 <td colspan="4">
 <p><code>homelab.cilium.firewall.enable</code></p>
 <p>Whether to enable the Cilium host firewall in place of the NixOS firewall. The ports in <code>networking.firewall</code> are open to the
-<code>local-lan</code> CIDR group, those in <code>networking.firewall.interfaces.privacy-vpn</code> to any source, everything to the
-cluster
+<code>local-lan</code> CIDR group, those on the interface of the privacy VPN (<code>homelab.privacy-vpn.interface</code>) to any source,
+everything to the cluster
 .</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">false</span>
