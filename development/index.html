@@ -3834,11 +3834,23 @@ keeping the dependencies of its repositories up to date.</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>A host sets what <a href="https://github.com/nixos-homelab/shared#setup">the setup of homelab-shared</a>
-names, and here:</p>
+names.</p>
+<p>A host that runs forgejo adds the PostgreSQL of <code>homelab-storage</code>, which
+<strong>forgejo</strong> asserts is present:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-development<span class="o">.</span>nixosModules<span class="o">.</span>forgejo
     inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
+  <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A host that runs paseo adds the relay and the Gateway in front of it, and
+permits the unfree package its agents run:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-development<span class="o">.</span>nixosModules<span class="o">.</span>paseo
     inputs<span class="o">.</span>homelab-development<span class="o">.</span>nixosModules<span class="o">.</span>paseo-relay
     inputs<span class="o">.</span>homelab-development<span class="o">.</span>nixosModules<span class="o">.</span>paseo-web
   <span class="p">];</span>
@@ -3846,11 +3858,8 @@ names, and here:</p>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
-<li><code>postgresql</code> of <code>homelab-storage</code>: the database of <strong>forgejo</strong>, which asserts
-  that it is present.</li>
-<li><code>paseo-relay</code> and <code>paseo-web</code>: the relay and the Gateway in front of it,
-  the address <strong>paseo</strong> puts in its pairing links. Without them, set
-  <code>homelab.paseo.relay.publicEndpoint</code>.</li>
+<li><code>paseo-relay</code> and <code>paseo-web</code>: the address <strong>paseo</strong> puts in its
+  pairing links. Without them, set <code>homelab.paseo.relay.publicEndpoint</code>.</li>
 <li><code>nixpkgs.config.allowUnfreePackages</code>: <code>claude-code</code>, which <strong>paseo</strong>
   runs agents with, is unfree.</li>
 </ul>

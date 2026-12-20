@@ -3837,30 +3837,49 @@ with API keys and download-client registrations handled automatically.</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>A host sets what the setup of <a href="https://github.com/nixos-homelab/shared#setup">nixos-homelab</a>
-names, and in addition:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
-<span class="p">{</span>
-  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql <span class="p">];</span>
-  nixpkgs<span class="o">.</span>config<span class="o">.</span><span class="ss">allowUnfreePackages</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">"plexmediaserver"</span>
-    <span class="s2">"unrar"</span>
-  <span class="p">];</span>
-<span class="p">}</span>
-</code></pre></div>
-<ul>
-<li><code>imports</code>: the PostgreSQL implementation of
-  <a href="https://github.com/nixos-homelab/storage">nixos-homelab-storage</a>. Sonarr,
-  Radarr and Prowlarr keep their state in PostgreSQL and fail to evaluate without it.</li>
-<li><code>nixpkgs.config.allowUnfreePackages</code>: permits the unfree packages
-  <code>plexmediaserver</code> (Plex) and <code>unrar</code> (SABnzbd).</li>
-</ul>
-<p>The host imports the workloads it runs:</p>
+names. Each workload below needs what its block shows, and a host copies the
+blocks of the workloads it runs.</p>
+<p>A host that runs Sonarr adds the PostgreSQL implementation of
+<a href="https://github.com/nixos-homelab/storage">nixos-homelab-storage</a>, which holds
+the state of Sonarr:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
     inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>sonarr
-    inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>radarr
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
   <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A host that runs Radarr adds the same PostgreSQL implementation:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>radarr
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
+  <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A host that runs Prowlarr adds it too:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>prowlarr
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
+  <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A host that runs Plex permits the unfree package <code>plexmediaserver</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>plex <span class="p">];</span>
+  nixpkgs<span class="o">.</span>config<span class="o">.</span><span class="ss">allowUnfreePackages</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"plexmediaserver"</span> <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A host that runs SABnzbd permits the unfree package <code>unrar</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-media<span class="o">.</span>nixosModules<span class="o">.</span>sabnzbd <span class="p">];</span>
+  nixpkgs<span class="o">.</span>config<span class="o">.</span><span class="ss">allowUnfreePackages</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"unrar"</span> <span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>

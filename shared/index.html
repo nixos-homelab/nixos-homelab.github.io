@@ -3861,14 +3861,6 @@ placeholder values:</p>
       <span class="ss">acme-staging-issuer</span> <span class="o">=</span> <span class="p">{</span> <span class="k">inherit</span> webhook-config<span class="p">;</span> <span class="p">};</span>
       <span class="ss">acme-production-issuer</span> <span class="o">=</span> <span class="p">{</span> <span class="k">inherit</span> webhook-config<span class="p">;</span> <span class="p">};</span>
     <span class="p">};</span>
-  users<span class="o">.</span>users<span class="o">.</span><span class="ss">admin</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="ss">isNormalUser</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-    <span class="ss">uid</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">;</span>
-    <span class="ss">extraGroups</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"wheel"</span> <span class="p">];</span>
-    openssh<span class="o">.</span>authorizedKeys<span class="o">.</span><span class="ss">keys</span> <span class="o">=</span> <span class="p">[</span>
-      <span class="s2">"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN+kj02ez01d/NBAbS3ybonaf76LMymdbEblV9pHEwZj admin@example.org"</span>
-    <span class="p">];</span>
-  <span class="p">};</span>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
@@ -3881,14 +3873,27 @@ placeholder values:</p>
   the <a href="https://github.com/libdns">libdns</a> provider that solves the DNS-01
   challenges of each issuer, and the Secret in the namespace
   <code>cert-manager</code> with its credentials.</li>
-<li>A user in <code>wheel</code> with a <code>uid</code> and an SSH key without options: k8sss
-  makes the key an admin of the cluster.</li>
 </ul>
 <p>k3s keeps its state in <code>homelab.k3s.dataDir</code>, by default
 <code>/var/lib/rancher/k3s</code>. A new host gets its certificates from the
 staging issuer of Let's Encrypt, which browsers do not trust and which
 has room for the retries of a first setup. Once they issue, set
 <code>homelab.workloads.acmeProvider = "letsencrypt-production";</code>.</p>
+<p>A host that runs k8sss adds a user in <code>wheel</code> with a <code>uid</code> and an SSH
+key without options, which k8sss makes an admin of the cluster:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-shared<span class="o">.</span>nixosModules<span class="o">.</span>k8sss <span class="p">];</span>
+  users<span class="o">.</span>users<span class="o">.</span><span class="ss">admin</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">isNormalUser</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+    <span class="ss">uid</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">;</span>
+    <span class="ss">extraGroups</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"wheel"</span> <span class="p">];</span>
+    openssh<span class="o">.</span>authorizedKeys<span class="o">.</span><span class="ss">keys</span> <span class="o">=</span> <span class="p">[</span>
+      <span class="s2">"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN+kj02ez01d/NBAbS3ybonaf76LMymdbEblV9pHEwZj admin@example.org"</span>
+    <span class="p">];</span>
+  <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="checks-and-the-dev-cluster">Checks and the dev cluster</h2>
 <p><code>nix flake check</code> in a homelab repo runs the fast checks: the manifests

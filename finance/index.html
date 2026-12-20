@@ -3808,10 +3808,22 @@ in sync with each other and with external data sources.</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>A host sets what the <a href="https://github.com/nixos-homelab/shared#setup">setup of shared</a>
-names, and imports the PostgreSQL and Redis that Ghostfolio asserts on:</p>
+names. <code>actualbudget</code> needs nothing beyond that. A host that runs ghostfolio
+adds the PostgreSQL and Redis of storage, which it asserts on:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-finance<span class="o">.</span>nixosModules<span class="o">.</span>ghostfolio
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
+    inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>redis
+  <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A host that runs ghostbudget adds the same, since ghostbudget imports ghostfolio:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
+    inputs<span class="o">.</span>homelab-finance<span class="o">.</span>nixosModules<span class="o">.</span>ghostbudget
     inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>postgresql
     inputs<span class="o">.</span>homelab-storage<span class="o">.</span>nixosModules<span class="o">.</span>redis
   <span class="p">];</span>
@@ -3819,8 +3831,7 @@ names, and imports the PostgreSQL and Redis that Ghostfolio asserts on:</p>
 </code></pre></div>
 <ul>
 <li><code>imports</code>: <code>postgresql</code> and <code>redis</code> of
-  <a href="https://github.com/nixos-homelab/storage">nixos-homelab-storage</a>, for
-  <code>ghostfolio</code> and <code>ghostbudget</code>.</li>
+  <a href="https://github.com/nixos-homelab/storage">nixos-homelab-storage</a>.</li>
 </ul>
 <p>The modules of this repo go into the imports of the same host:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>

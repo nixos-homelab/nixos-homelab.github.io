@@ -3814,9 +3814,10 @@ policies this repo's <code>cilium</code> module gives kubenix pods and <code>lib
 <span class="p">}</span>
 </code></pre></div>
 <p>A host sets what the <a href="https://github.com/nixos-homelab/shared#setup">setup of
-homelab-shared</a> names,
-imports the modules it runs and sets what they need, here with
-placeholder values:</p>
+homelab-shared</a> names
+and imports the modules it runs.</p>
+<p>A host that runs privacy-vpn adds the WireGuard server of the VPN
+provider, here with placeholder values:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-networking<span class="o">.</span>nixosModules<span class="o">.</span>privacy-vpn <span class="p">];</span>
@@ -3824,6 +3825,17 @@ placeholder values:</p>
     <span class="ss">gatewayAddress</span> <span class="o">=</span> <span class="s2">"[2001:db8::10]:51820"</span><span class="p">;</span>
     <span class="ss">gatewayPublicKey</span> <span class="o">=</span> <span class="s2">"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="</span><span class="p">;</span>
   <span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>homelab.privacy-vpn.gatewayAddress</code> and <code>.gatewayPublicKey</code>: the
+  endpoint and the public key of the WireGuard server of the VPN
+  provider.</li>
+</ul>
+<p>A host that runs unifi permits its unfree packages:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
+<span class="p">{</span>
+  <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>homelab-networking<span class="o">.</span>nixosModules<span class="o">.</span>unifi <span class="p">];</span>
   nixpkgs<span class="o">.</span>config<span class="o">.</span><span class="ss">allowUnfreePackages</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"unifi-controller"</span>
     <span class="s2">"mongodb"</span>
@@ -3831,11 +3843,8 @@ placeholder values:</p>
 <span class="p">}</span>
 </code></pre></div>
 <ul>
-<li><code>homelab.privacy-vpn.gatewayAddress</code> and <code>.gatewayPublicKey</code>: the
-  endpoint and the public key of the WireGuard server of the VPN
-  provider.</li>
-<li><code>nixpkgs.config.allowUnfreePackages</code>: <code>unifi</code> runs the UniFi
-  controller and MongoDB, both unfree. <code>allowUnfree = true</code> or an
+<li><code>nixpkgs.config.allowUnfreePackages</code>: the UniFi controller and
+  MongoDB are unfree. <code>allowUnfree = true</code> or an
   <code>allowUnfreePredicate</code> that allows them does as well.</li>
 </ul>
 <p><code>cilium</code> implements the Gateway API and sets
@@ -3846,13 +3855,19 @@ placeholder values:</p>
 <li><strong>cilium</strong>: the <a href="https://cilium.io">Cilium</a> CNI, plus the LoadBalancer
   IP pool it hands out from -- see <a href="https://nixos-homelab.github.io/networking/cilium/">the Cilium network policies docs</a> for
   the policies it gives the pods of kubenix submodules.</li>
+<li><strong>cilium-contract</strong>: the address blocks of the load balancers,
+  <code>homelab.cilium.lbIpBlock4</code> and <code>lbIpBlock6</code>, which <code>cilium</code> hands
+  out from and <code>client-vpn</code> routes to its peers. A host that only pairs
+  with the client VPN imports it alone to give its peers the blocks.</li>
 <li><strong>cilium-crds</strong>: the kubenix types of the Cilium CRDs, for modules that
   write Cilium resources; it deploys nothing.</li>
 <li><strong>client-vpn</strong>: the inbound WireGuard gateway -- named access groups,
   each scoped to specific services or full cluster access, for remote
   <code>kubectl</code>/service access. Its endpoints get their addresses from a
   LoadBalancer pool of their own, which the network routes to the
-  cluster and the clients reach outside the tunnel.</li>
+  cluster and the clients reach outside the tunnel. A host that pairs
+  with a group routes the load-balancer blocks of <code>cilium-contract</code>
+  through the tunnel.</li>
 <li><strong>privacy-vpn</strong>: an outbound WireGuard tunnel to an external VPN
   provider, for routing a workload's egress traffic through it (e.g.
   <code>homelab-media</code>'s <code>rtorrent</code>). It imports <code>cilium</code>, whose egress
