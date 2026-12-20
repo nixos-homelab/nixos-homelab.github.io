@@ -2883,34 +2883,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../crds/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    crds
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../features/" class="md-nav__link">
         
   
@@ -2948,6 +2920,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    homepage
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -2964,6 +2954,64 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#libhomepagesection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lib.homepage.section
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="lib.homepage.section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2985,34 +3033,6 @@
     
   
     images
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ipv4/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ipv4
   
 
     
@@ -3691,6 +3711,53 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#libhomepagesection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        lib.homepage.section
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="lib.homepage.section">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3707,6 +3774,15 @@
 
 
 <h1 id="homepage">homepage</h1>
+<h2 id="libhomepagesection"><code>lib.homepage.section</code></h2>
+<p>The module of a feature that declares the homepage section <code>name</code>: the
+option <code>homelab.homepage.sections.&lt;name&gt;</code>, of type <code>sectionOption</code>, with
+the homepage contract imported.</p>
+<h3 id="example">Example</h3>
+<div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>features<span class="o">.</span><span class="ss">homepage</span> <span class="o">=</span> inputs<span class="o">.</span>homelab-shared<span class="o">.</span>lib<span class="o">.</span>homepage<span class="o">.</span>section <span class="s2">"Media"</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="arguments">Arguments</h3>
+<p><code>name</code> (<code>String</code>): the section, as homepage shows it</p>
 
 
 

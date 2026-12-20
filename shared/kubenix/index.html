@@ -2994,34 +2994,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../lib/crds/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    crds
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../lib/features/" class="md-nav__link">
         
   
@@ -3086,34 +3058,6 @@
     
   
     images
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../lib/ipv4/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ipv4
   
 
     
@@ -3891,12 +3835,17 @@ field fails at evaluation and names where it was set. Each submodule
 instance goes to the runner as a manifest of its own, named after the
 instance;
 the other objects go to the manifest <code>kubenix</code>.</p>
+<p>Objects written in YAML are typed the same way through
+<a href="https://nixos-homelab.github.io/shared/lib/"><code>lib.k8s.toResources</code></a>; a
+custom resource among them needs the types of its CRD (below):</p>
+<div class="highlight"><pre><span></span><code>kubernetes<span class="o">.</span>api<span class="o">.</span><span class="ss">resources</span> <span class="o">=</span> inputs<span class="o">.</span>homelab-shared<span class="o">.</span>lib<span class="o">.</span>k8s<span class="o">.</span>toResources <span class="p">(</span>kubelib<span class="o">.</span>fromYAML <span class="p">(</span><span class="nb">builtins</span><span class="o">.</span>readFile <span class="l">./rbac.yaml</span><span class="p">));</span>
+</code></pre></div>
 <h2 id="custom-resources">Custom resources</h2>
 <p>The custom resources are typed too, from the CRDs:
 <a href="https://nixos-homelab.github.io/shared/lib/"><code>lib.crd2types.customTypes</code></a> turns a
 CustomResourceDefinition into kubenix <code>customTypes</code>, at evaluation, so a
 bump of a CRD retypes its resources. This module types Gateway API's
-experimental channel, as pinned in <code>lib.crds.pinned</code>; the cert-manager
+experimental channel, as networking pins it (its <code>lib.crds.pinned</code>); the cert-manager
 module adds those of its chart, and the module of the CNI its own
 (networking's <code>cilium-crds</code>). Every submodule gets them. Their attribute names are kubenix's: the plural cased
 like the kind (<code>gateways</code>, <code>hTTPRoutes</code>, <code>ciliumNetworkPolicies</code>,

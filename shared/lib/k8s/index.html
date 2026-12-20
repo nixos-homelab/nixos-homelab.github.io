@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://nixos-homelab.github.io/shared/lib/k8s/">
       
       
-        <link rel="prev" href="../ipv4/">
+        <link rel="prev" href="../images/">
       
       
         <link rel="next" href="../pins/">
@@ -2883,34 +2883,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../crds/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    crds
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../features/" class="md-nav__link">
         
   
@@ -2975,34 +2947,6 @@
     
   
     images
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ipv4/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ipv4
   
 
     
@@ -3122,15 +3066,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#libk8sreplaceinvalidcharacters" class="md-nav__link">
+  <a href="#libk8storesources" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lib.k8s.replaceInvalidCharacters
+        lib.k8s.toResources
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="lib.k8s.replaceInvalidCharacters">
+    <nav class="md-nav" aria-label="lib.k8s.toResources">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3161,15 +3105,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#libk8spathtomountname" class="md-nav__link">
+  <a href="#libk8sreplaceinvalidcharacters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lib.k8s.pathToMountName
+        lib.k8s.replaceInvalidCharacters
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="lib.k8s.pathToMountName">
+    <nav class="md-nav" aria-label="lib.k8s.replaceInvalidCharacters">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3200,15 +3144,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#libk8sbuildkustomization" class="md-nav__link">
+  <a href="#libk8spathtomountname" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lib.k8s.buildKustomization
+        lib.k8s.pathToMountName
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="lib.k8s.buildKustomization">
+    <nav class="md-nav" aria-label="lib.k8s.pathToMountName">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3969,15 +3913,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#libk8sreplaceinvalidcharacters" class="md-nav__link">
+  <a href="#libk8storesources" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lib.k8s.replaceInvalidCharacters
+        lib.k8s.toResources
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="lib.k8s.replaceInvalidCharacters">
+    <nav class="md-nav" aria-label="lib.k8s.toResources">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4008,15 +3952,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#libk8spathtomountname" class="md-nav__link">
+  <a href="#libk8sreplaceinvalidcharacters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lib.k8s.pathToMountName
+        lib.k8s.replaceInvalidCharacters
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="lib.k8s.pathToMountName">
+    <nav class="md-nav" aria-label="lib.k8s.replaceInvalidCharacters">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4047,15 +3991,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#libk8sbuildkustomization" class="md-nav__link">
+  <a href="#libk8spathtomountname" class="md-nav__link">
     <span class="md-ellipsis">
       
-        lib.k8s.buildKustomization
+        lib.k8s.pathToMountName
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="lib.k8s.buildKustomization">
+    <nav class="md-nav" aria-label="lib.k8s.pathToMountName">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4150,16 +4094,28 @@
 <div class="highlight"><pre><span></span><code>createNamespace <span class="p">{</span> <span class="ss">namespace</span> <span class="o">=</span> <span class="s2">"media"</span><span class="p">;</span> <span class="p">}</span>
 <span class="o">=&gt;</span> <span class="p">{</span> <span class="ss">apiVersion</span> <span class="o">=</span> <span class="s2">"v1"</span><span class="p">;</span> <span class="ss">kind</span> <span class="o">=</span> <span class="s2">"Namespace"</span><span class="p">;</span> metadata<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"media"</span><span class="p">;</span> <span class="p">}</span>
 </code></pre></div>
+<h2 id="libk8storesources"><code>lib.k8s.toResources</code></h2>
+<p>Put Kubernetes objects under the typed resources of kubenix, the value
+for <code>kubernetes.api.resources</code>, so the types check each object.
+kubenix keys resources by group, version, kind and name: two objects
+with the same four fail the evaluation, whatever their namespaces. An
+object without a namespace keeps none.</p>
+<h3 id="arguments_1">Arguments</h3>
+<p><code>objects</code> (<code>[AttrSet]</code>): The objects, as <code>fromYAML</code> of
+nix-kube-generators returns them</p>
+<h3 id="example_1">Example</h3>
+<div class="highlight"><pre><span></span><code>kubernetes<span class="o">.</span>api<span class="o">.</span><span class="ss">resources</span> <span class="o">=</span> k8s<span class="o">.</span>toResources <span class="p">(</span>kubelib<span class="o">.</span>fromYAML <span class="p">(</span><span class="nb">builtins</span><span class="o">.</span>readFile <span class="l">./rbac.yaml</span><span class="p">));</span>
+</code></pre></div>
 <h2 id="libk8sreplaceinvalidcharacters"><code>lib.k8s.replaceInvalidCharacters</code></h2>
 <p>Replace every character in <code>string</code> that doesn't match <code>validCharsRE</code>
 with <code>replaceWith</code>.</p>
-<h3 id="arguments_1">Arguments</h3>
+<h3 id="arguments_2">Arguments</h3>
 <p><code>validCharsRE</code> (<code>String</code>): A regular expression matched against each
 character individually</p>
 <p><code>replaceWith</code> (<code>String</code>): The replacement for characters that don't
 match</p>
 <p><code>string</code> (<code>String</code>): The string to sanitize</p>
-<h3 id="example_1">Example</h3>
+<h3 id="example_2">Example</h3>
 <div class="highlight"><pre><span></span><code>replaceInvalidCharacters <span class="s2">"[a-z0-9-]"</span> <span class="s2">"-"</span> <span class="s2">"My_Path/To.File"</span>
 <span class="o">=&gt;</span> <span class="s2">"-y--ath--o--ile"</span>
 </code></pre></div>
@@ -4171,37 +4127,11 @@ result is longer than 63 characters (the usual Kubernetes name length
 limit), it's truncated to 54 characters plus a <code>-</code> and an 8-character
 hash of the full cleaned name, to stay under the limit without losing
 uniqueness.</p>
-<h3 id="arguments_2">Arguments</h3>
+<h3 id="arguments_3">Arguments</h3>
 <p><code>path</code> (<code>String</code>): The path to convert</p>
-<h3 id="example_2">Example</h3>
+<h3 id="example_3">Example</h3>
 <div class="highlight"><pre><span></span><code>pathToMountName <span class="s2">"/data/media/downloads"</span>
 <span class="o">=&gt;</span> <span class="s2">"data-media-downloads"</span>
-</code></pre></div>
-<h2 id="libk8sbuildkustomization"><code>lib.k8s.buildKustomization</code></h2>
-<p>Build a derivation that renders the kustomization at <code>path</code> inside
-<code>src</code> into a single Kubernetes manifest, via <code>kubectl kustomize</code>.</p>
-<p><code>extraFiles</code> are copied in before building -- useful for files the
-kustomization references that aren't already part of <code>src</code>. If
-<code>options</code> is given, it's serialized into a ConfigMap named <code>options</code>
-and written to <code>${path}/options.yaml</code>, marked with the
-<code>config.kubernetes.io/local-config</code> annotation so kustomize treats it
-as local, non-deployed configuration (for use with generators or
-replacements inside the kustomization).</p>
-<h3 id="arguments_3">Arguments</h3>
-<p><code>pkgs</code>: nixpkgs</p>
-<p><code>name</code> (<code>String</code>): Used only for the derivation's own name</p>
-<p><code>src</code>: Derivation or path containing the kustomization entrypoint and
-any relative bases it references</p>
-<p><code>path</code> (<code>String</code>): Path inside <code>src</code> to build (<em>optional</em>, defaults to
-<code>"."</code>)</p>
-<p><code>options</code>: Value to serialize into the <code>options</code> ConfigMap (<em>optional</em>)</p>
-<p><code>extraFiles</code> (<code>{ [DestPath] :: SrcPath }</code>): Additional files to copy in
-before building (<em>optional</em>)</p>
-<h3 id="example_3">Example</h3>
-<div class="highlight"><pre><span></span><code>k8s<span class="o">.</span>buildKustomization <span class="p">{</span> <span class="k">inherit</span> pkgs<span class="p">;</span> <span class="p">}</span> <span class="p">{</span>
-  <span class="ss">name</span> <span class="o">=</span> <span class="s2">"media"</span><span class="p">;</span>
-  <span class="ss">src</span> <span class="o">=</span> <span class="l">./kustomize/media</span><span class="p">;</span>
-<span class="p">}</span>
 </code></pre></div>
 <h2 id="libk8spatchmanifest"><code>lib.k8s.patchManifest</code></h2>
 <p>Build a derivation that applies <code>patch</code> to the single manifest <code>src</code>

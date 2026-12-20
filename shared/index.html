@@ -2961,34 +2961,6 @@
   
   
     <li class="md-nav__item">
-      <a href="lib/crds/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    crds
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="lib/features/" class="md-nav__link">
         
   
@@ -3053,34 +3025,6 @@
     
   
     images
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="lib/ipv4/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ipv4
   
 
     
@@ -3903,6 +3847,12 @@ Grafana, Loki, Mimir) and none of the implementations of other repos
 (<code>without-providers</code>), and each workload with only <code>k3s</code> and the host
 module of the setup (<code>alone</code>). The NixOS VM tests
 are in <code>nixosTests</code> (<code>nix build .#nixosTests.&lt;name&gt;</code>) and run in CI.</p>
+<p>The CI of a homelab repo can call three reusable workflows of this repo:
+<code>.github/workflows/reusable-check.yaml</code> (the flake check, and with
+<code>vm-tests: true</code> the VM tests), <code>.github/workflows/reusable-auto-merge.yaml</code>
+(auto-merge of pull requests from Dependabot, given <code>AUTOMERGE_TOKEN</code>) and
+<code>.github/workflows/reusable-lock-images.yaml</code> (the image and source locks
+committed to a Dependabot branch, given <code>LOCK_IMAGES_TOKEN</code>).</p>
 <p>To work on a module with real pods, <code>dev-cluster</code> runs k3s unprivileged,
 in nested namespaces, with a test's payload loaded the way its node gets
 it:</p>
