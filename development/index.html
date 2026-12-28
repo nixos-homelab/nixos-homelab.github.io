@@ -3790,7 +3790,7 @@ names.</p>
 <span class="p">}</span>
 </code></pre></div>
 <p>A host that runs paseo adds the relay and the Gateway in front of it, and
-permits the unfree package its agents run:</p>
+permits the unfree package of <code>agents.claude-code</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> inputs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <span class="p">{</span>
   <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
@@ -3804,8 +3804,8 @@ permits the unfree package its agents run:</p>
 <ul>
 <li><code>paseo-relay</code> and <code>paseo-web</code>: the address <strong>paseo</strong> puts in its
   pairing links. Without them, set <code>homelab.paseo.relay.publicEndpoint</code>.</li>
-<li><code>nixpkgs.config.allowUnfreePackages</code>: <code>claude-code</code>, which <strong>paseo</strong>
-  runs agents with, is unfree.</li>
+<li><code>nixpkgs.config.allowUnfreePackages</code>: <code>claude-code</code>, the CLI of
+  <code>homelab.paseo.agents.claude-code</code>, is unfree.</li>
 </ul>
 <p>Importing a module turns its workload on; <code>homelab.&lt;name&gt;.enable = false</code> turns it off.</p>
 <h2 id="modules">Modules</h2>
@@ -3834,7 +3834,9 @@ permits the unfree package its agents run:</p>
   server is a stdio package that reaches its workload at
   <code>HOMELAB_MCP_URL</code>, signs in as <code>HOMELAB_MCP_USER</code> where the workload
   trusts a user name, and reads its <code>secrets</code> from environment variables
-  of those names. Each host has credentials of its own. <code>enable</code>
+  of those names. Each host has credentials of its own, except for a
+  secret with a <code>source</code>, the setup-secrets source that already holds the
+  credential where the workload runs: hosts there take it from that. <code>enable</code>
   (default true) is the switch a configuration sets to keep a server
   from its agent hosts, and every reader takes only enabled servers.
   <code>running</code>, set by the workload module, says whether the workload runs
@@ -3847,8 +3849,8 @@ permits the unfree package its agents run:</p>
   outside, clients reach it through the Gateway of <code>paseo-web</code> when that
   module is enabled too.
 - <strong>paseo</strong>: a headless <a href="https://paseo.sh">Paseo</a> daemon for scheduled
-  Claude Code agents, with the <code>claude</code> CLI in its image and its home
-  directory (<code>~/.paseo</code>, <code>~/.claude</code>) on a volume of 5Gi. It has no
+  agents, with the agent CLIs of <code>agents</code> in its image and its home
+  directory (<code>~/.paseo</code> and the state of the agents) on a volume of 5Gi. It has no
   ingress: clients reach it only through a Paseo relay, by default the
   Service <code>paseo-relay</code> in the namespace <code>paseo-relay</code> (the environment
   variable <code>PASEO_RELAY_ENDPOINT</code>). The pairing links carry
@@ -3858,7 +3860,7 @@ permits the unfree package its agents run:</p>
   (<code>PASEO_RELAY_PUBLIC_USE_TLS</code> follows <code>relay.useTls</code> then). They open
   the web app of <code>paseo-web</code> when that module is enabled
   (<code>PASEO_APP_BASE_URL</code>), else <code>https://app.paseo.sh</code>. Its pods may reach
-  the relay and the internet, for the Anthropic API. Clients show the
+  the relay and the internet, for the APIs of the models. Clients show the
   daemon under the hostname of its pod, <code>paseo</code> by default, which stays
   the same across rollouts. These are set on the instance:</p>
 <div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>kubernetes<span class="o">.</span>submodules<span class="o">.</span>instances<span class="o">.</span><span class="ss">paseo</span> <span class="o">=</span> <span class="p">{</span>
@@ -3877,18 +3879,50 @@ permits the unfree package its agents run:</p>
   what is there, with the keys of
   <a href="https://paseo.sh/docs/configuration">the Paseo configuration</a>. Dictation,
   for example, is on by default and downloads a local speech-to-text model
-  (461 MB in 0.19.2) at the first start; to turn it off:</p>
+  at the first start; to turn it off:</p>
 <div class="highlight"><pre><span></span><code>homelab<span class="o">.</span>paseo<span class="o">.</span>settings<span class="o">.</span>features<span class="o">.</span>dictation<span class="o">.</span><span class="ss">enabled</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
 </code></pre></div>
 <p><code>setup-secrets</code> generates the daemon password into the Secret
-  <code>paseo-secrets</code> (<code>PASSWORD</code>). The Claude token is typed in: create one
-  with <code>claude setup-token</code>, then edit <code>PASEO_CLAUDE_CODE_OAUTH_TOKEN</code> in
-  <code>sudo setup-secrets</code> (it writes the Secret <code>paseo-claude</code> and restarts
-  the daemon), or create the Secret yourself:</p>
+  <code>paseo-secrets</code> (<code>PASSWORD</code>).</p>
+<p><code>agents</code> puts the agent CLIs the daemon runs into the image, each off
+  until enabled. <code>instructions</code> is text for every agent, and
+  <code>mcpServers</code> are the MCP servers of every agent, each a <code>command</code> with
+  <code>args</code> and <code>env</code>. Each CLI gets them where it reads them:</p>
+<ul>
+<li>
+<p><code>agents.claude-code</code>: the instructions in the managed memory of
+    Claude Code, <code>/etc/claude-code/CLAUDE.md</code>, and the servers in <code>mcpServers</code> of
+    <code>~/.claude.json</code> at each start, replacing servers of the same name.
+    <code>managedSettings</code> goes to <code>/etc/claude-code/managed-settings.json</code>.
+    The token is typed in: create one with <code>claude setup-token</code>, then
+    edit <code>PASEO_CLAUDE_CODE_OAUTH_TOKEN</code> in <code>sudo setup-secrets</code> (it
+    writes the Secret <code>paseo-claude</code> and restarts the daemon), or create
+    the Secret yourself:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s1">'Token: '</span><span class="w"> </span>token
 <span class="nb">printf</span><span class="w"> </span>%s<span class="w"> </span><span class="s2">"</span><span class="nv">$token</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>paseo-claude<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--from-file<span class="o">=</span><span class="nv">CLAUDE_CODE_OAUTH_TOKEN</span><span class="o">=</span>/dev/stdin
 kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> </span>rollout<span class="w"> </span>restart<span class="w"> </span>deployment/paseo
+</code></pre></div>
+</li>
+<li>
+<p><code>agents.codex</code>: the instructions as <code>developer_instructions</code> and the
+    servers as <code>mcp_servers</code> in the system config of Codex,
+    <code>/etc/codex/config.toml</code>, with the keys of <code>settings</code>. Codex signs in
+    once in the pod and keeps the login on the volume:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-it<span class="w"> </span>deploy/paseo<span class="w"> </span>--<span class="w"> </span>codex<span class="w"> </span>login<span class="w"> </span>--device-auth
+</code></pre></div>
+<p>The module writes this config as the source of Codex 0.171.0 reads
+it. Nobody has run Codex with it yet.</p>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code>homelab<span class="o">.</span><span class="ss">paseo</span> <span class="o">=</span> <span class="p">{</span>
+  agents<span class="o">.</span><span class="ss">claude-code</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+    managedSettings<span class="o">.</span>permissions<span class="o">.</span><span class="ss">allow</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"Bash(git status)"</span> <span class="p">];</span>
+  <span class="p">};</span>
+  <span class="ss">instructions</span> <span class="o">=</span> <span class="s2">"Commit with git in ~/Workspace."</span><span class="p">;</span>
+  mcpServers<span class="o">.</span>nixos<span class="o">.</span><span class="ss">command</span> <span class="o">=</span> lib<span class="o">.</span>getExe pkgs<span class="o">.</span>mcp-nixos<span class="p">;</span>
+<span class="p">};</span>
 </code></pre></div>
 <p><code>environmentSecrets</code> hands other secrets of <code>setup-secrets</code> to the
   daemon and its agents as environment variables, by variable name and
@@ -3901,13 +3935,12 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   the daemon and its agents reach apps in the cluster besides the relay,
   by the names of their egress policies, such as <code>[ "ghostfolio" ]</code> for
   the Ghostfolio API at <code>http://ghostfolio.ghostfolio:3333</code>. The image has
-  Paseo, Claude Code and the usual command line tools (bash, coreutils,
+  Paseo, the enabled agent CLIs and the usual command line tools (bash, coreutils,
   findutils, grep, sed, awk, curl, jq, ripgrep, git, gh and more, listed
   at <code>extraPackages</code>);
-  <code>extraPackages</code> adds tools the agents call, such as <code>[ pkgs.python3 ]</code>.
-  <code>mcpServers</code> goes into <code>mcpServers</code> of <code>~/.claude.json</code> at each start,
-  replacing servers of the same name, and <code>homeFiles</code> links files into
-  the home directory, such as <code>.claude/CLAUDE.md</code>.</p>
+  <code>extraPackages</code> adds tools the agents call, such as <code>[ pkgs.python3 ]</code>,
+  and <code>homeFiles</code> links files into the home directory, such as the
+  configuration of a tool.</p>
 <p><code>repositories</code> are GitHub repositories the agents work in, checked out
   under <code>~/Workspace</code> on the volume. Before the daemon starts, a container
   clones the missing ones and fetches the others, without touching a
@@ -3954,7 +3987,8 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   where the workload trusts a user name, and the pod may reach those
   workloads. Each credential of a server is typed in under its own name
   in <code>sudo setup-secrets</code> and reaches the server as the environment
-  variable of that name.</p>
+  variable of that name. A credential with a <code>source</code> comes from that
+  source instead, and has no source of its own.</p>
 <p><code>kubernetes.clusterRoles</code> binds these ClusterRoles to the ServiceAccount
   <code>paseo</code>, whose token the pod mounts, puts kubectl in the image and lets
   the pod reach the API server. kubectl signs in with the token, as no
@@ -3967,8 +4001,7 @@ kubectl<span class="w"> </span>-n<span class="w"> </span>paseo<span class="w"> <
   with the checkout as argument whenever <code>.beads/issues.jsonl</code> changes,
   and every 5 minutes.</p>
 <p>Pair a client with the link <code>kubectl -n paseo exec deploy/paseo --
-  paseo daemon pair</code> prints. <code>claude-code</code> is unfree: allow it in
-  <code>nixpkgs.config.allowUnfreePackages</code>.
+  paseo daemon pair</code> prints.
 - <strong>paseo-web</strong>: the Paseo web app, for browsers, at <code>paseo.&lt;domain&gt;</code>
   (<code>hostname</code>) behind a Gateway with a cert-manager certificate. It is the
   browser build of the same Paseo as the <code>paseo</code> module, served by

@@ -3817,7 +3817,7 @@ no path), signs in as <code>HOMELAB_MCP_USER</code> where the workload trusts a 
 <td colspan="4">
 <p><code>homelab.mcp.servers.&lt;name&gt;.secrets</code></p>
 <p>Credentials of the server, by the name of the environment variable it reads each from. Each agent host
-has its own, so the workload can tell them apart and revoke one alone.</p>
+has its own of a credential without <code>source</code>, so the workload can tell them apart and revoke one alone.</p>
 <p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
@@ -3835,6 +3835,23 @@ has its own, so the workload can tell them apart and revoke one alone.</p>
 <td colspan="4">
 <p><code>homelab.mcp.servers.&lt;name&gt;.secrets.&lt;name&gt;.description</code></p>
 <p>What the credential is and where to get one, for the prompt of setup-secrets.</p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/mcp/default.nix"><code>nix/modules/mcp/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.mcp.servers.&lt;name&gt;.secrets.&lt;name&gt;.source" tabindex="0">
+<td><a class="nd-name" href="#homelab.mcp.servers.&lt;name&gt;.secrets.&lt;name&gt;.source"><code>servers.<wbr>&lt;name&gt;.<wbr>secrets.<wbr>&lt;name&gt;.<wbr>source</code></a></td>
+<td>null or string</td>
+<td><code>null</code></td>
+<td>The setup-secrets source that already holds the credential in a …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.mcp.servers.&lt;name&gt;.secrets.&lt;name&gt;.source</code></p>
+<p>The setup-secrets source that already holds the credential in a configuration where the workload
+runs. An agent host there takes the value from it and defines no source of its own.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">null</span>
+</code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/mcp/default.nix"><code>nix/modules/mcp/default.nix</code></a></p>
 </td>
 </tr>

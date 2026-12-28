@@ -3726,6 +3726,120 @@
 </tr>
 </thead>
 <tbody>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.agents.claude-code.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.agents.claude-code.enable"><code>agents.<wbr>claude-code.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to put Claude Code in the image, for the daemon to run agents …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.agents.claude-code.enable</code></p>
+<p>Whether to put Claude Code in the image, for the daemon to run agents with.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.agents.claude-code.managedSettings" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.agents.claude-code.managedSettings"><code>agents.<wbr>claude-code.<wbr>managedSettings</code></a></td>
+<td>JSON value</td>
+<td><code>{ }<wbr></code></td>
+<td>Managed settings of Claude Code, …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.agents.claude-code.managedSettings</code></p>
+<p>Managed settings of Claude Code, <code>/etc/claude-code/managed-settings.json</code> in the image: hooks, permissions
+and the like for every agent, which Claude Code ranks above the settings of the user and of projects. The
+keys are those of <a href="https://code.claude.com/docs/en/settings">the settings of Claude Code</a>.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+  permissions<span class="o">.</span><span class="ss">allow</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"Bash(git status)"</span> <span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.agents.claude-code.package" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.agents.claude-code.package"><code>agents.<wbr>claude-code.<wbr>package</code></a></td>
+<td>package</td>
+<td><code>pkgs.<wbr>claude-<wbr>code</code></td>
+<td>The claude-code package to use.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.agents.claude-code.package</code></p>
+<p>The claude-code package to use. The <code>claude</code> CLI. Unfree: allow it with <code>nixpkgs.config.allowUnfreePackages</code>.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>claude-code
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.agents.codex.enable" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.agents.codex.enable"><code>agents.<wbr>codex.<wbr>enable</code></a></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>Whether to put Codex in the image, for the daemon to run agents with.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.agents.codex.enable</code></p>
+<p>Whether to put Codex in the image, for the daemon to run agents with. It signs in with <code>codex login --device-auth</code> in the pod and keeps the login on the volume. The module writes the config of Codex as the source of Codex 0.171.0 reads it. Nobody has run Codex with it yet.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">false</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="no">true</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.agents.codex.package" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.agents.codex.package"><code>agents.<wbr>codex.<wbr>package</code></a></td>
+<td>package</td>
+<td><code>pkgs.<wbr>codex</code></td>
+<td>The codex package to use.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.agents.codex.package</code></p>
+<p>The codex package to use. The <code>codex</code> CLI.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>codex
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.agents.codex.settings" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.agents.codex.settings"><code>agents.<wbr>codex.<wbr>settings</code></a></td>
+<td>TOML value</td>
+<td><code>{ }<wbr></code></td>
+<td>Keys of the system config of Codex, <code>/etc/codex/config.toml</code> in the …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.agents.codex.settings</code></p>
+<p>Keys of the system config of Codex, <code>/etc/codex/config.toml</code> in the image, beside those the module writes
+there from <code>instructions</code> (<code>developer_instructions</code>) and <code>mcpServers</code> (<code>mcp_servers</code>). Codex ranks
+<code>~/.codex/config.toml</code> above it.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> analytics<span class="o">.</span><span class="ss">enabled</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.beads.package" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.beads.package"><code>beads.<wbr>package</code></a></td>
 <td>null or package</td>
@@ -3781,45 +3895,6 @@ Null runs none.</p>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/beads.nix"><code>nix/modules/paseo/beads.nix</code></a></p>
 </td>
 </tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.claudePackage" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.claudePackage"><code>claudePackage</code></a></td>
-<td>package</td>
-<td><code>pkgs.<wbr>claude-<wbr>code</code></td>
-<td>The claude-code package to use.</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.claudePackage</code></p>
-<p>The claude-code package to use. The <code>claude</code> CLI the daemon launches Claude agents with. Unfree: allow it with <code>nixpkgs.config.allowUnfreePackages</code>.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>pkgs<span class="o">.</span>claude-code
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
-<tr aria-expanded="false" class="nd-option" id="homelab.paseo.claudeSettings" tabindex="0">
-<td><a class="nd-name" href="#homelab.paseo.claudeSettings"><code>claudeSettings</code></a></td>
-<td>JSON value</td>
-<td><code>{ }<wbr></code></td>
-<td>Managed settings of Claude Code in the pod, …</td>
-</tr>
-<tr class="nd-card" hidden="hidden">
-<td colspan="4">
-<p><code>homelab.paseo.claudeSettings</code></p>
-<p>Managed settings of Claude Code in the pod, <code>/etc/claude-code/managed-settings.json</code> in the image: hooks,
-permissions and the like for every agent, which Claude Code ranks above the settings of the user and of
-projects. The keys are those of <a href="https://code.claude.com/docs/en/settings">the settings of Claude Code</a>.</p>
-<p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
-</code></pre></div>
-<p><strong>Example</strong></p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span>
-  permissions<span class="o">.</span><span class="ss">allow</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"Bash(git status)"</span> <span class="p">];</span>
-<span class="p">}</span>
-</code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
-</td>
-</tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.debug" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.debug"><code>debug</code></a></td>
 <td>boolean</td>
@@ -3843,12 +3918,12 @@ projects. The keys are those of <a href="https://code.claude.com/docs/en/setting
 <td><a class="nd-name" href="#homelab.paseo.enable"><code>enable</code></a></td>
 <td>boolean</td>
 <td><code>true</code></td>
-<td>Whether to enable a headless Paseo daemon for scheduled Claude Code …</td>
+<td>Whether to enable a headless Paseo daemon for scheduled agents.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.paseo.enable</code></p>
-<p>Whether to enable a headless Paseo daemon for scheduled Claude Code agents.</p>
+<p>Whether to enable a headless Paseo daemon for scheduled agents.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="no">true</span>
 </code></pre></div>
@@ -3891,9 +3966,9 @@ setup-secrets writes them into the Secret <code>paseo-env</code> and restarts th
 <td colspan="4">
 <p><code>homelab.paseo.extraPackages</code></p>
 <p>More packages on the PATH of the daemon and its agents: tools the agents of schedules call. The image has
-Paseo, Claude Code and the usual command line tools already: bash, coreutils, findutils, diffutils, grep, sed,
-awk, tar, gzip, xz, zstd, unzip, less, file, which, procps, util-linux, patch, ripgrep, fd, tree, curl, jq,
-git, gh and inotify-tools.</p>
+Paseo, the CLIs of the enabled <code>agents</code> and the usual command line tools already: bash, coreutils, findutils,
+diffutils, grep, sed, awk, tar, gzip, xz, zstd, unzip, less, file, which, procps, util-linux, patch, ripgrep,
+fd, tree, curl, jq, git, gh and inotify-tools.</p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
@@ -4047,17 +4122,39 @@ and <code>git+ssh:</code> inputs on GitHub with git, over HTTPS with <code>crede
 <td colspan="4">
 <p><code>homelab.paseo.homeFiles</code></p>
 <p>Files linked into the home directory at each start, by path relative to it: configuration of the tools of the
-agents, such as <code>.claude/CLAUDE.md</code> for Claude Code. The link replaces a file at that path.</p>
+agents. The link replaces a file at that path.</p>
 <p><strong>Type</strong> <code>attribute set of absolute path</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><strong>Example</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
-  <span class="s2">".claude/CLAUDE.md"</span> <span class="o">=</span> pkgs<span class="o">.</span>writeText <span class="s2">"CLAUDE.md"</span> <span class="s2">"Commit with git in ~/Workspace."</span><span class="p">;</span>
+  <span class="s2">".config/git/ignore"</span> <span class="o">=</span> pkgs<span class="o">.</span>writeText <span class="s2">"ignore"</span> <span class="s2">"result</span><span class="se">\n</span><span class="s2">"</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.instructions" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.instructions"><code>instructions</code></a></td>
+<td>strings concatenated…</td>
+<td><code>&quot;&quot;</code></td>
+<td>Instructions for every agent of the daemon, which each agent CLI gets …</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.instructions</code></p>
+<p>Instructions for every agent of the daemon, which each agent CLI gets where it reads instructions of the
+administrator: Claude Code in the managed memory, <code>/etc/claude-code/CLAUDE.md</code>, and Codex as the
+<code>developer_instructions</code> of the system config of Codex.</p>
+<p><strong>Type</strong> <code>strings concatenated with &quot;\n&quot;</code></p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">""</span>
+</code></pre></div>
+<p><strong>Example</strong></p>
+<div class="highlight"><pre><span></span><code><span class="s2">"Commit with git in ~/Workspace."</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.kubernetes.clusterRoles" tabindex="0">
@@ -4084,17 +4181,18 @@ token of that account. Empty: no ServiceAccount and no kubectl.</p>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.mcpServers" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.mcpServers"><code>mcpServers</code></a></td>
-<td>attribute set of (JSON…</td>
+<td>attribute set of…</td>
 <td><code>{ }<wbr></code></td>
-<td>MCP servers of Claude Code in the pod, by name, in the form of …</td>
+<td>MCP servers of the agents, by name, each a command the agent starts.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
 <td colspan="4">
 <p><code>homelab.paseo.mcpServers</code></p>
-<p>MCP servers of Claude Code in the pod, by name, in the form of <code>mcpServers</code> in <code>~/.claude.json</code>: they go there
-at each start, replacing servers of the same name, so the servers added with <code>claude mcp add</code> stay. Paseo
-adds its own tools to each agent itself.</p>
-<p><strong>Type</strong> <code>attribute set of (JSON value)</code></p>
+<p>MCP servers of the agents, by name, each a command the agent starts. Claude Code gets them in <code>mcpServers</code>
+of <code>~/.claude.json</code>, at each start, replacing servers of the same name, so those added with <code>claude mcp add</code>
+stay. Codex gets them in <code>mcp_servers</code> of <code>/etc/codex/config.toml</code>. Paseo adds its own server, <code>paseo</code>, to
+each agent itself.</p>
+<p><strong>Type</strong> <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong></p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
@@ -4103,7 +4201,52 @@ adds its own tools to each agent itself.</p>
   nixos<span class="o">.</span><span class="ss">command</span> <span class="o">=</span> lib<span class="o">.</span>getExe pkgs<span class="o">.</span>mcp-nixos<span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.mcpServers.&lt;name&gt;.args" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.mcpServers.&lt;name&gt;.args"><code>mcpServers.<wbr>&lt;name&gt;.<wbr>args</code></a></td>
+<td>list of string</td>
+<td><code>[ ]</code></td>
+<td>The arguments of the server.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.mcpServers.&lt;name&gt;.args</code></p>
+<p>The arguments of the server.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.mcpServers.&lt;name&gt;.command" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.mcpServers.&lt;name&gt;.command"><code>mcpServers.<wbr>&lt;name&gt;.<wbr>command</code></a></td>
+<td>string</td>
+<td>—</td>
+<td>The executable of the server.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.mcpServers.&lt;name&gt;.command</code></p>
+<p>The executable of the server.</p>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
+</td>
+</tr>
+<tr aria-expanded="false" class="nd-option" id="homelab.paseo.mcpServers.&lt;name&gt;.env" tabindex="0">
+<td><a class="nd-name" href="#homelab.paseo.mcpServers.&lt;name&gt;.env"><code>mcpServers.<wbr>&lt;name&gt;.<wbr>env</code></a></td>
+<td>attribute set of string</td>
+<td><code>{ }<wbr></code></td>
+<td>Environment variables of the server.</td>
+</tr>
+<tr class="nd-card" hidden="hidden">
+<td colspan="4">
+<p><code>homelab.paseo.mcpServers.&lt;name&gt;.env</code></p>
+<p>Environment variables of the server.</p>
+<p><strong>Default</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span> <span class="p">}</span>
+</code></pre></div>
+<p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/agents.nix"><code>nix/modules/paseo/agents.nix</code></a></p>
 </td>
 </tr>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.nix.enable" tabindex="0">
@@ -4240,7 +4383,7 @@ processes use.</p>
 <tr aria-expanded="false" class="nd-option" id="homelab.paseo.package" tabindex="0">
 <td><a class="nd-name" href="#homelab.paseo.package"><code>package</code></a></td>
 <td>package</td>
-<td><code>Paseo 0.<wbr>19.<wbr>2, built…</code></td>
+<td><code>Paseo, built from the…</code></td>
 <td>Paseo, the daemon and the CLI.</td>
 </tr>
 <tr class="nd-card" hidden="hidden">
@@ -4248,7 +4391,7 @@ processes use.</p>
 <p><code>homelab.paseo.package</code></p>
 <p>Paseo, the daemon and the CLI. The pod runs <code>paseo daemon run</code>.</p>
 <p><strong>Default</strong></p>
-<div class="highlight"><pre><span></span><code>Paseo <span class="mf">0.19.2</span><span class="p">,</span> built from the <span class="err">`</span>paseo<span class="err">`</span> flake input
+<div class="highlight"><pre><span></span><code>Paseo<span class="p">,</span> built from the <span class="err">`</span>paseo<span class="err">`</span> flake input
 </code></pre></div>
 <p><strong>Declared in</strong> <a href="https://github.com/nixos-homelab/development/blob/main/nix/modules/paseo/default.nix"><code>nix/modules/paseo/default.nix</code></a></p>
 </td>
